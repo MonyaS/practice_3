@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import time
 
 import pytest
@@ -9,7 +11,7 @@ class AssistantClient:
         self.base_url = base_url
         self.headers = {
             "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
         }
 
     def create_assistant(self, name, model, provider, prompt_text):
@@ -17,20 +19,22 @@ class AssistantClient:
             "prompts": [{"language": "uk", "text": prompt_text}],
             "name": name,
             "model": model,
-            "provider": provider
+            "provider": provider,
         }
-        response = requests.post(f"{self.base_url}/assistants", json=payload, headers=self.headers)
+        response = requests.post(
+            f"{self.base_url}/assistants", json=payload, headers=self.headers
+        )
         response.raise_for_status()
         return response.json()
 
     def run_thread(self, assistant_id, user_message):
         payload = {
             "assistant_id": assistant_id,
-            "thread": {
-                "messages": [{"role": "user", "content": user_message}]
-            }
+            "thread": {"messages": [{"role": "user", "content": user_message}]},
         }
-        response = requests.post(f"{self.base_url}/threads/runs", json=payload, headers=self.headers)
+        response = requests.post(
+            f"{self.base_url}/threads/runs", json=payload, headers=self.headers
+        )
         response.raise_for_status()
         return response.json()
 
@@ -38,29 +42,35 @@ class AssistantClient:
         start_time = time.time()
         while time.time() - start_time < timeout:
             # Assuming the endpoint to check run status exists
-            response = requests.get(f"{self.base_url}/threads/{thread_id}/runs/{run_id}", headers=self.headers)
+            response = requests.get(
+                f"{self.base_url}/threads/{thread_id}/runs/{run_id}",
+                headers=self.headers,
+            )
             status = response.json().get("status")
             print(response.json())
             if status == "ready":
                 return True
             if status == "failed":
-                raise Exception("Run failed on server")
+                raise RuntimeError("Run failed on server")
             time.sleep(2)
         raise TimeoutError("LLM response timed out")
 
     def get_thread(self, thread_id):
-        response = requests.get(f"{self.base_url}/threads/{thread_id}", headers=self.headers)
+        response = requests.get(
+            f"{self.base_url}/threads/{thread_id}", headers=self.headers
+        )
         response.raise_for_status()
         return response.json()
 
     def delete_assistant(self, assistant_id):
-        response = requests.delete(f"{self.base_url}/assistants/{assistant_id}", headers=self.headers)
+        response = requests.delete(
+            f"{self.base_url}/assistants/{assistant_id}", headers=self.headers
+        )
         response.raise_for_status()
         return response.json()
 
 
 class TestAssistantFlow:
-
     @pytest.fixture(scope="class")
     def api(self):
         """Setup the API client blueprint."""
@@ -73,14 +83,16 @@ class TestAssistantFlow:
         assistant = api.create_assistant(
             name="Ассистент IT-STEP",
             model="gpt-4",
-            provider="openAi",
-            prompt_text="Ти AI ассистен що повинен відповідати на запиттання щодо компанії."
+            provider="openai",
+            prompt_text="Ти AI ассистен що повинен відповідати на запиттання щодо компанії.",
         )
         assistant_id = assistant["id"]
         assert assistant_id is not None
 
         # 2. Start Run
-        run_info = api.run_thread(assistant_id, "Який код доступа до пайплайнів сінтегрум")
+        run_info = api.run_thread(
+            assistant_id, "Який код доступа до пайплайнів сінтегрум"
+        )
         thread_id = run_info["thread_id"]
         run_id = run_info["id"]
 
@@ -95,7 +107,9 @@ class TestAssistantFlow:
         api.delete_assistant(assistant_id)
 
         # Verify exact count of 2 (User + Assistant)
-        assert len(messages) == 2, f"Expected 2 messages in thread, found {len(messages)}"
+        assert len(messages) == 2, (
+            f"Expected 2 messages in thread, found {len(messages)}"
+        )
 
         # Validate content structure
         assert messages[0]["role"] == "user"

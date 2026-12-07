@@ -1,9 +1,0 @@
-### GET Get documents list for assistant
-@assistant_id =assistant_3a8233b7-a6e2-4a0b-b5b5-45e255896bac
-GET {{host}}/assistants/{{assistant_id}}/documents
-Accept: application/json, text/plain, */*
-Authorization: Bearer {{token}}
-Content-Type: application/json
-X-PyCharm: true
-
-###

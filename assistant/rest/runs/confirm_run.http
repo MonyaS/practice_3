@@ -1,0 +1,11 @@
+### POST Confirm a paused run (status "requires_action")
+@thread_id =thread_abc123
+@run_id =run_abc123
+POST {{host}}/threads/{{thread_id}}/runs/{{run_id}}/confirm
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "approve": true
+}

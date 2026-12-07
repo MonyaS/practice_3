@@ -1,6 +1,0 @@
-GET {{host}}/assistants?service=openAi&pagination[per_page]=5&pagination[page]=3&pagination[cursor]=asst_xOwDfgbWrXixWQGpXNRJCo1S
-Accept: application/json, text/plain, */*
-Authorization: Bearer {{token}}
-Content-Type: application/json
-X-PhpStorm: true
-

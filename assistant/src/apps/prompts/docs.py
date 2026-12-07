@@ -1,43 +1,37 @@
-from marshmallow import Schema, fields, EXCLUDE
+from __future__ import annotations
+
+from marshmallow import EXCLUDE, Schema, fields
 
 from apps.general.general_docs import ListModelRequest, ListResponseSchema
 
 
 class PromptSchemaListItem(Schema):
-    prompt_id = fields.Str(required=True, metadata={
-        "description": "Uniq id of the prompt."
-    })
-    assistant_id = fields.Str(required=True, metadata={
-        "description": "Uniq od of the assistant."
-    })
-    text = fields.Str(required=True, metadata={
-        "description": "Prompt text."
-    })
-    language = fields.Str(required=True, metadata={
-        "description": "Language code for the prompt."
-    })
+    prompt_id = fields.Str(
+        required=True, metadata={"description": "Uniq id of the prompt."}
+    )
+    assistant_id = fields.Str(
+        required=True, metadata={"description": "Uniq od of the assistant."}
+    )
+    text = fields.Str(required=True, metadata={"description": "Prompt text."})
+    language = fields.Str(
+        required=True, metadata={"description": "Language code for the prompt."}
+    )
     metadata = fields.Dict(
         load_default={},
         required=False,
-        metadata={
-            "description": "Set of up to 16 key-value metadata pairs."
-        }
+        metadata={"description": "Set of up to 16 key-value metadata pairs."},
     )
 
 
 class PromptSchema(Schema):
-    text = fields.Str(required=True, metadata={
-        "description": "Prompt text."
-    })
-    language = fields.Str(required=False, metadata={
-        "description": "Language code for the prompt."
-    })
+    text = fields.Str(required=True, metadata={"description": "Prompt text."})
+    language = fields.Str(
+        required=False, metadata={"description": "Language code for the prompt."}
+    )
     metadata = fields.Dict(
         load_default={},
         required=False,
-        metadata={
-            "description": "Set of up to 16 key-value metadata pairs."
-        }
+        metadata={"description": "Set of up to 16 key-value metadata pairs."},
     )
 
     class Meta:
@@ -49,9 +43,7 @@ class ListPromptsSchema(ListModelRequest):
     assistant_id = fields.Str(
         required=False,
         allow_none=True,
-        metadata={
-            "description": "Filter prompt by the assistant ID."
-        }
+        metadata={"description": "Filter prompt by the assistant ID."},
     )
 
     class Meta:
@@ -60,33 +52,34 @@ class ListPromptsSchema(ListModelRequest):
 
 
 class ModifyPromptRequest(Schema):
-    text = fields.Str(required=True, metadata={
-        "description": "Prompt text."
-    })
-    language = fields.Str(required=False, metadata={
-        "description": "Language code for the prompt."
-    })
+    text = fields.Str(required=True, metadata={"description": "Prompt text."})
+    language = fields.Str(
+        required=False, metadata={"description": "Language code for the prompt."}
+    )
     metadata = fields.Dict(
         load_default={},
         required=False,
-        metadata={
-            "description": "Set of up to 16 key-value metadata pairs."
-        }
+        metadata={"description": "Set of up to 16 key-value metadata pairs."},
     )
 
 
 class PromptsListSchema(ListResponseSchema):
     """List of prompts with pagination."""
+
     data = fields.List(fields.Nested(PromptSchemaListItem), required=True)
 
 
 class PromptVariableSchema(Schema):
-    name = fields.Str(required=True, metadata={
-        "description": "Placeholder name used in prompts, e.g. 'company_address' for {company_address}."
-    })
-    value = fields.Str(required=True, metadata={
-        "description": "Default value substituted into prompts."
-    })
+    name = fields.Str(
+        required=True,
+        metadata={
+            "description": "Placeholder name used in prompts, e.g. 'company_address' for {company_address}."
+        },
+    )
+    value = fields.Str(
+        required=True,
+        metadata={"description": "Default value substituted into prompts."},
+    )
 
     class Meta:
         unknown = EXCLUDE
@@ -100,4 +93,7 @@ class PromptVariableResponse(Schema):
 
 class PromptVariablesListSchema(Schema):
     object = fields.Str(metadata={"description": "Object type (list)."})
-    data = fields.List(fields.Nested(PromptVariableResponse), metadata={"description": "Prompt variables."})
+    data = fields.List(
+        fields.Nested(PromptVariableResponse),
+        metadata={"description": "Prompt variables."},
+    )

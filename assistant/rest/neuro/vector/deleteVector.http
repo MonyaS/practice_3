@@ -1,9 +1,0 @@
-DELETE {{host}}/vectors/vs_68595780c24c81918a60a2aab98b0800
-Accept: application/json, text/plain, */*
-Authorization: Bearer {{token}}
-Content-Type: application/json
-X-PhpStorm: true
-
-{
-  "service": "openAi"
-}

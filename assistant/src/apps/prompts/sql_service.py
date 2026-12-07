@@ -1,6 +1,12 @@
-from typing import Dict
+from __future__ import annotations
 
-from sql_services.models import Session, PromptModel, PromptVariableModel
+from typing import TYPE_CHECKING
+
+from sql_services.models import PromptModel, PromptVariableModel, Session
+
+if TYPE_CHECKING:
+    from apps.assistants.assistant_class import Assistant
+    from apps.prompts.prompt_class import Prompt
 
 
 def get_prompt_variables() -> dict:
@@ -25,9 +31,9 @@ def upsert_prompt_variable(name: str, value: str) -> dict:
                 session.add(variable)
             session.commit()
             return variable.to_dict()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
 def delete_prompt_variable(name: str) -> bool:
@@ -36,12 +42,12 @@ def delete_prompt_variable(name: str) -> bool:
             deleted = session.query(PromptVariableModel).filter_by(name=name).delete()
             session.commit()
             return bool(deleted)
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
-def add_prompt(assistant: 'Assistant', prompt: 'Prompt'):
+def add_prompt(assistant: Assistant, prompt: Prompt):
     """Add prompt for assistant.
 
     Args:
@@ -55,13 +61,13 @@ def add_prompt(assistant: 'Assistant', prompt: 'Prompt'):
                 assistant_id=assistant.assistant_id,
                 prompt=prompt.text,
                 language=prompt.language,
-                meta=prompt.metadata
+                meta=prompt.metadata,
             )
             session.add(vector_doc)
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
 def get_prompts_from_filters(assistant_id, language=None, limit=None, offset=None):
@@ -109,8 +115,8 @@ def get_prompt_by_id(prompt_id) -> list[PromptModel] | PromptModel:
         return query.first()
 
 
-def update_prompt(assistant_id: str, prompt_id: str, update_data: Dict):
-    """ Update prompt in database.
+def update_prompt(assistant_id: str, prompt_id: str, update_data: dict):
+    """Update prompt in database.
 
     Args:
         assistant_id: Assistant ID
@@ -119,15 +125,17 @@ def update_prompt(assistant_id: str, prompt_id: str, update_data: Dict):
     """
     with Session() as session:
         try:
-            if "metadata" in update_data.keys():
+            if "metadata" in update_data:
                 update_data["meta"] = update_data.pop("metadata")
-            if "text" in update_data.keys():
+            if "text" in update_data:
                 update_data["prompt"] = update_data.pop("text")
-            session.query(PromptModel).filter_by(prompt_id=prompt_id).update(update_data)
+            session.query(PromptModel).filter_by(prompt_id=prompt_id).update(
+                update_data
+            )
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
 def delete_prompt(assistant_id: str, prompt_id: str):
@@ -139,10 +147,14 @@ def delete_prompt(assistant_id: str, prompt_id: str):
     """
     with Session() as session:
         try:
-            run = session.query(PromptModel).filter_by(assistant_id=assistant_id, prompt_id=prompt_id).first()
+            run = (
+                session.query(PromptModel)
+                .filter_by(assistant_id=assistant_id, prompt_id=prompt_id)
+                .first()
+            )
             session.delete(run)
             session.commit()
             return True
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise

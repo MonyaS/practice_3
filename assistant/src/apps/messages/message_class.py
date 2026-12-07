@@ -1,54 +1,50 @@
+from __future__ import annotations
+
 import uuid
 from datetime import datetime
-from typing import Dict
 
 from apps.general.utils import get_list_with_pagination
-from apps.messages.sql_service import get_messages_from_filters, add_message
+from apps.general.validation import merge_metadata
+from apps.memory.fact_class import MAX_FACT_CHARS, Fact
+from apps.messages.sql_service import (
+    RESERVED_MESSAGE_KEYS,
+    add_feedback,
+    add_message,
+    get_message_by_id,
+    get_messages_from_filters,
+)
+from apps.threads.sql_service import get_thread_obj_from_id
 from sql_services.models import MessageModel
-import json
 
-from itstep_logger import get_logger
-
-log = get_logger()
-
-
-
-def _load_attachments(raw):
-    """Attachments back from the TEXT column.
-
-    Old rows may hold a Python repr instead of JSON (the column was written without
-    json.dumps), and a broken value must not take down reading the whole thread —
-    so a parse failure degrades to "no attachments" with a warning.
-    """
-    if raw is None or isinstance(raw, (list, dict)):
-        return raw
-
-    try:
-        return json.loads(raw)
-    except (TypeError, ValueError):
-        log.warning("Message attachments are not valid JSON, ignoring: %r", raw[:200])
-        return None
 
 class Message:
-
-    def __init__(self, message_id, role, content, attachments=None, metadata=None,
-                 tool_resources=None, thread_id=None, assistant_id=None, run_id=None, created_at=None):
+    def __init__(
+        self,
+        message_id,
+        role,
+        content,
+        metadata=None,
+        tool_resources=None,
+        thread_id=None,
+        assistant_id=None,
+        run_id=None,
+        created_at=None,
+    ):
         self.message_id = message_id
         self.thread_id = thread_id
         self.assistant_id = assistant_id
         self.run_id = run_id
         self.role = role
         self.content = content
-        self.attachments = attachments
         self.metadata = metadata
         self.tool_resources = tool_resources
         if created_at:
             self.created_at = created_at
         else:
-            self.created_at = datetime.now().timestamp()
+            self.created_at = datetime.now().timestamp()  # noqa: DTZ005
 
     @classmethod
-    def create_message(cls, data: Dict):
+    def create_message(cls, data: dict):
         """
         Create mesage object
         :param data:
@@ -56,15 +52,12 @@ class Message:
         """
         # Create thread obj
         message_obj = cls(
-
             message_id=f"msg_{uuid.uuid4()}",
-            thread_id=data['thread_id'],
+            thread_id=data["thread_id"],
             role=data["role"],
             content=data["content"],
-            attachments=data.get("attachments"),
-            metadata=data.get("metadata"),
-
-            tool_resources=data.get("tool_resources")
+            metadata=merge_metadata(data.get("metadata"), None, RESERVED_MESSAGE_KEYS),
+            tool_resources=data.get("tool_resources"),
         )
 
         # Add thread to
@@ -88,7 +81,7 @@ class Message:
         return message_obj
 
     @staticmethod
-    def messages_list(data: Dict) -> dict:
+    def messages_list(data: dict) -> dict:
         """
         Get list of messages.
         :param data:
@@ -96,30 +89,67 @@ class Message:
         """
         # Create thread obj
         messages, total_count = get_messages_from_filters(
-            thread_id=data['thread_id'],
-            after=data.get('after'),
-            before=data.get('before'),
-            limit=data.get('limit'),
-            offset=data.get('offset'),
-            order=data.get('order'),
-            run_id=data.get('run_id')
-
+            thread_id=data["thread_id"],
+            after=data.get("after"),
+            before=data.get("before"),
+            limit=data.get("limit"),
+            offset=data.get("offset"),
+            order=data.get("order"),
+            run_id=data.get("run_id"),
         )
 
         messages = [Message.from_db_data(message) for message in messages]
 
-        # Hide tool-call requests and tool results by default; expose them with ?technical_messages=1
-        if not data.get('technical_messages'):
+        # Hide tool-call requests, tool results and history summaries by default; expose them with ?technical_messages=1
+        if not data.get("technical_messages"):
             messages = [
-                m for m in messages
+                m
+                for m in messages
                 if not (
                     m.role == "tool"
-                    or (m.role == "assistant" and isinstance(m.metadata, dict) and m.metadata.get("type") == "tool_call")
+                    or (
+                        isinstance(m.metadata, dict)
+                        and m.metadata.get("type") in ("tool_call", "summary")
+                    )
                 )
             ]
 
         messages_data = [message.__dict__() for message in messages]
-        return get_list_with_pagination(messages_data, data.get('limit'), data.get('offset'), total_count)
+        return get_list_with_pagination(
+            messages_data, data.get("limit"), data.get("offset"), total_count
+        )
+
+    @staticmethod
+    def add_feedback(
+        message_id: str, rating: str, correction: str | None
+    ) -> dict | None:
+        """Rate a message; rating=bad with a correction is remembered as a fact of the thread's user.
+
+        Returns the response body, or None when the message does not exist.
+        """
+        message = get_message_by_id(message_id)
+        if not message:
+            return None
+        add_feedback(message_id, rating, correction)
+        remembered = False
+        if rating == "bad" and correction:
+            thread = get_thread_obj_from_id(message.thread_id)
+            user_id = (thread.meta or {}).get("user_id") if thread else None
+            if user_id:
+                # ponytail: key = feedback:<message_id>, one fact per rated message (a re-rating replaces it).
+                Fact.remember(
+                    user_id,
+                    f"feedback:{message_id}",
+                    correction[:MAX_FACT_CHARS],
+                    source="feedback",
+                )
+                remembered = True
+        return {
+            "id": message_id,
+            "object": "message.feedback",
+            "rating": rating,
+            "remembered": remembered,
+        }
 
     @classmethod
     def from_db_data(cls, data: MessageModel):
@@ -130,10 +160,9 @@ class Message:
             run_id=data.run_id,
             role=data.role,
             content=data.content,
-            attachments=_load_attachments(data.attachments),
             metadata=data.meta,
             tool_resources=data.tool_resources,
-            created_at=data.created_at
+            created_at=data.created_at,
         )
 
     def __dict__(self):
@@ -146,6 +175,5 @@ class Message:
             "content": self.content,
             "assistant_id": self.assistant_id,
             "run_id": self.run_id,
-            "attachments": self.attachments,
-            "metadata": self.metadata
+            "metadata": self.metadata,
         }

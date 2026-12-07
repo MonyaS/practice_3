@@ -1,0 +1,11 @@
+### POST Feedback on an assistant message (good | bad, optional correction)
+@message_id =msg_abc123
+POST {{host}}/messages/{{message_id}}/feedback
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "rating": "bad",
+    "correction": "Delivery to Kyiv takes 3 days, not 7."
+}

@@ -106,9 +106,6 @@ Celery для этого НЕ используем: celery в проекте н�
 - `src/apps/flows/flow_engine.py` — свои LLM-клиенты создаёт ТОЛЬКО через
   `NeuroChatModel` (`_make_model`, :70-71), прямых вызовов в Google нет → neuro логирует
   сам, дополнительное логирование не нужно.
-- `src/apps/documents/milvus_services/milvus_service.py:3-17` —
-  `HuggingFaceEmbeddings("BAAI/bge-m3")` работает локально, внешних платных вызовов нет →
-  логировать не надо.
 - `rest/neuro/checkOpenAi_direct.http` и прочие `rest/**/*.http` — ручные IDE-сниппеты,
   не код.
 

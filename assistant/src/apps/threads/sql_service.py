@@ -1,12 +1,17 @@
-from typing import Dict
+from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+from sqlalchemy import asc, desc
 from sqlalchemy.orm import joinedload
-from sqlalchemy import desc, asc
 
-from sql_services.models import ThreadModel, Session
+from sql_services.models import Session, ThreadModel
+
+if TYPE_CHECKING:
+    from apps.threads.thread_class import Thread
 
 
-def add_tread(tread: 'Thread'):
+def add_tread(tread: Thread):
     """Store thread in database.
 
     Args:
@@ -18,13 +23,14 @@ def add_tread(tread: 'Thread'):
                 thread_id=tread.thread_id,
                 created_at=tread.created_at,
                 meta=tread.metadata,
-                tool_resources=tread.tool_resources
+                tool_resources=tread.tool_resources,
             )
             session.add(vector_doc)
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
+
 
 def delete_thread(thread_id: str):
     """Delete thread from database.
@@ -37,12 +43,12 @@ def delete_thread(thread_id: str):
             thread = session.query(ThreadModel).filter_by(thread_id=thread_id).first()
             session.delete(thread)
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
-def get_thread_obj_from_id(thread_id) -> 'Thread':
+def get_thread_obj_from_id(thread_id) -> Thread:
     """Retrieve thread by ID.
 
     Args:
@@ -53,12 +59,16 @@ def get_thread_obj_from_id(thread_id) -> 'Thread':
     """
 
     with Session() as session:
-        thread = session.query(ThreadModel).filter_by(thread_id=str(thread_id)).options(
-            joinedload(ThreadModel.messages)).first()
+        thread = (
+            session.query(ThreadModel)
+            .filter_by(thread_id=str(thread_id))
+            .options(joinedload(ThreadModel.messages))
+            .first()
+        )
         return thread
 
 
-def update_thread(thread_id: str, update_data: Dict):
+def update_thread(thread_id: str, update_data: dict):
     """Update thread in database.
 
     Args:
@@ -68,23 +78,34 @@ def update_thread(thread_id: str, update_data: Dict):
 
     with Session() as session:
         try:
-            if "metadata" in update_data.keys():
-                update_data["meta"] = update_data.pop("metadata")
-            print(update_data)
-            session.query(ThreadModel).filter_by(thread_id=thread_id).update(update_data)
+            if "metadata" in update_data:
+                update_data["meta"] = update_data.pop("metadata") or {}
+                # modify must not drop the memory key
+                current = (
+                    session.query(ThreadModel).filter_by(thread_id=thread_id).first()
+                )
+                old_user_id = (current.meta or {}).get("user_id") if current else None
+                if old_user_id and not update_data["meta"].get("user_id"):
+                    update_data["meta"] = {
+                        **update_data["meta"],
+                        "user_id": old_user_id,
+                    }
+            session.query(ThreadModel).filter_by(thread_id=thread_id).update(
+                update_data
+            )
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
 def get_threads_from_assistant(
-        assistant_id,
-        after=None,
-        before=None,
-        limit=None,
-        offset=None,
-        order=None,
+    assistant_id,
+    after=None,
+    before=None,
+    limit=None,
+    offset=None,
+    order=None,
 ) -> tuple[list[ThreadModel], int]:
     """Retrieve threads associated with an assistant.
 
@@ -101,36 +122,37 @@ def get_threads_from_assistant(
     """
 
     with Session() as session:
-        try:
-            # Get all run IDs for this assistant
-            from sql_services.models import RunModel
-            run_query = session.query(RunModel.thread_id).filter_by(assistant_id=assistant_id).distinct()
-            thread_ids = [row[0] for row in run_query.all()]
+        # Get all run IDs for this assistant
+        from sql_services.models import RunModel
 
-            if not thread_ids:
-                return [], 0
+        run_query = (
+            session.query(RunModel.thread_id)
+            .filter_by(assistant_id=assistant_id)
+            .distinct()
+        )
+        thread_ids = [row[0] for row in run_query.all()]
 
-            # Query threads by thread_ids
-            query = session.query(ThreadModel).filter(ThreadModel.thread_id.in_(thread_ids))
+        if not thread_ids:
+            return [], 0
 
-            if after:
-                query = query.filter(ThreadModel.created_at > after)
-            if before:
-                query = query.filter(ThreadModel.created_at < before)
+        # Query threads by thread_ids
+        query = session.query(ThreadModel).filter(ThreadModel.thread_id.in_(thread_ids))
 
-            if order == 'desc':
-                query = query.order_by(desc(ThreadModel.created_at))
-            else:
-                query = query.order_by(asc(ThreadModel.created_at))
+        if after:
+            query = query.filter(ThreadModel.created_at > after)
+        if before:
+            query = query.filter(ThreadModel.created_at < before)
 
-            total_count = query.count()
+        if order == "desc":
+            query = query.order_by(desc(ThreadModel.created_at))
+        else:
+            query = query.order_by(asc(ThreadModel.created_at))
 
-            if offset:
-                query = query.offset(int(offset))
-            if limit:
-                query = query.limit(int(limit))
+        total_count = query.count()
 
-            return query.all(), total_count
-        except Exception as e:
-            raise e
+        if offset:
+            query = query.offset(int(offset))
+        if limit:
+            query = query.limit(int(limit))
 
+        return query.all(), total_count

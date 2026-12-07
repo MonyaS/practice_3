@@ -1,24 +1,49 @@
-from datetime import datetime
+from __future__ import annotations
 
-from sqlalchemy import create_engine, Column, String, Integer, \
-    Boolean, ForeignKey, Text, JSON, Float, DateTime
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship
-from sqlalchemy.orm import sessionmaker
-
-from config import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME
-from celery_sqlalchemy_scheduler.models import ModelBase
-# MySQL setup
-MYSQL_URI = f"mysql+pymysql://{DB_USERNAME}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-engine = create_engine(
-    MYSQL_URI,
-    pool_pre_ping=True,
-    pool_recycle=1800,
-    pool_size=5,
-    max_overflow=10,
-    connect_args={"connect_timeout": 10},
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Column,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    create_engine,
 )
-Base = declarative_base()
+from sqlalchemy.orm import registry, relationship, sessionmaker
+from sqlalchemy.orm.decl_api import DeclarativeMeta
+
+from config import DATABASE_URL
+
+if DATABASE_URL.startswith("sqlite"):
+    from sqlalchemy.pool import StaticPool
+
+    # SQLite (tests only): one shared in-memory connection, usable from any thread.
+    engine = create_engine(
+        DATABASE_URL,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+else:
+    engine = create_engine(
+        DATABASE_URL,
+        pool_pre_ping=True,
+        pool_recycle=1800,
+        pool_size=5,
+        max_overflow=10,
+        connect_args={"connect_timeout": 10},
+    )
+mapper_registry = registry()
+
+
+class Base(metaclass=DeclarativeMeta):
+    """Typed equivalent of declarative_base() (which is untyped in SQLAlchemy 1.4)."""
+
+    __abstract__ = True
+    registry = mapper_registry
+    metadata = mapper_registry.metadata
 
 
 class AssistantModel(Base):
@@ -26,32 +51,24 @@ class AssistantModel(Base):
 
     assistant_id = Column(String(50), primary_key=True)
     alias = Column(String(50), nullable=True, unique=True)
-    parent_id = Column(String(50), ForeignKey("assistants.assistant_id"), nullable=True)
     created_at = Column(Integer, nullable=False)
     name = Column(String(256), nullable=True)
     description = Column(String(512), nullable=True)
     provider = Column(String(50), nullable=False)
     model = Column(String(50), nullable=False)
-    # instructions = Column(Text, nullable=True)
     tools = Column(JSON, nullable=True)
     meta = Column("metadata", JSON)
     top_p = Column(Float, default=1.0)
     temperature = Column(Float, default=1.0)
-    milvus_collection = Column(String(50), nullable=True)
     response_format = Column(String(36), default="auto")
-    assistant_type = Column(String(50), nullable=True, default=None)
     # Ceiling on the model's output tokens for THIS assistant. NULL = use the service
     # default. Needed for reasoning models: they spend output tokens on thinking, so a
     # single shared ceiling leaves them no room to write the answer (CRM-5510).
     max_completion_tokens = Column(Integer, nullable=True)
     # Relationships
 
-    parent = relationship("AssistantModel", remote_side=[assistant_id], back_populates="subagents")
-    subagents = relationship("AssistantModel", back_populates="parent")
-
     messages = relationship("MessageModel", back_populates="assistant")
     runs = relationship("RunModel", back_populates="assistant")
-    vector_documents = relationship("VectorDocument", back_populates="assistant", cascade="all, delete-orphan")
 
     prompts = relationship("PromptModel", back_populates="assistant")
 
@@ -66,6 +83,7 @@ class PromptModel(Base):
     meta = Column("metadata", JSON)
     # Relations
     assistant = relationship("AssistantModel", back_populates="prompts")
+
     def to_dict(self):
         return {
             "id": self.prompt_id,
@@ -73,8 +91,9 @@ class PromptModel(Base):
             "assistant_id": self.assistant_id,
             "text": self.prompt,
             "language": self.language,
-            "metadata": self.meta
+            "metadata": self.meta,
         }
+
 
 class ThreadModel(Base):
     __tablename__ = "threads"
@@ -137,95 +156,22 @@ class MessageModel(Base):
     created_at = Column(Integer, nullable=False)
 
     thread_id = Column(String(50), ForeignKey("threads.thread_id"))
-    assistant_id = Column(String(50), ForeignKey("assistants.assistant_id"), nullable=True)
+    assistant_id = Column(
+        String(50), ForeignKey("assistants.assistant_id"), nullable=True
+    )
     run_id = Column(String(50), ForeignKey("runs.run_id"), nullable=True)
 
     role = Column(String(50), nullable=False)
     content = Column(Text, nullable=False)
-    attachments = Column(Text, nullable=True)
+    attachments = Column(
+        Text, nullable=True
+    )  # dead column: attachments were removed, kept to avoid ALTER
     meta = Column("metadata", JSON)
     tool_resources = Column(Text, nullable=True)
     # Relationships
     thread = relationship("ThreadModel", back_populates="messages")
     assistant = relationship("AssistantModel", back_populates="messages")
     run = relationship("RunModel", back_populates="messages")
-
-
-class VectorDocument(Base):
-    __tablename__ = "vector_documents"
-
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    assistant_id = Column(String(50), ForeignKey("assistants.assistant_id"), nullable=False)
-
-    milvus_collection = Column(String(255))
-    source = Column(String(255))
-    meta = Column("metadata", JSON)
-    status = Column(String(36))
-    created_at = Column(DateTime, default=datetime.now)
-
-    assistant = relationship("AssistantModel", back_populates="vector_documents")
-
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "assistant_id": self.assistant_id,
-            "milvus_collection": self.milvus_collection,
-            "source": self.source,
-            "meta": self.meta,
-            "status": self.status,
-            "created_at": self.created_at
-        }
-
-class FlowStageModel(Base):
-    __tablename__ = "flow_stages"
-
-    stage_id = Column(String(50), primary_key=True)
-    assistant_id = Column(String(50), ForeignKey("assistants.assistant_id"), nullable=False)
-    name = Column(String(256), nullable=False)
-    prompt = Column(Text, nullable=False)
-    tools = Column(JSON, nullable=True)
-    is_initial = Column(Boolean, default=False)
-    created_at = Column(Integer, nullable=False)
-
-    def to_dict(self):
-        return {
-            "id": self.stage_id,
-            "object": "flow.stage",
-            "assistant_id": self.assistant_id,
-            "name": self.name,
-            "prompt": self.prompt,
-            "tools": self.tools or [],
-            "is_initial": self.is_initial,
-            "created_at": self.created_at,
-        }
-
-
-class FlowTransitionModel(Base):
-    __tablename__ = "flow_transitions"
-
-    transition_id = Column(String(50), primary_key=True)
-    from_stage_id = Column(String(50), ForeignKey("flow_stages.stage_id"), nullable=False)
-    to_stage_id = Column(String(50), ForeignKey("flow_stages.stage_id"), nullable=False)
-    condition = Column(Text, nullable=False)
-    priority = Column(Integer, default=0)
-
-    def to_dict(self):
-        return {
-            "id": self.transition_id,
-            "object": "flow.transition",
-            "from_stage_id": self.from_stage_id,
-            "to_stage_id": self.to_stage_id,
-            "condition": self.condition,
-            "priority": self.priority,
-        }
-
-
-class ThreadFlowStateModel(Base):
-    __tablename__ = "thread_flow_state"
-
-    thread_id = Column(String(50), ForeignKey("threads.thread_id"), primary_key=True)
-    stage_id = Column(String(50), ForeignKey("flow_stages.stage_id"), nullable=False)
-    updated_at = Column(Integer, nullable=False)
 
 
 class PromptVariableModel(Base):
@@ -242,6 +188,48 @@ class PromptVariableModel(Base):
         }
 
 
-ModelBase.metadata.create_all(engine)
+class SideEffectLogModel(Base):
+    __tablename__ = "side_effect_log"
+
+    idempotency_key = Column(String(64), primary_key=True)
+    thread_id = Column(
+        String(50), ForeignKey("threads.thread_id", ondelete="CASCADE"), nullable=True
+    )
+    tool_name = Column(String(100), nullable=False)
+    args = Column(JSON, nullable=True)
+    result = Column(Text, nullable=True)
+    created_at = Column(Integer, nullable=False)
+
+
+class UserFactModel(Base):
+    __tablename__ = "user_facts"
+    __table_args__ = (
+        UniqueConstraint("user_id", "key", name="uq_user_facts_user_key"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(String(100), nullable=False, index=True)
+    key = Column(String(100), nullable=False)
+    fact = Column(Text, nullable=False)
+    source = Column(String(20), nullable=False)  # user | feedback
+    created_at = Column(Integer, nullable=False)
+    expires_at = Column(Integer, nullable=False)
+
+
+class MessageFeedbackModel(Base):
+    __tablename__ = "message_feedback"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    message_id = Column(
+        String(50),
+        ForeignKey("messages.message_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    rating = Column(String(8), nullable=False)
+    correction = Column(Text, nullable=True)
+    created_at = Column(Integer, nullable=False)
+
+
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)

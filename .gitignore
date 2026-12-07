@@ -1,0 +1,2 @@
+# Agent run traces (JSONL per run); TRACE_DIR defaults to <repo root>/evals/results
+evals/results/*.jsonl

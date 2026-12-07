@@ -1,14 +1,16 @@
-import sys
+from __future__ import annotations
+
 import os
+import sys
 
 # This adds your project root to the path so 'sql_services' can be found
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine
 
-from sql_services.models import Base, MYSQL_URI
+from sql_services.models import DATABASE_URL, Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -63,14 +65,11 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    # Use your existing MYSQL_URI instead of the one in alembic.ini
-    connectable = create_engine(MYSQL_URI)
+    # Use your existing DATABASE_URL instead of the one in alembic.ini
+    connectable = create_engine(DATABASE_URL)
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection,
-            target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()

@@ -173,8 +173,10 @@ PySIP.log*
 assistant_app/mcp_server.py
 mcp_server.py
 test_langchain.py
-!/rest/neuro/http-client.private.env.json
 .directory
 docker-compose.yml
 src/apps/ai_agent/deep_agent.py
 src/apps/ai_agent/deep_agent.py
+
+# Agent run traces (JSONL per run)
+evals/results/*.jsonl

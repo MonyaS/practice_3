@@ -1,8 +1,16 @@
-from typing import Dict
+from __future__ import annotations
 
+import time
+from typing import TYPE_CHECKING
 
-from sql_services.models import Session, MessageModel
-import json
+from apps.general.validation import merge_metadata
+from sql_services.models import MessageFeedbackModel, MessageModel, Session
+
+if TYPE_CHECKING:
+    from apps.messages.message_class import Message
+
+# Set by the service itself (tool_call / summary rows); never taken from a client.
+RESERVED_MESSAGE_KEYS = ("type", "kept_from")
 
 # MySQL TEXT holds 65535 bytes; leave headroom for a truncation marker
 _MAX_CONTENT_BYTES = 65000
@@ -28,35 +36,20 @@ def delete_message(thread_id: str, message_id: str):
     """
     with Session() as session:
         try:
-            run = session.query(MessageModel).filter_by(thread_id=thread_id, message_id=message_id).first()
+            run = (
+                session.query(MessageModel)
+                .filter_by(thread_id=thread_id, message_id=message_id)
+                .first()
+            )
             session.delete(run)
             session.commit()
             return True
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
-
-def _dump_attachments(attachments) -> str | None:
-    """Attachments for the TEXT column.
-
-    Until now a Python list went into the column as-is, so it came back as
-    "[{'file_url': ...}]" — a repr, not JSON, unreadable by json.loads. The path
-    apparently never ran with a non-empty value; it does now, for video frames.
-
-    Only links are stored, never file content: the column holds 65 535 bytes.
-    """
-    if attachments is None:
-        return None
-
-    if isinstance(attachments, str):
-        # already serialized (e.g. re-saving a message read from the DB)
-        return attachments
-
-    return json.dumps(attachments, ensure_ascii=False)
-
-def add_message(message: 'Message'):
+def add_message(message: Message):
     """Store message in database.
 
     Args:
@@ -71,28 +64,27 @@ def add_message(message: 'Message'):
                 run_id=message.run_id,
                 role=message.role,
                 content=_truncate_content(message.content),
-                attachments=_dump_attachments(message.attachments),
                 meta=message.metadata,
                 tool_resources=message.tool_resources,
-                created_at=message.created_at
+                created_at=message.created_at,
             )
             session.add(message)
 
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
 
 
 def get_messages_from_filters(
-        thread_id,
-        after=None,
-        before=None,
-        limit=None,
-        offset=None,
-        order=None,
-        run_id=None,
-        message_id=None,
+    thread_id,
+    after=None,
+    before=None,
+    limit=None,
+    offset=None,
+    order=None,
+    run_id=None,
+    message_id=None,
 ) -> tuple[list[MessageModel], int] | MessageModel:
     """Get all messages for thread with optional filters.
 
@@ -123,7 +115,7 @@ def get_messages_from_filters(
         if run_id:
             query = query.filter_by(run_id=str(run_id))
 
-        if order == 'desc':
+        if order == "desc":
             query = query.order_by(MessageModel.created_at.desc())
         else:
             query = query.order_by(MessageModel.created_at.asc())
@@ -138,7 +130,7 @@ def get_messages_from_filters(
         return query.all(), total_count
 
 
-def update_message(thread_id: str, message_id: str, update_data: Dict):
+def update_message(thread_id: str, message_id: str, update_data: dict):
     """Update message in database.
 
     Args:
@@ -148,10 +140,44 @@ def update_message(thread_id: str, message_id: str, update_data: Dict):
     """
     with Session() as session:
         try:
-            if "metadata" in update_data.keys():
-                update_data["meta"] = update_data.pop("metadata")
-            session.query(MessageModel).filter_by(thread_id=thread_id, message_id=message_id).update(update_data)
+            if "metadata" in update_data:
+                # reserved keys (type, kept_from) are internal: not settable and not erasable by a client
+                current = (
+                    session.query(MessageModel)
+                    .filter_by(thread_id=thread_id, message_id=message_id)
+                    .first()
+                )
+                update_data["meta"] = merge_metadata(
+                    update_data.pop("metadata"),
+                    current.meta if current else None,
+                    RESERVED_MESSAGE_KEYS,
+                )
+            session.query(MessageModel).filter_by(
+                thread_id=thread_id, message_id=message_id
+            ).update(update_data)
             session.commit()
-        except Exception as e:
+        except Exception:
             session.rollback()
-            raise e
+            raise
+
+
+def add_feedback(message_id: str, rating: str, correction: str | None) -> None:
+    with Session() as session:
+        try:
+            session.add(
+                MessageFeedbackModel(
+                    message_id=message_id,
+                    rating=rating,
+                    correction=correction,
+                    created_at=int(time.time()),
+                )
+            )
+            session.commit()
+        except Exception:
+            session.rollback()
+            raise
+
+
+def get_message_by_id(message_id: str) -> MessageModel | None:
+    with Session() as session:
+        return session.query(MessageModel).filter_by(message_id=str(message_id)).first()

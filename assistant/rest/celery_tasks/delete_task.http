@@ -1,8 +1,0 @@
-### DELETE Celery periodic task
-@task_id = 1
-DELETE {{host}}/celery-tasks/{{task_id}}
-Accept: application/json, text/plain, */*
-Authorization: Bearer {{token}}
-X-PyCharm: true
-
-###

@@ -1,9 +1,15 @@
+from __future__ import annotations
+
 import uuid
 from datetime import datetime
-from typing import Dict
 
+from apps.general.validation import merge_metadata
 from apps.messages.message_class import Message
-from apps.messages.sql_service import get_messages_from_filters, add_message
+from apps.messages.sql_service import (
+    RESERVED_MESSAGE_KEYS,
+    add_message,
+    get_messages_from_filters,
+)
 from apps.threads.sql_service import add_tread, get_thread_obj_from_id
 
 
@@ -16,20 +22,23 @@ class Thread:
         if created_at:
             self.created_at = created_at
         else:
-            self.created_at = datetime.now().timestamp()
+            self.created_at = datetime.now().timestamp()  # noqa: DTZ005
 
     @classmethod
-    def create_thread(cls, data: Dict):
+    def create_thread(cls, data: dict):
         """
         Create thread object
         :param data:
         :return:
         """
-        # Create thread obj
+        # user_id keys long-term memory: take the client's, or mint one and keep it in the thread
+        metadata = dict(data.get("metadata") or {})
+        if not metadata.get("user_id"):
+            metadata["user_id"] = str(uuid.uuid4())
         thread_obj = cls(
             thread_id=f"thread_{uuid.uuid4()}",
             messages=data.get("messages", []),
-            metadata=data.get("metadata"),
+            metadata=metadata,
             tool_resources=data.get("tool_resources"),
         )
 
@@ -45,8 +54,9 @@ class Thread:
                     thread_id=thread_obj.thread_id,
                     role=message_data["role"],
                     content=message_data["content"],
-                    attachments=message_data.get("attachments"),
-                    metadata=message_data.get("metadata"),
+                    metadata=merge_metadata(
+                        message_data.get("metadata"), None, RESERVED_MESSAGE_KEYS
+                    ),
                     tool_resources=message_data.get("tool_resources"),
                 )
                 add_message(message)
@@ -77,18 +87,18 @@ class Thread:
     def get_threads_from_assistant(cls, assistant_id, **filters):
         """
         Get threads for a specific assistant with pagination support.
-        
+
         Args:
             assistant_id: The assistant ID to filter threads by
             **filters: Additional filters (after, before, limit, offset, order)
-        
+
         Returns:
             dict: Response with threads list and pagination info
         """
         from apps.threads.sql_service import get_threads_from_assistant
-        
+
         threads_list, total_count = get_threads_from_assistant(assistant_id, **filters)
-        
+
         threads_objs = []
         for thread in threads_list:
             messages, _ = get_messages_from_filters(thread_id=thread.thread_id)
@@ -101,7 +111,7 @@ class Thread:
                 created_at=thread.created_at,
             )
             threads_objs.append(thread_obj)
-        
+
         return threads_objs, total_count
 
     def __dict__(self):

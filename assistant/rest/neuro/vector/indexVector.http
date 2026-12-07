@@ -1,6 +1,0 @@
-GET {{host}}/vectors?service=elevenLabs&pagination[per_page]=2&pagination[page]=2
-Accept: application/json, text/plain, */*
-Authorization: Bearer {{token}}
-Content-Type: application/json
-X-PhpStorm: true
-

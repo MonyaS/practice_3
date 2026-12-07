@@ -1,4 +1,9 @@
-def get_list_with_pagination(objects: list, limit: int, offset: int, total_count: int) -> dict:
+from __future__ import annotations
+
+
+def get_list_with_pagination(
+    objects: list, limit: int, offset: int, total_count: int
+) -> dict:
     """Get paginated list with limit, offset and total.
 
     Args:
@@ -16,5 +21,5 @@ def get_list_with_pagination(objects: list, limit: int, offset: int, total_count
         "data": objects,
         "limit": limit,
         "offset": offset,
-        "total": total_count
+        "total": total_count,
     }

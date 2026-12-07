@@ -6,12 +6,15 @@ Content-Type: application/json
 X-PyCharm: true
 
 {
-    "instructions": "Ты получаешь текст-историю и список вопросов к ней. Твоя задача — внимательно прочитать текст, понять его содержание и ответить на вопросы максимально развёрнуто. Отвечай не односложно, а с пояснениями и рассуждениями, опираясь на детали из истории.",
-    "name": "Расказчик",
+    "name": "Storyteller",
+    "provider": "openai",
     "model": "gpt-5-mini-2025-08-07",
-    "assistant_type": "sale_manager",
-    "file_ids":[
-        "https://fs1-dev.itstep.org/api/v1/files/ED8TCILOdwUHXPSjo01uotP7Fn1q_Yrx"
-    ]
+    "prompts": [
+        {
+            "language": "en",
+            "text": "You get a story and questions about it. Read carefully and answer in detail, relying on the story."
+        }
+    ],
+    "tools": ["get_order_information"]
 }
 ###
