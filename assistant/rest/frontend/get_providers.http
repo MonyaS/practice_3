@@ -1,0 +1,7 @@
+### GET Get providers
+GET {{host}}/providers
+Accept: application/json, text/plain, */*
+Content-Type: application/json
+X-PyCharm: true
+
+###

@@ -1,0 +1,9 @@
+GET {{host}}/assistants/agent_01jygrc25ffm6t3hbktsds1k5p
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "elevenLabs"
+}

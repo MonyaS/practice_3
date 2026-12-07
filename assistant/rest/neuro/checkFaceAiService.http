@@ -1,0 +1,20 @@
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "faceAi",
+    "prompt": "https://fsx1.itstep.org/api/v1/files/-MKTES8AALSG07Xzyy9GgptMD7y5Kol5",
+    "model": "OpenCVFaceRecognition",
+    "use_cache": false,
+    "config": {
+        "taskId" : ""
+    }
+}
+
+> {%
+    client.global.set("task_id", response.body.response.task_id);
+%}
+###

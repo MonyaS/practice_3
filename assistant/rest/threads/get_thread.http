@@ -1,0 +1,9 @@
+### GET Retrieve thread
+@thread_id =thread_abc123
+GET {{host}}/threads/{{thread_id}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+###

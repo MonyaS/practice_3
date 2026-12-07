@@ -1,0 +1,10 @@
+GET {{host}}/assistants/get-conversation
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "elevenLabs",
+  "conversation_id": "conv_01jzhyr0r8es5r3efwy8xxnk0h"
+}

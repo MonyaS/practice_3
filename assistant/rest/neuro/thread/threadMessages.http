@@ -1,0 +1,14 @@
+GET {{host}}/threads/get-messages
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "credentials": {},
+  "service": "openAi",
+  "thread": "thread_ytGOrbGnvG9bGTOvVvqab1MI",
+  "cursor": "msg_OOawSnvq9YXa0XWO8aMBMJOV"
+}
+
+###

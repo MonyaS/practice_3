@@ -1,0 +1,44 @@
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "imageAi",
+    "prompt": "Smiling woman 50 years old, wine taster",
+    "model": "StableDiffusionV21",
+    "use_cache": false,
+    "config": {
+        "task": "avatar"
+    }
+}
+
+> {%
+    client.global.set("task_id", response.body.response.task_id);
+%}
+###
+
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "imageAi",
+    "prompt": "Smiling woman 50 years old, wine taster",
+    "model": "StableDiffusionXL",
+    "use_cache": false,
+    "config": {
+        "task": "avatar",
+        "guidance_scale": 5.0,
+        "height": 200,
+        "width": 200
+    }
+}
+
+> {%
+    client.global.set("task_id", response.body.response.task_id);
+%}
+###

@@ -1,0 +1,15 @@
+### POST Modify prompt
+@assistant_id =assistant_abc123
+@prompt_id =prompt_abc123
+POST {{host}}/assistants/{{assistant_id}}/prompts/{{prompt_id}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "text": "You are an expert assistant.",
+    "language": "en",
+    "metadata": {}
+}
+###

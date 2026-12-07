@@ -1,0 +1,22 @@
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "processImageAi",
+    "prompt": "https://fs1.itstep.org/api/v1/files/WsHJZ2Q7HPp72kVFFfA9YTeOgQ4raWNq",
+    "model": "BackgroundRemove",
+    "use_cache": false,
+    "config": {
+      "task": "background"
+    }
+}
+
+> {%
+    client.global.set("task_id", response.body.response.task_id);
+%}
+###
+
+###

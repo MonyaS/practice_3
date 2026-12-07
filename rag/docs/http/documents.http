@@ -1,0 +1,32 @@
+@host = http://localhost:3010
+@token = Bearer {{$dotenv AUTHORIZATION_TOKEN}}
+
+### Create documents: synchronous, returns 201 once the documents are indexed (content is required)
+POST {{host}}/knowledge_base/policies/documents
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "documents": [
+    {"external_id": "policy_v2.md", "content": "Return policy: 30 days...", "metadata": {"title": "Return policy", "version": 2, "updated": "2025-06-15"}},
+    {"external_id": "faq.md", "content": "How to track a parcel..."}
+  ]
+}
+
+### Re-ingest a document by doc_id (same text + metadata -> "unchanged": true, nothing is re-indexed) -> 200
+POST {{host}}/knowledge_base/policies/documents/9c0a4a52-0000-0000-0000-000000000000
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "content": "Updated policy text...",
+  "metadata": {"title": "Return policy", "version": 3}
+}
+
+### List documents with statuses (done / failed)
+GET {{host}}/knowledge_base/policies/documents
+Authorization: {{token}}
+
+### Delete document (document and its chunks) -> 200 {"doc_id": ..., "deleted": true}
+DELETE {{host}}/knowledge_base/policies/documents/9c0a4a52-0000-0000-0000-000000000000
+Authorization: {{token}}

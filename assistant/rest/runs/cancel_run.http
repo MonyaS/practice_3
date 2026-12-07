@@ -1,0 +1,10 @@
+### POST Cancel run
+@thread_id =thread_abc123
+@run_id =run_abc123
+POST {{host}}/threads/{{thread_id}}/runs/{{run_id}}/cancel
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+###

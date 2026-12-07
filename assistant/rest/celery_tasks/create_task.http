@@ -1,0 +1,44 @@
+### POST Create celery periodic task (crontab schedule)
+POST {{host}}/celery-tasks
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "name": "Analyze assistant task",
+    "task": "celery_service.tasks.trigger_logbook_analyze",
+    "crontab": {
+        "minute": "0",
+        "hour": "6",
+        "day_of_week": "mon-fri",
+        "timezone": "Europe/Kyiv"
+    },
+    "kwargs": {
+        "assistant_id": "logbook_mup_comment_analyze",
+        "messages": [
+            "Проанализируй коментарии студентов по всем филиям."
+        ]
+    },
+    "enabled": true
+}
+###
+
+### POST Create celery periodic task (interval schedule)
+POST {{host}}/celery-tasks
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "name": "Interval test task",
+    "task": "celery_service.tasks.trigger_logbook_analyze",
+    "interval": {
+        "every": 30,
+        "period": "minutes"
+    },
+    "kwargs": {},
+    "enabled": false
+}
+###

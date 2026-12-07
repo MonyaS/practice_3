@@ -1,0 +1,15 @@
+### POST Modify run
+@thread_id =thread_abc123
+@run_id =run_abc123
+POST {{host}}/threads/{{thread_id}}/runs/{{run_id}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "metadata": {
+        "user_id": "user_abc123"
+    }
+}
+###

@@ -1,0 +1,13 @@
+PUT {{host}}/vectors/vs_6835eaa6c308819199bc2127e5f473d6
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "name": "some vector db updated",
+  "metadata": {
+    "some_key": "some val"
+  },
+  "service": "openAi"
+}

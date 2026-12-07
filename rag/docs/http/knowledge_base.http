@@ -1,0 +1,31 @@
+@host = http://localhost:3010
+@token = Bearer {{$dotenv AUTHORIZATION_TOKEN}}
+
+### Liveness (no auth)
+GET {{host}}/ping
+
+### Detailed health (token from HEALTH_TOKEN)
+GET {{host}}/health?token={{$dotenv HEALTH_TOKEN}}
+
+### Create knowledge base (external_id is optional: it binds the base to a CMS collection for webhooks)
+POST {{host}}/knowledge_base
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "name": "site-pages",
+  "description": "Site pages",
+  "external_id": "pages"
+}
+
+### List knowledge bases (optionally by external_id)
+GET {{host}}/knowledge_base?external_id=pages
+Authorization: {{token}}
+
+### Get knowledge base by name
+GET {{host}}/knowledge_base/site-pages
+Authorization: {{token}}
+
+### Delete knowledge base (with its documents and their chunks)
+DELETE {{host}}/knowledge_base/site-pages
+Authorization: {{token}}

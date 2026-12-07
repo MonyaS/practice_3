@@ -1,0 +1,7 @@
+### GET List celery periodic tasks
+GET {{host}}/celery-tasks?limit=20&offset=0&enabled=true
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+X-PyCharm: true
+
+###

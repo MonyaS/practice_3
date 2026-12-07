@@ -1,0 +1,20 @@
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "predict",
+    "prompt": "напиши контент по темеs",
+    "model": "maps_questions",
+    "config": {
+        "temperature": 0.7,
+        "max_tokens": 2048,
+        "top_p": 1,
+        "frequency_penalty": 0,
+        "presence_penalty": 0
+    }
+}
+
+###

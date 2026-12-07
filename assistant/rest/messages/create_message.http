@@ -1,0 +1,14 @@
+### POST Create message
+@thread_id =thread_abc123
+POST {{host}}/threads/{{thread_id}}/messages
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "role": "user",
+    "content": "How does AI work? Explain it in simple terms.",
+    "metadata": {}
+}
+###

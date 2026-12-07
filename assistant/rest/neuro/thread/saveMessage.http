@@ -1,0 +1,12 @@
+POST {{host}}/threads/save-message
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "message": "hi2",
+  "credentials": {},
+  "service": "openAi",
+  "thread": "thread_ytGOrbGnvG9bGTOvVvqab1MI"
+}

@@ -1,0 +1,129 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.5 Chrome/138.0.7204.251 Electron/37.6.1 Safari/537.36" version="28.2.5">
+  <diagram name="Page-1" id="-JaI--DdDhxJ7_qHD-YW">
+    <mxGraphModel dx="4209" dy="1777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-14" target="hQVyipaY-nW-u-1nvf5E-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-14" value="" style="rhombus;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="120" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-16" target="hQVyipaY-nW-u-1nvf5E-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-16" value="Создать или получить&lt;div&gt;ассистента из БД&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="230" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-17" target="hQVyipaY-nW-u-1nvf5E-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-17" value="Создать или получить&lt;div&gt;треад (историю) из БД&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="330" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-18" target="hQVyipaY-nW-u-1nvf5E-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-18" value="Создать Run" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="430" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-19" target="hQVyipaY-nW-u-1nvf5E-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-19" value="Создать объект LLMAgent" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="530" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-20" target="hQVyipaY-nW-u-1nvf5E-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-20" value="Создать объект Langchain агента&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Предать в него историю собщений, системный промпт, доступныефункции.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="730" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-27" target="hQVyipaY-nW-u-1nvf5E-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-27" value="Получить из MCP&lt;div&gt;список функий&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="630" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-30" value="Вызвать .invoke() в объекте Langchain" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="830" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-32" target="hQVyipaY-nW-u-1nvf5E-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-32" target="hQVyipaY-nW-u-1nvf5E-43">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="958" />
+              <mxPoint x="630" y="1370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-32" value="Встроеннный цикл в Langchain&lt;div&gt;Работает до тех пор, пока модель не выдаст текстовый ответ пользователю&lt;/div&gt;" style="html=1;dashed=0;whiteSpace=wrap;shape=mxgraph.dfd.loop;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="930" width="260" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-30" target="hQVyipaY-nW-u-1nvf5E-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-34" target="hQVyipaY-nW-u-1nvf5E-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-34" value="Вызвать NeuroChatModel&amp;nbsp;" style="rounded=0;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1020" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-36" target="hQVyipaY-nW-u-1nvf5E-40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="1150" />
+              <mxPoint x="540" y="1260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-36" value="Если вызов&lt;div&gt;функции&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="1110" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.011;entryY=0.426;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-36" target="hQVyipaY-nW-u-1nvf5E-32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="1150" />
+              <mxPoint x="290" y="954" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-40" value="Вызвать функцию, которую хочет моедель" style="whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1230" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.426;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-40" target="hQVyipaY-nW-u-1nvf5E-32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="1260" />
+              <mxPoint x="290" y="954" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-43" target="hQVyipaY-nW-u-1nvf5E-45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-43" value="Сохранить новое сообщение от модели" style="whiteSpace=wrap;html=1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1340" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-45" target="hQVyipaY-nW-u-1nvf5E-47">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-45" value="Сохранить объект&lt;div&gt;Run&lt;/div&gt;" style="whiteSpace=wrap;html=1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1430" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hQVyipaY-nW-u-1nvf5E-47" target="hQVyipaY-nW-u-1nvf5E-49">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-47" value="Отдать пользователю результат от LLM" style="whiteSpace=wrap;html=1;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1530" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hQVyipaY-nW-u-1nvf5E-49" value="" style="rhombus;whiteSpace=wrap;html=1;flipH=0;flipV=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1630" width="80" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

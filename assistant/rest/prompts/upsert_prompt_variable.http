@@ -1,0 +1,12 @@
+### POST Create or update global prompt variable (upsert by name)
+POST {{host}}/prompt-variables
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "name": "office_address",
+    "value": "ул. Центральная, 1"
+}
+###

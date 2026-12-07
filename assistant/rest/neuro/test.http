@@ -1,0 +1,24 @@
+POST https://openrouter.ai/api/v1/chat/completions
+Accept: application/json, text/plain, */*
+Authorization: Bearer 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
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "model": "deepseek/deepseek-chat:free",
+  "messages": [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Hello!"}
+  ],
+  "stream": false
+}
+
+### Upload file to OpenAI (for assistants)
+GET https://api.openai.com/v1/threads/thread_Uc2Ihs4stSo91jTnkZYK1WXR/runs/run_sTNa9N5c8bJSuzWzT2dS06Gj
+Authorization: Bearer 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
+OpenAI-Beta: assistants=v2
+
+
+###
+GET https://api.elevenlabs.io/v1/voices?page_size=1
+xi-api-key: sk_3717109ba1ec90c7601b43262afeed0f4019e18c4a0ab0af

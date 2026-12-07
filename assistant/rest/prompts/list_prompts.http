@@ -1,0 +1,9 @@
+### GET List prompts
+@assistant_id =assistant_abc123
+GET {{host}}/assistants/{{assistant_id}}/prompts
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+###

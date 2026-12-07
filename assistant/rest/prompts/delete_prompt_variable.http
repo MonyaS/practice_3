@@ -1,0 +1,8 @@
+### DELETE Global prompt variable
+@variable_name =office_address
+DELETE {{host}}/prompt-variables/{{variable_name}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+X-PyCharm: true
+
+###

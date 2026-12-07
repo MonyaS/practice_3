@@ -1,0 +1,66 @@
+@host = http://localhost:3010
+@token = Bearer {{$dotenv AUTHORIZATION_TOKEN}}
+
+### CMS webhook bound to knowledge base "site-pages" by URL: upsert a record (any collection) -> 200 (synchronous: indexed before the response)
+POST {{host}}/knowledge_base/site-pages/webhook_update
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "id": "8b718998-ac9d-4bb8-afea-f4b569882aad",
+  "event": "rag.upsert",
+  "payload": {
+    "id": "68f6eab2-15c9-4ba5-967d-b76d92d10761",
+    "model": {
+      "id": "68f6eab2-15c9-4ba5-967d-b76d92d10761",
+      "url": "https://wiki.example/doc/terminy-dostavky",
+      "title": "Терміни доставки",
+      "text": "# Терміни доставки\n\nДоставка з Китаю триває 14 днів.",
+      "language": "uk",
+      "collection": {"id": "0357b512-0000-0000-0000-000000000000", "name": "Доставка"},
+      "breadcrumbs": ["Доставка"]
+    }
+  }
+}
+
+### CMS webhook bound to knowledge base "site-pages" by URL: remove a record (unknown record -> 200, nothing to remove)
+POST {{host}}/knowledge_base/site-pages/webhook_update
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "id": "d47b1dac-932b-4d3f-b020-84e4c43aa28f",
+  "event": "rag.remove",
+  "payload": {"id": "68f6eab2-15c9-4ba5-967d-b76d92d10761", "model": null, "reason": "unflagged"}
+}
+
+### CMS webhook routed by collection: upsert into every knowledge base with external_id == collection.id -> 200 (synchronous: indexed before the response)
+POST {{host}}/knowledge_base/webhook_update
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "id": "8b718998-ac9d-4bb8-afea-f4b569882aad",
+  "event": "rag.upsert",
+  "payload": {
+    "id": "68f6eab2-15c9-4ba5-967d-b76d92d10761",
+    "model": {
+      "id": "68f6eab2-15c9-4ba5-967d-b76d92d10761",
+      "url": "https://wiki.example/doc/terminy-dostavky",
+      "title": "Терміни доставки",
+      "text": "# Терміни доставки\n\nДоставка з Китаю триває 14 днів.",
+      "collection": {"id": "pages", "name": "Pages"}
+    }
+  }
+}
+
+### CMS webhook routed by collection: remove a record from every knowledge base that has it -> 200 (404 if none)
+POST {{host}}/knowledge_base/webhook_update
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "id": "d47b1dac-932b-4d3f-b020-84e4c43aa28f",
+  "event": "rag.remove",
+  "payload": {"id": "68f6eab2-15c9-4ba5-967d-b76d92d10761", "model": null}
+}

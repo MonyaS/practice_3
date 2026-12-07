@@ -1,0 +1,8 @@
+### GET Retrieve celery periodic task
+@task_id = 1
+GET {{host}}/celery-tasks/{{task_id}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+X-PyCharm: true
+
+###

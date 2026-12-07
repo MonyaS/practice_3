@@ -1,0 +1,17 @@
+### POST Create run
+@thread_id =thread_abc123
+POST {{host}}/threads/{{thread_id}}/runs
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "assistant_id": "assistant_3a8233b7-a6e2-4a0b-b5b5-45e255896bac",
+    "model": "gpt-4",
+    "instructions": "Please address the user as Jane Doe. The user has a premium account.",
+    "additional_instructions": "Answer in a friendly tone.",
+    "temperature": 0.7,
+    "top_p": 1.0
+}
+###

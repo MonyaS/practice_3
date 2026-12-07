@@ -1,0 +1,18 @@
+POST {{host}}/threads/submit-func
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "openAi",
+  "credentials": {},
+  "run_id": "run_3L36oWfA62D5bfddQUBqbWnr",
+  "thread_id": "thread_unhvzfPylEB8GIVJko3Z5ach",
+  "tool_outputs": [
+    {
+      "tool_call_id": "call_xIWcetgZfPao9nEMCWbdYrj2",
+      "output": "Міста: Вінниця, Хмельницький, Київ"
+    }
+  ]
+}

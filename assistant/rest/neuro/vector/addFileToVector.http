@@ -1,0 +1,11 @@
+POST {{host}}/vectors/add-file
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "file_url": "https://fs1-dev.itstep.org/api/v1/files/Q8tekQ9Zd5uycpINXx7FnSz5BLfQwzZB",
+  "store_id": "agent_01jygqyr0ke41tcyvc8x3xpew5",
+  "service": "elevenLabs"
+}

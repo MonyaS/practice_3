@@ -1,0 +1,61 @@
+# Local infrastructure for the RAG service: PostgreSQL (with pgvector).
+# The app itself runs on the host (./start.sh) or via the `app` profile services below.
+#
+#   docker compose up -d                          # лише інфраструктура
+#   docker compose --profile app up -d            # + migrate + api
+#
+# Образ застосунку збирається з Dockerfile повністю (залежності + тести всередині збірки).
+# Моделі BAAI/bge-* завантажуються з Hugging Face при першому запуску й кешуються в томі hf_cache.
+#
+# Shared definition for the application containers (profile "app")
+x-app: &app
+  profiles: ["app"]
+  image: rag:local
+  env_file: .env
+  # Connection URLs point at the compose services (they override whatever .env has)
+  environment:
+    DATABASE_URL: postgresql://${DB_USERNAME:-rag}:${DB_PASSWORD:-rag}@postgres:5432/${DB_NAME:-rag}
+    HF_HOME: /hf_cache
+  volumes:
+    - hf_cache:/hf_cache
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${DB_NAME:-rag}
+      POSTGRES_USER: ${DB_USERNAME:-rag}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-rag}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-rag} -d ${DB_NAME:-rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # The only service with a build section: one image, built once, shared by migrate/api.
+  migrate:
+    <<: *app
+    build:
+      context: .
+    command: ["migrate"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: ["api"]
+    ports:
+      - "${PORT:-3010}:3010"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:
+  hf_cache:

@@ -1,0 +1,82 @@
+### heygen avatars
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "heygen",
+    "prompt" : "test",
+    "model": "listAvatars",
+    "config": {
+    }
+}
+
+### heygen voices
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+    "service": "heygen",
+    "prompt" : "test",
+    "model": "listVoices",
+    "config": {
+    }
+}
+
+### heygen video generate
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "heygen",
+  "prompt" : "test",
+  "model": "videoGenerate",
+  "config": {
+    "video_inputs": [
+      {
+        "character": {
+          "type": "avatar",
+          "avatar_id": "Maria_public_20240111",
+          "avatar_style": "normal"
+        },
+        "voice": {
+          "type": "text",
+          "input_text": "We welcome you to Sintegrum! Sintegrum is a unique system that allows you to clone the company's top managers, automatically create new employees without the direct involvement of other workers, and automates the entire process from hiring to certification spіvrobitniki. Sintegrum replaces dozens of third-party documents and add-ons, integrating all spyware intelligence into a single system.",
+          "voice_id": "1bd001e7e50f421d891986aad5158bc8"
+        }
+      }
+    ],
+    "test": true,
+    "caption": false,
+    "dimension": {
+      "width": 640,
+      "height": 480
+    }
+  }
+}
+
+### heygen video status
+POST {{host}}/run
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "heygen",
+  "prompt" : "test",
+  "model": "taskStatus",
+  "config": {
+    "video_id" : "c124995ea4574badbda56d395ecc7ba3"
+  }
+}
+
+###

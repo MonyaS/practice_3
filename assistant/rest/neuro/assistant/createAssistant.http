@@ -1,0 +1,22 @@
+POST {{host}}/assistants
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PhpStorm: true
+
+{
+  "service": "elevenLabs",
+  "model": "gpt-4o",
+  "name": "Test2",
+  "description": "Test2",
+  "instructions": "Search info from your vector store and give me",
+  "metadata": {
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "model_voice_id": "eleven_turbo_v2",
+    "first_message": "Насинай разговор",
+    "language": "en",
+    "max_duration_seconds": 120
+  },
+  "temperature": 1.0,
+  "top_p": 1.0
+}

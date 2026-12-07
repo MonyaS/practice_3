@@ -1,0 +1,23 @@
+### POST Create thread and run
+POST {{host}}/threads/runs
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+{
+    "assistant_id": "assistant_3a8233b7-a6e2-4a0b-b5b5-45e255896bac",
+    "thread": {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Explain deep learning to a 5 year old."
+            }
+        ],
+        "metadata": {}
+    },
+    "model": "gpt-4",
+    "instructions": "You are a helpful assistant.",
+    "temperature": 0.7
+}
+###

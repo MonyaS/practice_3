@@ -1,0 +1,10 @@
+### GET Retrieve message
+@thread_id =thread_abc123
+@message_id =msg_abc123
+GET {{host}}/threads/{{thread_id}}/messages/{{message_id}}
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+###

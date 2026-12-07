@@ -1,0 +1,23 @@
+
+Local
+main: assistant_a77e0ba4-7dd6-4690-84b4-01c98e00b560
+mup analize work: assistant_3afb88d5-610b-4569-8913-738b8798cd22
+mup helper: assistant_3c5b62be-1c0c-404a-9ed8-4b92e9aac5ad
+
+Dev
+main: assistant_7d3ff5b9-2757-49cd-8633-db7bd77e8351
+mup analize work: assistant_55dfa520-b287-4531-875f-e4f1fa56eca0
+mup helper: assistant_97cfb042-31f9-41e3-84dd-e9d2f6aa8d71
+
+
+Dev mup helper:
+main: assistant_eda4989d-508c-4886-8f48-2546796f33c1
+comments analyze: assistant_eb1da0e0-1762-4742-957b-3429acc309c9
+
+Local mup helper:
+main: assistant_62e047d6-7dc7-42a6-b3c6-aa9ed6964296
+comments analyze: assistant_13bc9ae4-c336-424b-bf4b-55962a75e333
+
+Проверка Ессе логбук:
+dev:assistant_ba976adb-90ff-4da0-83d0-9ecd9dfae397
+prod:assistant_0eb5d998-a0c4-4f8a-bae9-9e360cfa0526

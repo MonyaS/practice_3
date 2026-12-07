@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+dist/
+
+# Local config & runtime
+.env
+runtime/
+*.db
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+/data.txt
+/get_documents.sh
+/run.sh
+/test.sh
+
+.pdm-python
+/docker-compose-redis.yaml

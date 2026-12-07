@@ -1,0 +1,22 @@
+@host = http://localhost:3010
+@token = Bearer {{$dotenv AUTHORIZATION_TOKEN}}
+
+### Search: vector top-20 -> bge-reranker -> whole documents; response {"result": "..."} (reranker score 0..1)
+POST {{host}}/knowledge_base/policies/search
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "query": "how many days do I have to return an item",
+  "limit": 5,
+  "score_threshold": 0.51
+}
+
+### Search with defaults (limit 5, score_threshold 0.51)
+POST {{host}}/knowledge_base/policies/search
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+  "query": "refund policy"
+}

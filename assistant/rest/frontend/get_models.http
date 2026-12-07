@@ -1,0 +1,7 @@
+### GET Get models by provider
+GET {{host}}/models?provider=openai
+Accept: application/json, text/plain, */*
+Content-Type: application/json
+X-PyCharm: true
+
+###

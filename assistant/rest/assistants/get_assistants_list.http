@@ -1,0 +1,15 @@
+### GET Get Assistants list
+GET {{host}}/assistants
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+### GET Get Assistants list filtered by type
+GET {{host}}/assistants?assistant_type=sale_manager
+Accept: application/json, text/plain, */*
+Authorization: Bearer {{token}}
+Content-Type: application/json
+X-PyCharm: true
+
+###

@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+.idea
+.vscode
+__pycache__
+*.pyc
+.env
+runtime/
+docs/
+.pytest_cache
+.ruff_cache
