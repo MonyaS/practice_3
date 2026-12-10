@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}Новий асистент{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('admin_assistants') }}">← Асистенти</a></p>
+<h1>Новий асистент</h1>
+
+<form method="post" action="{{ url_for('admin_create_assistant') }}" class="box">
+  <label>Провайдер <select name="provider" required>
+    <option value="openai">openai</option>
+    <option value="gemini">gemini</option>
+    <option value="anthropic">anthropic</option>
+  </select></label>
+  <label>Модель <input name="model" required placeholder="gpt-4o-mini"></label>
+  <label>Псевдонім <input name="alias"></label>
+  <label>Назва <input name="name"></label>
+  <label>Опис <input name="description"></label>
+  <label>Температура <input name="temperature" type="number" step="0.1" value="1.0"></label>
+  <label>Мова системного промпту <input name="prompt_language" value="uk"></label>
+  <label>Текст системного промпту <textarea name="prompt_text" rows="4"></textarea></label>
+
+  <label>Інструменти</label>
+  <p class="tool-picker-actions">
+    <a onclick="document.querySelectorAll('.tool-cb').forEach(c=>c.checked=true);return false;">обрати всі (весь MCP)</a> ·
+    <a onclick="document.querySelectorAll('.tool-cb').forEach(c=>c.checked=false);return false;">зняти всі</a>
+  </p>
+  {% if mcp_error %}
+  <p class="muted" style="color: var(--danger);">⚠ Не вдалося отримати список інструментів MCP: {{ mcp_error }}</p>
+  {% endif %}
+  <div class="tool-list">
+    {% for tool in tools %}
+    <label class="tool-row">
+      <input type="checkbox" class="tool-cb" name="tools" value="{{ tool.name }}">
+      <span><strong>{{ tool.name }}</strong> — <span class="muted">{{ tool.description }}</span></span>
+    </label>
+    {% else %}
+    <p class="muted">Інструментів не знайдено.</p>
+    {% endfor %}
+  </div>
+
+  <button type="submit">Створити</button>
+</form>
+{% endblock %}

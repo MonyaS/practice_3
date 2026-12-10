@@ -12,11 +12,14 @@ from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from redis.asyncio import Redis
+from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import FormData
 
 from apps.admin import actions, auth, queries
 from apps.admin.actions import AdminActionError
 from apps.admin.deps import form_data
+from apps.ai_agent.mcp_client import mcp_client
+from apps.ai_agent.tools.utils import LOCAL_TOOLS
 from apps.general.redis_client import get_redis
 from apps.prompts.sql_service import list_prompt_variables
 
@@ -62,6 +65,21 @@ def format_tool_names(tools: list[dict | str] | None) -> str:
 
 templates.env.filters["ts"] = format_timestamp
 templates.env.filters["tool_names"] = format_tool_names
+
+
+async def available_tools() -> tuple[list[dict[str, str]], str | None]:
+    """Local tools plus a freshly-fetched MCP tool list, for the create/edit tool picker.
+    Returns (tools, error) — on MCP failure the picker still shows local tools instead of 500ing."""
+    tools = [
+        {"name": name, "description": tool.description or ""}
+        for name, tool in LOCAL_TOOLS.items()
+    ]
+    try:
+        mcp_tools = await run_in_threadpool(mcp_client.get_tools)
+    except Exception as e:  # MCP down/unreachable — picker still works with local tools only
+        return tools, str(e)
+    tools += [{"name": t.name, "description": t.description or ""} for t in mcp_tools]
+    return tools, None
 
 
 def render(
@@ -135,14 +153,41 @@ async def admin_assistants(
     )
 
 
+@admin_router.get("/admin/assistants/new")
+async def admin_assistant_new(request: Request) -> HTMLResponse:
+    tools, mcp_error = await available_tools()
+    return render(request, "admin/assistant_new.html", tools=tools, mcp_error=mcp_error)
+
+
 @admin_router.post("/admin/assistants")
-@with_error_redirect("admin_assistants")
-async def admin_create_assistant(request: Request, form: Form) -> None:
-    await actions.create_assistant(form)
+async def admin_create_assistant(request: Request, form: Form) -> Response:
+    # Asymmetric redirect (unlike with_error_redirect): the create form lives on its own page,
+    # so success should land on the list (to see the new row), not back on an empty form.
+    new_url = str(request.app.url_path_for("admin_assistant_new"))
+    try:
+        await actions.create_assistant(form)
+    except (AdminActionError, ValueError) as e:
+        return redirect(f"{new_url}?error={quote(str(e))}")
+    return redirect(str(request.app.url_path_for("admin_assistants")))
+
+
+@admin_router.get("/admin/assistants/{assistant_id}/edit")
+async def admin_assistant_edit(request: Request, assistant_id: str) -> HTMLResponse:
+    assistant = await queries.get_assistant(assistant_id)
+    if not assistant:
+        return not_found(request, "Assistant", assistant_id)
+    tools, mcp_error = await available_tools()
+    return render(
+        request,
+        "admin/assistant_edit.html",
+        assistant=assistant,
+        tools=tools,
+        mcp_error=mcp_error,
+    )
 
 
 @admin_router.post("/admin/assistants/{assistant_id}")
-@with_error_redirect("admin_assistants")
+@with_error_redirect("admin_assistant_edit", "assistant_id")
 async def admin_edit_assistant(request: Request, form: Form, assistant_id: str) -> None:
     await actions.edit_assistant(assistant_id, form)
 

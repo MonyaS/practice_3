@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block title %}Редагування асистента{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('admin_assistants') }}">← Асистенти</a></p>
+<h1>Редагування — {{ assistant.alias or assistant.name or assistant.assistant_id }}</h1>
+<p class="muted">{{ assistant.assistant_id }} · {{ assistant.provider }}/{{ assistant.model }} · інструменти: {{ assistant.tools|tool_names }}</p>
+
+<form method="post" action="{{ url_for('admin_edit_assistant', assistant_id=assistant.assistant_id) }}" class="box">
+  <label>Псевдонім <input name="alias" value="{{ assistant.alias or '' }}"></label>
+  <label>Назва <input name="name" value="{{ assistant.name or '' }}"></label>
+  <label>Опис <input name="description" value="{{ assistant.description or '' }}"></label>
+  <label>Температура <input name="temperature" type="number" step="0.1" value="{{ assistant.temperature }}"></label>
+  <label>Максимум токенів відповіді <input name="max_completion_tokens" value="{{ assistant.max_completion_tokens or '' }}"></label>
+  <label>Ліміт запитів на хвилину (порожньо = за замовчуванням) <input name="rate_limit_per_min" type="number" min="1" value="{{ assistant.rate_limit_per_min if assistant.rate_limit_per_min is not none else '' }}"></label>
+  <label>Денний бюджет, USD (порожньо = за замовчуванням) <input name="daily_budget_usd" type="number" step="0.01" min="0" value="{{ assistant.daily_budget_usd if assistant.daily_budget_usd is not none else '' }}"></label>
+
+  <label>Інструменти</label>
+  <p class="tool-picker-actions">
+    <a onclick="document.querySelectorAll('.tool-cb').forEach(c=>c.checked=true);return false;">обрати всі (весь MCP)</a> ·
+    <a onclick="document.querySelectorAll('.tool-cb').forEach(c=>c.checked=false);return false;">зняти всі</a>
+  </p>
+  {% if mcp_error %}
+  <p class="muted" style="color: var(--danger);">⚠ Не вдалося отримати список інструментів MCP: {{ mcp_error }}</p>
+  {% endif %}
+  <div class="tool-list">
+    {% for tool in tools %}
+    <label class="tool-row">
+      <input type="checkbox" class="tool-cb" name="tools" value="{{ tool.name }}" {{ "checked" if tool.name in (assistant.tools or []) else "" }}>
+      <span><strong>{{ tool.name }}</strong> — <span class="muted">{{ tool.description }}</span></span>
+    </label>
+    {% else %}
+    <p class="muted">Інструментів не знайдено.</p>
+    {% endfor %}
+  </div>
+
+  <button type="submit">Зберегти</button>
+</form>
+{% endblock %}

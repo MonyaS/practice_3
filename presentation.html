@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Фабрика AI-агентів для бізнесу</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121b2e; --panel2:#17213a;
+    --text:#eaf0ff; --muted:#93a1c4; --accent:#5ea1ff; --accent2:#7ee0c3;
+    --warn:#ffb169; --bad:#ff7a93; --line:#24314f;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden;}
+  .deck{height:100vh;width:100vw;position:relative;}
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    justify-content:center;padding:5.5vh 8vw;
+    animation:fade .35s ease;
+  }
+  .slide.active{display:flex;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  h1{font-size:3rem;margin:0 0 0.3em 0;line-height:1.15;color:#fff;}
+  h2{font-size:2.15rem;margin:0 0 0.5em 0;color:#fff;letter-spacing:.2px;}
+  .kicker{color:var(--accent2);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;margin-bottom:.6em;}
+  p.lead{font-size:1.25rem;color:var(--muted);max-width:60ch;}
+  ul.points{list-style:none;margin:0;padding:0;display:grid;gap:14px;}
+  ul.points li{font-size:1.15rem;line-height:1.5;padding-left:2em;position:relative;color:#dfe6ff;}
+  ul.points li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700;}
+  ul.points li.bad::before{content:"✕";color:var(--bad);}
+  ul.points li.good::before{content:"✓";color:var(--accent2);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:start;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw;margin-top:1em;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3em 1.4em;}
+  .card h3{margin:0 0 .35em 0;font-size:1.05rem;color:var(--accent2);}
+  .card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5;}
+  table.biz{width:100%;border-collapse:collapse;margin-top:.8em;font-size:1rem;}
+  table.biz th,table.biz td{padding:.6em 1em;border-bottom:1px solid var(--line);text-align:left;}
+  table.biz th{color:var(--accent2);font-weight:600;}
+  table.biz td{color:#dfe6ff;}
+  .num{font-size:2.6rem;font-weight:700;color:var(--accent2);line-height:1;}
+  .num-label{color:var(--muted);font-size:.9rem;margin-top:.25em;}
+  .stat-row{display:flex;gap:3vw;margin-top:1em;}
+  .footer-logo{position:absolute;bottom:3vh;left:8vw;color:var(--muted);font-size:.85rem;letter-spacing:.08em;}
+  .progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .3s ease;z-index:10;}
+  .nav-hint{position:fixed;bottom:3vh;right:8vw;color:var(--muted);font-size:.85rem;}
+  .slide-no{position:fixed;top:3vh;right:8vw;color:var(--muted);font-size:.85rem;}
+  .small{font-size:.9rem;color:var(--muted);}
+  .badge{display:inline-block;background:rgba(94,161,255,.12);color:var(--accent);
+    border:1px solid rgba(94,161,255,.35);border-radius:999px;padding:.2em .75em;font-size:.8rem;margin:.15em .25em .15em 0;}
+
+  /* org-chart style diagram */
+  .tree{text-align:center;margin-top:1em;}
+  .tree .root{display:inline-block;background:var(--panel2);border:1px solid var(--accent);
+    border-radius:12px;padding:.9em 1.6em;font-weight:700;color:#fff;font-size:1.05rem;}
+  .tree .children{display:flex;justify-content:center;gap:28px;margin-top:34px;position:relative;}
+  .tree .children::before{content:'';position:absolute;top:-17px;left:12%;right:12%;height:1px;background:var(--line);}
+  .tree .children .child{position:relative;flex:1;max-width:220px;}
+  .tree .children .child::before{content:'';position:absolute;top:-17px;left:50%;width:1px;height:17px;background:var(--line);}
+  .tree .child .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8em 1em;}
+  .tree .child .box h4{margin:0 0 .25em 0;font-size:.95rem;color:var(--accent2);}
+  .tree .child .box p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.4;}
+  .tree .children .child.has-below::after{content:'';position:absolute;bottom:-20px;left:50%;width:1px;height:20px;background:var(--line);}
+  .tree .shared-connectors{position:relative;height:38px;}
+  .tree .shared-connectors::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:var(--line);}
+  .tree .shared-layer{display:inline-block;background:var(--panel2);border:1px dashed var(--accent2);
+    border-radius:12px;padding:.7em 1.6em;font-weight:600;color:var(--accent2);font-size:.9rem;}
+
+  /* bottom-shared diagram (case slide) */
+  .tree-down{text-align:center;margin-top:.6em;}
+  .tree-down .children{display:flex;justify-content:center;gap:24px;position:relative;}
+  .tree-down .children .child{position:relative;flex:1;max-width:230px;}
+  .tree-down .child .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8em 1em;}
+  .tree-down .child .box h4{margin:0 0 .25em 0;font-size:.95rem;color:var(--accent2);}
+  .tree-down .child .box p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.4;}
+  .tree-down .connectors{position:relative;height:34px;}
+  .tree-down .connectors::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:var(--line);}
+  .tree-down .children .child::after{content:'';position:absolute;bottom:-17px;left:50%;width:1px;height:17px;background:var(--line);}
+  .tree-down .shared{display:inline-block;margin-top:0;background:var(--panel2);border:1px solid var(--accent2);
+    border-radius:12px;padding:.9em 1.8em;font-weight:700;color:#fff;font-size:1rem;}
+
+  .imgwrap{display:flex;justify-content:center;align-items:center;height:72vh;}
+  .imgwrap img{max-height:100%;max-width:100%;background:#fff;border-radius:10px;padding:14px;}
+
+  .role-compare{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw;margin-top:1em;}
+  .role-compare .card h3{font-size:1.1rem;}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="slide-no" id="slideNo"></div>
+<div class="deck" id="deck">
+
+  <!-- 1: Title -->
+  <section class="slide active">
+    <div class="kicker">Курсовий проєкт · AI Engineering</div>
+    <h1>Фабрика AI-агентів<br>для великого бізнесу</h1>
+    <p class="lead">Один сервіс-платформа замість десятків окремих ботів.</p>
+    <div class="footer-logo">assistant · mcp · rag</div>
+  </section>
+
+  <!-- 2: Problem -->
+  <section class="slide">
+    <div class="kicker">Проблематика</div>
+    <h2>Кожен новий асистент — це новий мікросервіс</h2>
+    <p class="lead">Велика компанія хоче багато асистентів: для клієнтів, для HR, для підтримки,
+      для навчання персоналу. Класичний шлях — окремий сервіс під кожного.</p>
+    <ul class="points" style="margin-top:1.2em;">
+      <li class="bad">Кожен бот — окрема розробка: свій код, своя інфраструктура, свій реліз</li>
+      <li class="bad">Окреме розгортання і підтримка — DevOps-навантаження росте лінійно з кількістю ботів</li>
+      <li class="bad">Дублювання роботи: ліміти, логування, захист від помилок пишуться заново щоразу</li>
+      <li class="bad">Час і гроші на запуск нового асистента </li>
+    </ul>
+  </section>
+
+  <!-- 3: Solution — aggregator -->
+  <section class="slide">
+    <div class="kicker">Рішення</div>
+    <h2>Один сервіс-агрегатор для всіх асистентів</h2>
+    <p class="lead">Замість окремого мікросервісу на кожного бота — один сервіс, що всередині
+      зберігає всіх асистентів і те, що в них спільне.</p>
+    <ul class="points" style="margin-top:1.3em;">
+      <li class="good">Кожен асистент — окремий запис у системі: свій промпт, свої інструменти, своя роль</li>
+      <li class="good">Метрики, алерти, ліміти кроків і бюджету — і спільні і для кожного агента свої</li>
+      <li class="good">Пам'ять і журнал дій ведуться по кожному асистенту окремо, але на спільній інфраструктурі</li>
+      <li class="good">Новий асистент = новий запис у системі, а не новий сервіс</li>
+    </ul>
+  </section>
+
+  <!-- 4: Technical scheme -->
+  <section class="slide">
+    <div class="kicker">Технічна реалізація</div>
+    <h2>Як це влаштовано під капотом</h2>
+    <div class="imgwrap">
+      <img src="Untitled Diagram.jpg" alt="Технічна схема: Assistant, MCP, Rag, Service 1-3, PSql, UI">
+    </div>
+  </section>
+
+  <!-- 5: Real case — two bots -->
+  <section class="slide">
+    <div class="kicker">Реальний кейс · крок 1</div>
+    <h2>Служба підтримки: два боти, одна база знань</h2>
+    <div class="imgwrap" style="height:58vh;">
+      <img src="схема двох ботіів.jpg" alt="Схема: чат-бот клієнтів і чат-бот навчання всередині Assistant, спільні MCP, Rag і сховище">
+    </div>
+    <ul class="points" style="margin-top:.8em;">
+      <li><strong>Чат-бот клієнтів</strong> спілкується з клієнтами, <strong>чат-бот навчання</strong> тренує стажерів —
+        різні ролі, один і той самий Assistant</li>
+      <li>Обидва йдуть тим самим шляхом: MCP → Rag → спільне сховище клієнтської підтримки</li>
+      <li>Відповідальний від відділу підтримки керує обома через UI — без залучення AI-інженера</li>
+    </ul>
+  </section>
+
+  <!-- 6: Real case — third bot reuses the same path -->
+  <section class="slide">
+    <div class="kicker">Реальний кейс · крок 2</div>
+    <h2>Новий бот — той самий шлях, без нової інфраструктури</h2>
+    <div class="imgwrap" style="height:58vh;">
+      <img src="схема трьох ботіів.jpg" alt="Схема: додано загальний чат-бот компанії, що використовує той самий MCP, Rag і сховище">
+    </div>
+    <ul class="points" style="margin-top:.8em;">
+      <li>Відділу потрібен ще один бот — <strong>загальний чат-бот компанії</strong> для будь-якого співробітника</li>
+      <li>Він підключається до того самого Assistant і йде через той самий MCP → Rag → сховище</li>
+      <li>Жодного нового сервісу, нової бази чи окремого розгортання — лише новий запис у платформі</li>
+    </ul>
+  </section>
+
+  <!-- 7: Security -->
+  <section class="slide">
+    <div class="kicker">Безпека</div>
+    <h2>Контроль вбудований у код, а не в промпт</h2>
+    <ul class="points">
+      <li>Дія, що змінює щось реальне (скасувати замовлення, відправити лист) — лише після підтвердження людиною</li>
+      <li>Повторний запит ніколи не створює дубль дії (захист ідемпотентності)</li>
+      <li>Інструкція, "захована" зловмисником у документі, ігнорується — агент не виконує чужі команди</li>
+      <li>Інструменти мають лише потрібні права: читання, білий список операцій, без довільного SQL чи файлової системи</li>
+    </ul>
+  </section>
+
+  <!-- 8: Metrics & alerts -->
+  <section class="slide">
+    <div class="kicker">Спостережуваність</div>
+    <h2>Метрики й алерти для кожного асистента</h2>
+    <div class="grid3">
+      <div class="card"><h3>Затримка й помилки</h3><p>час відповіді, частка "не знаю", кешування</p></div>
+      <div class="card"><h3>Бюджет</h3><p>денний ліміт витрат на асистента, автоматична зупинка при перевищенні</p></div>
+      <div class="card"><h3>Алерт на 80%</h3><p>сповіщення власнику сервісу до того, як бюджет вичерпано повністю</p></div>
+    </div>
+    <p class="lead" style="margin-top:1.3em;">Кожен запит має trace_id — можна точно відтворити, що саме
+      зробив агент і чому.</p>
+  </section>
+
+  <!-- 9: Closing -->
+  <section class="slide">
+    <div class="kicker">Підсумок</div>
+    <h2>Від одного асистента — до фабрики</h2>
+    <ul class="points">
+      <li>Один сервіс-платформа замість мікросервісу на кожного бота</li>
+      <li>Новий асистент — це конфігурація, а не новий проєкт</li>
+      <li>Безпека, пам'ять, метрики й алерти — спільні для всіх, зроблені один раз</li>
+      <li>Керувати асистентами може будь-хто в компанії, не лише AI-інженер</li>
+    </ul>
+    <div class="footer-logo">Дякую за увагу</div>
+  </section>
+
+</div>
+
+<div class="nav-hint">← → або клік: навігація</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function render(){
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    document.getElementById('progress').style.width = ((i+1)/slides.length*100)+'%';
+    document.getElementById('slideNo').textContent = (i+1)+' / '+slides.length;
+  }
+  function go(delta){
+    i = Math.min(slides.length-1, Math.max(0, i+delta));
+    render();
+  }
+  document.addEventListener('keydown', e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) go(1);
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) go(-1);
+  });
+  document.getElementById('deck').addEventListener('click', e=>{
+    const w = window.innerWidth;
+    go(e.clientX > w/2 ? 1 : -1);
+  });
+  render();
+</script>
+</body>
+</html>

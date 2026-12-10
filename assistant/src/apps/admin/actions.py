@@ -71,9 +71,7 @@ def optional_int(form: FormData, name: str) -> int | None:
 async def create_assistant(form: FormData) -> None:
     provider = required(form, "provider")
     model = required(form, "model")
-    tools = [
-        name.strip() for name in (form.get("tools") or "").split(",") if name.strip()
-    ]
+    tools = form.getlist("tools")
     prompt_text = (form.get("prompt_text") or "").strip()
     prompts = (
         [{"language": form.get("prompt_language") or "uk", "text": prompt_text}]
@@ -106,6 +104,7 @@ async def edit_assistant(assistant_id: str, form: FormData) -> None:
             "max_completion_tokens": optional_int(form, "max_completion_tokens"),
             "rate_limit_per_min": optional_int(form, "rate_limit_per_min"),
             "daily_budget_usd": optional_float(form, "daily_budget_usd"),
+            "tools": form.getlist("tools"),
         },
     )
 

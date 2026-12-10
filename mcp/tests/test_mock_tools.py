@@ -292,3 +292,15 @@ async def test_search_http_error_becomes_error_string(rag_transport, status):
 
     assert isinstance(result, str)
     assert str(status) in result and "search_in_knowledge_base" in result
+
+
+@pytest.mark.asyncio
+async def test_search_no_hits_returns_explicit_message(monkeypatch):
+    async def empty_search(query: str, limit: int | None, score_threshold: float | None) -> str:
+        return ""
+
+    monkeypatch.setattr(rag_client, "search", empty_search)
+
+    result = await VectorSearch().run_tool(VectorSearchInput(query="q"))
+
+    assert result == "Нічого релевантного не знайдено."

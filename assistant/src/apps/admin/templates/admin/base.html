@@ -135,6 +135,20 @@
     .box textarea { font-family: "SF Mono", Menlo, monospace; font-size: 12.5px; }
     td select { padding: 5px 8px; font-size: 12.5px; border: 1px solid var(--border); border-radius: 6px; }
 
+    /* --- tool picker (assistant create/edit) --- */
+    .tool-list {
+      max-height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 12px; background: #fff; margin-top: 4px;
+    }
+    .tool-list label.tool-row {
+      display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 5px 0;
+      font-size: 13px; font-weight: 400; text-transform: none; color: var(--text);
+    }
+    .tool-list label.tool-row input { width: auto; margin-top: 3px; }
+    .tool-picker-actions { font-size: 12.5px; margin: 4px 0 0; }
+    .tool-picker-actions a { color: var(--primary); cursor: pointer; text-decoration: none; }
+    .tool-picker-actions a:hover { text-decoration: underline; }
+
     /* --- buttons --- */
     button, .box button { margin-top: 14px; }
     button {

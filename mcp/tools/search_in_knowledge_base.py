@@ -35,4 +35,5 @@ class VectorSearch(AbstractTool):
     @monitor_async_performance
     @catch_tool_errors
     async def run_tool(self, args: VectorSearchInput) -> str:
-        return await rag_client.search(args.query, args.limit, args.score_threshold)
+        result = await rag_client.search(args.query, args.limit, args.score_threshold)
+        return result or "Нічого релевантного не знайдено."
