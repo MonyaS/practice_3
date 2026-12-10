@@ -1,0 +1,2 @@
+{"ts": 1796895613.8909447, "run_id": "run_4f12e6d9-85be-48ce-87ab-52af9bc28731", "type": "run_start", "model": "gpt-6-luna", "max_steps": 8, "resumed": false}
+{"ts": 1796895615.0845323, "run_id": "run_4f12e6d9-85be-48ce-87ab-52af9bc28731", "type": "model_call", "step": 1, "model": "gpt-6-luna", "input_tokens": 713, "output_tokens": 33, "cached_tokens": 0, "cost_usd": 8.779999999999999e-05, "latency_ms": 1193, "tool_calls": ["search_in_knowledge_base"]}

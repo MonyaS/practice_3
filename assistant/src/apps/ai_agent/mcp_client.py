@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 class McpClient:
     """One MultiServerMCPClient per process, driven from a background event-loop thread.
 
-    Flask/waitress workers are sync, so every call is a `run_coroutine_threadsafe(...).result(timeout)`:
+    The agent runs in a sync worker thread, so every call is a `run_coroutine_threadsafe(...).result(timeout)`:
     a hung MCP server blocks a worker for at most `timeout`, never forever.
     The tool list is cached after the first successful load.
     """

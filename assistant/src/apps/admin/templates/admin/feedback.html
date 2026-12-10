@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block title %}Відгуки{% endblock %}
+{% block content %}
+<h1>Відгуки ({{ rows|length }})</h1>
+<p class="muted">Створення/редагування тут немає свідомо: фідбек — це історичний запис оцінки
+  реального користувача, редагування сфальсифікувало б цю історію. Лише видалення, для модерації.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Повідомлення</th><th>Тред</th><th>Оцінка</th><th>Поправка</th><th>Створено</th><th>Дії</th></tr>
+  {% for feedback, message in rows %}
+  <tr>
+    <td class="id-link">{{ feedback.message_id }}</td>
+    <td><a class="id-link" href="{{ url_for('admin_thread_detail', thread_id=message.thread_id) }}">{{ message.thread_id }}</a></td>
+    <td><span class="pill {{ 'pill-ok' if feedback.rating == 'good' else 'pill-bad' }}">{{ feedback.rating }}</span></td>
+    <td>{{ feedback.correction or "-" }}</td>
+    <td>{{ feedback.created_at|ts }}</td>
+    <td>
+      <form method="post" action="{{ url_for('admin_delete_feedback', feedback_id=feedback.id) }}" onsubmit="return confirm('Видалити цей запис фідбеку?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Відгуків ще немає.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

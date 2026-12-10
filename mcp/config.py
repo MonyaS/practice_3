@@ -20,7 +20,7 @@ class Config:
     # Server Configuration
     MCP_SERVER_NAME: str = os.getenv("MCP_SERVER_NAME", "agent_mcp")
     MCP_HOST: str = os.getenv("MCP_HOST", "127.0.0.1")
-    MCP_PORT: int = int(os.getenv("MCP_PORT", "8003"))
+    MCP_PORT: int = int(os.getenv("MCP_PORT", "8013"))
 
     # Optional JSON file that overrides the static mocks (see mocks/__init__.py)
     MCP_DATA_SOURCE: str = os.getenv("MCP_DATA_SOURCE", "")

@@ -3,8 +3,11 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING
 
+from sqlalchemy import select, update
+
 from apps.general.validation import merge_metadata
 from sql_services.models import MessageFeedbackModel, MessageModel, Session
+from sql_services.pagination import fetch_page
 
 if TYPE_CHECKING:
     from apps.messages.message_class import Message
@@ -13,70 +16,71 @@ if TYPE_CHECKING:
 RESERVED_MESSAGE_KEYS = ("type", "kept_from")
 
 # MySQL TEXT holds 65535 bytes; leave headroom for a truncation marker
-_MAX_CONTENT_BYTES = 65000
-_TRUNCATION_MARKER = "…[truncated]"
+MAX_CONTENT_BYTES = 65000
+TRUNCATION_MARKER = "…[truncated]"
 
 
-def _truncate_content(content: str) -> str:
+def truncate_content(content: str) -> str:
     if content is None:
         return content
     encoded = content.encode("utf-8")
-    if len(encoded) <= _MAX_CONTENT_BYTES:
+    if len(encoded) <= MAX_CONTENT_BYTES:
         return content
     # Cut on a byte boundary, then drop the partial trailing char
-    return encoded[:_MAX_CONTENT_BYTES].decode("utf-8", "ignore") + _TRUNCATION_MARKER
+    return encoded[:MAX_CONTENT_BYTES].decode("utf-8", "ignore") + TRUNCATION_MARKER
 
 
-def delete_message(thread_id: str, message_id: str):
+async def delete_message(thread_id: str, message_id: str) -> bool:
     """Delete message from database.
 
     Args:
         thread_id: Thread ID
         message_id: Message ID to delete
     """
-    with Session() as session:
+    async with Session() as session:
         try:
-            run = (
-                session.query(MessageModel)
-                .filter_by(thread_id=thread_id, message_id=message_id)
-                .first()
+            row = await session.scalar(
+                select(MessageModel).where(
+                    MessageModel.thread_id == thread_id,
+                    MessageModel.message_id == message_id,
+                )
             )
-            session.delete(run)
-            session.commit()
+            await session.delete(row)
+            await session.commit()
             return True
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def add_message(message: Message):
+async def add_message(message: Message) -> None:
     """Store message in database.
 
     Args:
         message: Message object to store
     """
-    with Session() as session:
+    async with Session() as session:
         try:
-            message = MessageModel(
-                message_id=message.message_id,
-                thread_id=message.thread_id,
-                assistant_id=message.assistant_id,
-                run_id=message.run_id,
-                role=message.role,
-                content=_truncate_content(message.content),
-                meta=message.metadata,
-                tool_resources=message.tool_resources,
-                created_at=message.created_at,
+            session.add(
+                MessageModel(
+                    message_id=message.message_id,
+                    thread_id=message.thread_id,
+                    assistant_id=message.assistant_id,
+                    run_id=message.run_id,
+                    role=message.role,
+                    content=truncate_content(message.content),
+                    meta=message.metadata,
+                    tool_resources=message.tool_resources,
+                    created_at=message.created_at,
+                )
             )
-            session.add(message)
-
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def get_messages_from_filters(
+async def get_messages_from_filters(
     thread_id,
     after=None,
     before=None,
@@ -85,7 +89,7 @@ def get_messages_from_filters(
     order=None,
     run_id=None,
     message_id=None,
-) -> tuple[list[MessageModel], int] | MessageModel:
+) -> tuple[list[MessageModel], int] | MessageModel | None:
     """Get all messages for thread with optional filters.
 
     Args:
@@ -101,36 +105,30 @@ def get_messages_from_filters(
     Returns:
         Tuple with list of MessageModel objects and total count, or single MessageModel if message_id provided
     """
-    with Session() as session:
-        query = session.query(MessageModel).filter_by(thread_id=str(thread_id))
+    async with Session() as session:
+        query = select(MessageModel).where(MessageModel.thread_id == str(thread_id))
 
         if message_id:
-            query = query.filter_by(message_id=str(message_id))
-            return query.first()
+            return await session.scalar(
+                query.where(MessageModel.message_id == str(message_id))
+            )
 
         if after:
-            query = query.filter(MessageModel.created_at > str(after))
+            query = query.where(MessageModel.created_at > str(after))
         if before:
-            query = query.filter(MessageModel.created_at < str(before))
+            query = query.where(MessageModel.created_at < str(before))
         if run_id:
-            query = query.filter_by(run_id=str(run_id))
+            query = query.where(MessageModel.run_id == str(run_id))
 
         if order == "desc":
             query = query.order_by(MessageModel.created_at.desc())
         else:
             query = query.order_by(MessageModel.created_at.asc())
 
-        total_count = query.count()
-
-        if offset:
-            query = query.offset(int(offset))
-        if limit:
-            query = query.limit(int(limit))
-
-        return query.all(), total_count
+        return await fetch_page(session, query, offset, limit)
 
 
-def update_message(thread_id: str, message_id: str, update_data: dict):
+async def update_message(thread_id: str, message_id: str, update_data: dict) -> None:
     """Update message in database.
 
     Args:
@@ -138,31 +136,34 @@ def update_message(thread_id: str, message_id: str, update_data: dict):
         message_id: Message ID to update
         update_data: Dictionary of fields to update
     """
-    with Session() as session:
+    async with Session() as session:
         try:
+            where = (
+                MessageModel.thread_id == thread_id,
+                MessageModel.message_id == message_id,
+            )
             if "metadata" in update_data:
                 # reserved keys (type, kept_from) are internal: not settable and not erasable by a client
-                current = (
-                    session.query(MessageModel)
-                    .filter_by(thread_id=thread_id, message_id=message_id)
-                    .first()
-                )
+                current = await session.scalar(select(MessageModel).where(*where))
                 update_data["meta"] = merge_metadata(
                     update_data.pop("metadata"),
                     current.meta if current else None,
                     RESERVED_MESSAGE_KEYS,
                 )
-            session.query(MessageModel).filter_by(
-                thread_id=thread_id, message_id=message_id
-            ).update(update_data)
-            session.commit()
+            await session.execute(
+                update(MessageModel)
+                .where(*where)
+                .values(**update_data)
+                .execution_options(synchronize_session=False)
+            )
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def add_feedback(message_id: str, rating: str, correction: str | None) -> None:
-    with Session() as session:
+async def add_feedback(message_id: str, rating: str, correction: str | None) -> None:
+    async with Session() as session:
         try:
             session.add(
                 MessageFeedbackModel(
@@ -172,12 +173,28 @@ def add_feedback(message_id: str, rating: str, correction: str | None) -> None:
                     created_at=int(time.time()),
                 )
             )
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def get_message_by_id(message_id: str) -> MessageModel | None:
-    with Session() as session:
-        return session.query(MessageModel).filter_by(message_id=str(message_id)).first()
+async def delete_feedback(feedback_id: int) -> bool:
+    async with Session() as session:
+        try:
+            row = await session.get(MessageFeedbackModel, feedback_id)
+            if not row:
+                return False
+            await session.delete(row)
+            await session.commit()
+            return True
+        except Exception:
+            await session.rollback()
+            raise
+
+
+async def get_message_by_id(message_id: str) -> MessageModel | None:
+    async with Session() as session:
+        return await session.scalar(
+            select(MessageModel).where(MessageModel.message_id == str(message_id))
+        )

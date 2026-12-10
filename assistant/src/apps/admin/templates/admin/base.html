@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Адмінка{% endblock %} — assistant</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #1f2430;
+      --muted: #6b7280;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --wait-soft: #fffbeb;
+      --wait: #b45309;
+      --sidebar: #171a23;
+      --sidebar-text: #aab0c0;
+      --sidebar-active: #272c3b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- sidebar --- */
+    nav.sidebar {
+      flex: 0 0 220px;
+      background: var(--sidebar);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand {
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 0 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav.sidebar a {
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.12s, color 0.12s;
+    }
+    nav.sidebar a:hover { background: var(--sidebar-active); color: #fff; }
+    nav.sidebar a.active { background: var(--primary); color: #fff; }
+
+    /* --- main --- */
+    main { flex: 1; padding: 32px 40px; max-width: 1280px; min-width: 0; }
+
+    h1 { font-size: 21px; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.2px; }
+    h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 28px 0 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    p.muted, .muted { color: var(--muted); font-size: 13px; }
+
+    /* --- cards / tables --- */
+    /* Width grows with content instead of being squeezed into 100%; the wrapper scrolls
+       horizontally instead of clipping/overlapping when a row (e.g. a long error) is wide. */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      border-collapse: collapse;
+      width: auto;
+      min-width: 100%;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    }
+    th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { background: #fafbfc; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbff; }
+    pre {
+      white-space: pre-wrap; word-break: break-word; margin: 0; font-size: 12px;
+      font-family: "SF Mono", Menlo, monospace; color: #374151;
+      max-width: 480px; max-height: 220px; overflow: auto;
+    }
+    a.id-link, .id-link { font-family: "SF Mono", Menlo, monospace; font-size: 12.5px; }
+    a.id-link { color: var(--primary); text-decoration: none; }
+    a.id-link:hover { text-decoration: underline; }
+
+    /* --- pills --- */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600;
+      background: #f3f4f6; color: #4b5563;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-bad { background: var(--danger-soft); color: var(--danger); }
+    .pill-wait { background: var(--wait-soft); color: var(--wait); }
+
+    /* --- forms / cards --- */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin: 10px 0 18px;
+      max-width: 640px;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
+    }
+    .box label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 12px; margin-bottom: 4px; }
+    .box input, .box select, .box textarea {
+      width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 13.5px;
+      border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--text);
+      font-family: inherit;
+    }
+    .box input:focus, .box select:focus, .box textarea:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .box textarea { font-family: "SF Mono", Menlo, monospace; font-size: 12.5px; }
+    td select { padding: 5px 8px; font-size: 12.5px; border: 1px solid var(--border); border-radius: 6px; }
+
+    /* --- buttons --- */
+    button, .box button { margin-top: 14px; }
+    button {
+      padding: 7px 16px; cursor: pointer; font-size: 13px; font-weight: 600;
+      border-radius: 7px; border: 1px solid transparent;
+      background: var(--primary); color: #fff; transition: background 0.12s;
+    }
+    button:hover { background: var(--primary-dark); }
+    td button, td select { margin-top: 0; }
+    button.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    button.danger:hover { background: #fee2e2; }
+    button:disabled { cursor: not-allowed; opacity: 0.7; }
+    form.inline { display: inline-flex; gap: 6px; align-items: center; margin: 0 6px 0 0; }
+
+    /* --- chat: thinking indicator --- */
+    @keyframes thinking-bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dots { display: inline-flex; gap: 4px; padding: 2px 4px; }
+    .typing-dots span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--muted);
+      animation: thinking-bounce 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* --- misc --- */
+    details > summary {
+      cursor: pointer; font-size: 12.5px; color: var(--primary); font-weight: 600;
+      list-style: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 0;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: "›"; display: inline-block; transition: transform 0.12s; }
+    details[open] > summary::before { transform: rotate(90deg); }
+    .error-banner {
+      background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger);
+      padding: 10px 16px; margin-bottom: 18px; border-radius: 8px; font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="brand">🤖 Адмінка асистента</div>
+    <a href="/admin" class="{{ 'active' if request.url.path == '/admin' else '' }}">📊 Дашборд</a>
+    <a href="/admin/assistants" class="{{ 'active' if '/admin/assistants' in request.url.path else '' }}">🧠 Асистенти</a>
+    <a href="/admin/prompt-variables" class="{{ 'active' if '/admin/prompt-variables' in request.url.path else '' }}">🧩 Змінні промптів</a>
+    <a href="/admin/chat" class="{{ 'active' if '/admin/chat' in request.url.path else '' }}">💬 Чат</a>
+    <a href="/admin/threads" class="{{ 'active' if '/admin/threads' in request.url.path else '' }}">🧵 Треди</a>
+    <a href="/admin/runs" class="{{ 'active' if '/admin/runs' in request.url.path else '' }}">▶️ Запуски</a>
+    <a href="/admin/side-effects" class="{{ 'active' if '/admin/side-effects' in request.url.path else '' }}">🛡️ Побічні ефекти</a>
+    <a href="/admin/facts" class="{{ 'active' if '/admin/facts' in request.url.path else '' }}">📌 Факти</a>
+    <a href="/admin/feedback" class="{{ 'active' if '/admin/feedback' in request.url.path else '' }}">👍 Відгуки</a>
+  </nav>
+  <main>
+    {% if request.query_params.get("error") %}
+    <div class="error-banner">⚠ {{ request.query_params.get("error") }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

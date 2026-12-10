@@ -90,14 +90,14 @@ class Run:
         self.language = language
 
     @staticmethod
-    def runs_list(data: dict) -> dict:
+    async def runs_list(data: dict) -> dict:
         """
         Get list of Run.
         :param data:
         :return:
         """
         # Create thread obj
-        runs, total_count = get_runs_from_filters(
+        runs, total_count = await get_runs_from_filters(
             thread_id=data["thread_id"],
             after=data.get("after"),
             before=data.get("before"),
@@ -114,14 +114,14 @@ class Run:
         )
 
     @classmethod
-    def get_run_from_id(cls, thread_id, run_id):
+    async def get_run_from_id(cls, thread_id, run_id):
         """
         Get Message obj from db
         :param thread_id:
         :param run_id:
         :return:
         """
-        run = get_runs_from_filters(thread_id=thread_id, run_id=run_id)
+        run = await get_runs_from_filters(thread_id=thread_id, run_id=run_id)
         if not run:
             return None
         run_obj = cls.from_db_data(run)
@@ -162,34 +162,36 @@ class Run:
         )
 
     @classmethod
-    def get_run_for_execution(cls, thread_id, run_id):
+    async def get_run_for_execution(cls, thread_id, run_id):
         """Run with real Thread (messages loaded) and Assistant domain objects, for resuming after confirm."""
-        run = cls.get_run_from_id(thread_id, run_id)
+        run = await cls.get_run_from_id(thread_id, run_id)
         if not run:
             return None
-        run.thread = Thread.get_thread_from_id(thread_id)
-        run.assistant = Assistant.get_assistant_from_id(run.assistant.assistant_id)
+        run.thread = await Thread.get_thread_from_id(thread_id)
+        run.assistant = await Assistant.get_assistant_from_id(
+            run.assistant.assistant_id
+        )
         return run
 
     @classmethod
-    def modify_run(cls, thread_id, run_id, data: dict):
+    async def modify_run(cls, thread_id, run_id, data: dict):
         """Apply a client update (metadata only); None when the run does not exist."""
-        stored = get_runs_from_filters(thread_id=thread_id, run_id=run_id)
+        stored = await get_runs_from_filters(thread_id=thread_id, run_id=run_id)
         if not stored:
             return None
         if "metadata" in data:
             data["metadata"] = merge_metadata(
                 data["metadata"], stored.meta, RESERVED_RUN_KEYS
             )
-        update_run(thread_id, run_id, data)
-        return cls.get_run_from_id(thread_id, run_id)
+        await update_run(thread_id, run_id, data)
+        return await cls.get_run_from_id(thread_id, run_id)
 
     @classmethod
-    def add_run(cls, data):
+    async def add_run(cls, data):
         created_at = datetime.now().timestamp()  # noqa: DTZ005
 
-        thread = Thread.get_thread_from_id(data["thread_id"])
-        assistant = Assistant.get_assistant_from_id(data["assistant_id"])
+        thread = await Thread.get_thread_from_id(data["thread_id"])
+        assistant = await Assistant.get_assistant_from_id(data["assistant_id"])
         # additional_instructions has no column of its own; keep it in metadata so confirm can rebuild the prompt
         metadata = merge_metadata(data.get("metadata"), None, RESERVED_RUN_KEYS)
         if data.get("additional_instructions"):

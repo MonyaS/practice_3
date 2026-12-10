@@ -1,8 +1,11 @@
 import pytest
 import requests
 
-
-PROMPT_PAYLOAD = {"text": "You are a helpful assistant.", "language": "en", "metadata": {}}
+PROMPT_PAYLOAD = {
+    "text": "You are a helpful assistant.",
+    "language": "en",
+    "metadata": {},
+}
 
 
 class TestCreatePrompt:
@@ -10,7 +13,9 @@ class TestCreatePrompt:
         assistant_id = created_assistant["id"]
         payload = {"text": "Test prompt", "language": "fr", "metadata": {}}
         resp = requests.post(
-            f"{base_url}/assistants/{assistant_id}/prompts", json=payload, headers=headers
+            f"{base_url}/assistants/{assistant_id}/prompts",
+            json=payload,
+            headers=headers,
         )
         assert resp.status_code == 202
 
@@ -18,7 +23,9 @@ class TestCreatePrompt:
         assistant_id = created_assistant["id"]
         payload = {"text": "Shape test prompt", "language": "de", "metadata": {}}
         resp = requests.post(
-            f"{base_url}/assistants/{assistant_id}/prompts", json=payload, headers=headers
+            f"{base_url}/assistants/{assistant_id}/prompts",
+            json=payload,
+            headers=headers,
         )
         data = resp.json()
         assert "id" in data
@@ -34,12 +41,16 @@ class TestCreatePrompt:
         )
         assert resp.status_code == 404
 
-    def test_create_duplicate_language_returns_422(self, base_url, headers, created_assistant):
+    def test_create_duplicate_language_returns_422(
+        self, base_url, headers, created_assistant
+    ):
         assistant_id = created_assistant["id"]
         # "en" prompt already exists from assistant creation fixture
         payload = {"text": "Another english prompt", "language": "en", "metadata": {}}
         resp = requests.post(
-            f"{base_url}/assistants/{assistant_id}/prompts", json=payload, headers=headers
+            f"{base_url}/assistants/{assistant_id}/prompts",
+            json=payload,
+            headers=headers,
         )
         assert resp.status_code == 422
 
@@ -83,7 +94,9 @@ class TestModifyPrompt:
         assistant_id = created_assistant["id"]
         payload = {"text": "Modify me prompt", "language": "pl", "metadata": {}}
         resp = requests.post(
-            f"{base_url}/assistants/{assistant_id}/prompts", json=payload, headers=headers
+            f"{base_url}/assistants/{assistant_id}/prompts",
+            json=payload,
+            headers=headers,
         )
         return resp.json(), assistant_id
 
@@ -112,7 +125,9 @@ class TestDeletePrompt:
     @pytest.fixture()
     def assistant_with_two_prompts(self, base_url, headers, assistant_payload):
         # Create a fresh assistant with one prompt, then add a second
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
         prompt_resp = requests.post(
             f"{base_url}/assistants/{assistant_id}/prompts",
@@ -135,7 +150,9 @@ class TestDeletePrompt:
         assert data["deleted"] is True
 
     def test_delete_last_prompt_returns_422(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
 
         # Get the only prompt
@@ -216,7 +233,9 @@ class TestPromptVariables:
             json={"name": self.VAR_NAME, "value": "to delete"},
             headers=headers,
         )
-        resp = requests.delete(f"{base_url}/prompt-variables/{self.VAR_NAME}", headers=headers)
+        resp = requests.delete(
+            f"{base_url}/prompt-variables/{self.VAR_NAME}", headers=headers
+        )
         assert resp.status_code == 200
         data = resp.json()
         assert data["object"] == "prompt.variable.deleted"

@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% block title %}Факти{% endblock %}
+{% block content %}
+<h1>Запам'ятані факти ({{ facts|length }})</h1>
+
+<details class="box">
+  <summary>+ Новий факт</summary>
+  <form method="post" action="{{ url_for('admin_create_fact') }}">
+    <label>User ID <input name="user_id" required></label>
+    <label>Ключ (короткий, стабільний) <input name="key" required></label>
+    <label>Факт (одне речення) <input name="fact" required></label>
+    <label>Джерело <select name="source">
+      <option value="user">user</option>
+      <option value="feedback">feedback</option>
+    </select></label>
+    <button type="submit">Зберегти</button>
+  </form>
+</details>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Користувач</th><th>Ключ</th><th>Факт</th><th>Джерело</th><th>Створено</th><th>Спливає</th><th>Дії</th></tr>
+  {% for f in facts %}
+  <tr>
+    <td>{{ f.user_id }}</td>
+    <td>{{ f.key }}</td>
+    <td>{{ f.fact }}</td>
+    <td>{{ f.source }}</td>
+    <td>{{ f.created_at|ts }}</td>
+    <td>{{ f.expires_at|ts }}</td>
+    <td>
+      <details>
+        <summary>редагувати</summary>
+        <form method="post" action="{{ url_for('admin_edit_fact', user_id=f.user_id, key=f.key) }}" class="box">
+          <label>Факт <input name="fact" value="{{ f.fact }}"></label>
+          <p class="muted">Збереження перезапускає TTL цього факту (так само, як інструмент агента `remember_fact`).</p>
+          <button type="submit">Зберегти</button>
+        </form>
+      </details>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_fact', fact_id=f.id) }}" onsubmit="return confirm('Забути цей факт?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">Фактів ще не запам'ятано.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

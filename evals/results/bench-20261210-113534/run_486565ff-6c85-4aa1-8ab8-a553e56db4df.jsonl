@@ -1,0 +1,3 @@
+{"ts": 1796895343.6339843, "run_id": "run_486565ff-6c85-4aa1-8ab8-a553e56db4df", "type": "run_start", "model": "gpt-6-luna", "max_steps": 8, "resumed": false}
+{"ts": 1796895345.133663, "run_id": "run_486565ff-6c85-4aa1-8ab8-a553e56db4df", "type": "model_call", "step": 1, "model": "gpt-6-luna", "input_tokens": 2649, "output_tokens": 66, "cached_tokens": 2646, "cost_usd": 5.9760000000000004e-05, "latency_ms": 1499, "tool_calls": []}
+{"ts": 1796895345.1337557, "run_id": "run_486565ff-6c85-4aa1-8ab8-a553e56db4df", "type": "run_end", "stop_reason": "answer", "error": null, "input_tokens": 2649, "output_tokens": 66, "cached_tokens": 2646, "total_tokens": 2715, "cost_usd": 5.9760000000000004e-05, "steps": 1}

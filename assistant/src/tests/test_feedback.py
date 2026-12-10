@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import asyncio
+
 from helpers import (
     answer,
     make_assistant,
@@ -40,16 +42,14 @@ def test_invalid_rating_is_422(client, auth, agent_env):
 def test_good_stores_no_fact(client, auth, agent_env):
     _, message_id = answered_thread(client, auth, agent_env)
     response = rate(client, auth, message_id, rating="good")
-    assert response.status_code == 200 and response.get_json()["remembered"] is False
-    assert get_active_facts("u1", 10) == []
+    assert response.status_code == 200 and response.json()["remembered"] is False
+    assert asyncio.run(get_active_facts("u1", 10)) == []
 
 
 def test_bad_without_correction_stores_no_fact(client, auth, agent_env):
     _, message_id = answered_thread(client, auth, agent_env)
-    assert (
-        rate(client, auth, message_id, rating="bad").get_json()["remembered"] is False
-    )
-    assert get_active_facts("u1", 10) == []
+    assert rate(client, auth, message_id, rating="bad").json()["remembered"] is False
+    assert asyncio.run(get_active_facts("u1", 10)) == []
 
 
 def test_bad_with_correction_becomes_a_feedback_fact_of_the_threads_user(
@@ -62,20 +62,20 @@ def test_bad_with_correction_becomes_a_feedback_fact_of_the_threads_user(
         ).status_code
         == 200
     )
-    (fact,) = get_active_facts("u1", 10)
+    (fact,) = asyncio.run(get_active_facts("u1", 10))
     assert (
         fact.key == f"feedback:{message_id}"
         and fact.source == "feedback"
         and fact.fact == "Delivery takes 3 days."
     )
-    assert Fact.facts_block("u2") == ""
+    assert asyncio.run(Fact.facts_block("u2")) == ""
 
 
 def test_rating_again_replaces_the_fact(client, auth, agent_env):
     _, message_id = answered_thread(client, auth, agent_env)
     rate(client, auth, message_id, rating="bad", correction="first")
     rate(client, auth, message_id, rating="bad", correction="second")
-    assert [f.fact for f in get_active_facts("u1", 10)] == ["second"]
+    assert [f.fact for f in asyncio.run(get_active_facts("u1", 10))] == ["second"]
 
 
 def test_next_request_of_the_same_user_sees_the_correction(client, auth, agent_env):
@@ -101,6 +101,6 @@ def test_long_correction_is_truncated_into_the_fact(client, auth, agent_env):
 
     _, message_id = answered_thread(client, auth, agent_env)
     response = rate(client, auth, message_id, rating="bad", correction="y" * 2000)
-    assert response.status_code == 200 and response.get_json()["remembered"] is True
-    (fact,) = get_active_facts("u1", 10)
+    assert response.status_code == 200 and response.json()["remembered"] is True
+    (fact,) = asyncio.run(get_active_facts("u1", 10))
     assert len(fact.fact) == MAX_FACT_CHARS

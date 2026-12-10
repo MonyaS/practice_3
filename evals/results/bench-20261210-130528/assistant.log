@@ -1,0 +1,140 @@
+INFO:     Will watch for changes in these directories: ['/home/monyaw/Desktop/courses_ai/practice_3/assistant']
+INFO:     Uvicorn running on http://127.0.0.1:3099 (Press CTRL+C to quit)
+INFO:     Started reloader process [162038] using StatReload
+INFO:     Started server process [162045]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52882 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52886 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52898 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52900 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52902 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52918 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52924 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52936 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52942 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52954 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52964 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52972 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:52988 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53004 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53008 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53022 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53032 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53048 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53054 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53068 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53074 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53082 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53092 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53108 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53124 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53134 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53138 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53154 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53170 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53176 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53190 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53200 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53214 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53220 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53234 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53248 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53262 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53274 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53300 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53316 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53328 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53338 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53348 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53350 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53352 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53364 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53368 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53382 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53398 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53412 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53424 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53430 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53444 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53450 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53462 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53468 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53474 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53486 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53496 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53504 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53510 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53522 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53530 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53544 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53560 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53576 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53588 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53594 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53608 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53624 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53630 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53634 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53644 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53656 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53668 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53680 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53694 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53704 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53718 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53724 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53726 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53732 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53734 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53736 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53744 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53760 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53770 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53772 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53782 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53788 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53804 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53814 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53816 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53822 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53838 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53854 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53856 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53870 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53882 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53886 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53900 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53902 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53906 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53914 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53916 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53928 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53942 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53948 - "POST /threads/runs HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53950 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53956 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53960 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53968 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53972 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53974 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53978 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:53992 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54006 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54020 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54022 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54024 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54034 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54040 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54046 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54054 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54064 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54070 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54074 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:54090 - "POST /threads/runs/stream HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [162045]
+INFO:     Stopping reloader process [162038]

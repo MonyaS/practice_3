@@ -23,20 +23,53 @@ if src not in sys.path:
 import pytest
 
 
+@pytest.fixture(scope="session", autouse=True)
+def dispose_engine():
+    """The aiosqlite worker thread is non-daemon: close the shared connection or pytest never exits."""
+    yield
+    import asyncio
+
+    from sql_services.models import engine
+
+    asyncio.run(engine.dispose())
+
+
 @pytest.fixture(autouse=True)
 def clean_db():
+    import asyncio
+
     from sql_services.models import Base, engine
 
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
+    async def reset() -> None:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+            await conn.run_sync(Base.metadata.create_all)
+
+    asyncio.run(reset())
     yield
+
+
+@pytest.fixture(autouse=True)
+def redis():
+    """Every test gets its own empty fake Redis through `dependency_overrides[get_redis]` (no network)."""
+    from fakeredis import FakeAsyncRedis, FakeServer
+
+    from app import app
+    from apps.general.redis_client import get_redis
+
+    fake = FakeAsyncRedis(server=FakeServer(), decode_responses=True)
+    app.dependency_overrides[get_redis] = lambda: fake
+    yield fake
+    app.dependency_overrides.pop(get_redis, None)
 
 
 @pytest.fixture
 def client():
+    from fastapi.testclient import TestClient
+
     from app import app
 
-    return app.test_client()
+    return TestClient(app, follow_redirects=False)
 
 
 @pytest.fixture

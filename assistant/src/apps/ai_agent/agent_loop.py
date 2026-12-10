@@ -9,13 +9,14 @@ from enum import Enum
 from langchain_core.messages import AIMessage, BaseMessage, ToolCall, ToolMessage
 
 import config
+from apps.ai_agent.guardrails import mask_messages
 from apps.ai_agent.tool_layer import (
     KIND_NEEDS_CONFIRMATION,
     KIND_TIMEOUT,
     STOPPING_KINDS,
     ToolLayer,
 )
-from apps.ai_agent.tools.debug_middleware import calculate_cost, usage_of
+from apps.ai_agent.tools.debug_middleware import calculate_cost, pricing_model, usage_of
 from apps.ai_agent.trace import Tracer
 
 log = logging.getLogger(__name__)
@@ -106,6 +107,8 @@ class AgentLoop:
             config.REQUEST_TIMEOUT_S if request_timeout_s is None else request_timeout_s
         )
         self.clock = clock
+        # Live token totals of the current run(): readable even when run() raises midway.
+        self.usage: dict = {}
 
     def run(
         self,
@@ -123,6 +126,7 @@ class AgentLoop:
             "cost_usd": 0.0,
             "steps": 0,
         }
+        self.usage = totals
         started = self.clock()
         pending = dangling_tool_calls(history)
         self.tracer.event(
@@ -214,7 +218,9 @@ class AgentLoop:
 
             call_started = self.clock()
             try:
-                ai = self.model.invoke(history)
+                ai = self.model.invoke(
+                    mask_messages(history)
+                )  # PII never leaves; DB/`new` keep the originals
             except Exception as e:
                 log.exception("Model call failed")
                 return finish(
@@ -222,8 +228,11 @@ class AgentLoop:
                 )
 
             usage = usage_of(ai)
+            answered_by = pricing_model(
+                (ai.response_metadata or {}).get("model_name"), self.model_name
+            )
             cost = calculate_cost(
-                self.model_name,
+                answered_by,
                 usage["input_tokens"],
                 usage["output_tokens"],
                 usage["cached_tokens"],
@@ -237,7 +246,7 @@ class AgentLoop:
             self.tracer.event(
                 "model_call",
                 step=totals["steps"],
-                model=self.model_name,
+                model=answered_by,
                 **usage,
                 cost_usd=cost,
                 latency_ms=int((self.clock() - call_started) * 1000),

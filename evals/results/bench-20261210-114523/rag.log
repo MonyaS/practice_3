@@ -1,0 +1,197 @@
+INFO:     127.0.0.1:36294 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53588 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45386 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34336 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37356 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49722 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46976 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46356 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:46:44,170 INFO rag: Vector search: 20 candidates in 509 ms
+2026-12-10 09:46:51,754 INFO rag: Rerank: 3 candidates in 7584 ms
+INFO:     172.24.0.6:57054 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34294 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:46:55,932 INFO rag: Vector search: 20 candidates in 118 ms
+2026-12-10 09:46:57,404 INFO rag: Rerank: 3 candidates in 1471 ms
+INFO:     172.24.0.6:43814 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:00,984 INFO rag: Vector search: 20 candidates in 119 ms
+INFO:     127.0.0.1:42422 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:02,671 INFO rag: Rerank: 3 candidates in 1687 ms
+INFO:     172.24.0.6:43816 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:08,512 INFO rag: Vector search: 20 candidates in 168 ms
+2026-12-10 09:47:10,519 INFO rag: Rerank: 3 candidates in 2007 ms
+INFO:     172.24.0.6:43406 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42014 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:16,341 INFO rag: Vector search: 20 candidates in 124 ms
+2026-12-10 09:47:18,084 INFO rag: Rerank: 3 candidates in 1743 ms
+INFO:     172.24.0.6:49810 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:20,180 INFO rag: Vector search: 20 candidates in 212 ms
+INFO:     127.0.0.1:54380 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:22,444 INFO rag: Rerank: 3 candidates in 2263 ms
+INFO:     172.24.0.6:49822 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:26,054 INFO rag: Vector search: 20 candidates in 217 ms
+2026-12-10 09:47:29,685 INFO rag: Rerank: 3 candidates in 3631 ms
+INFO:     172.24.0.6:56700 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:31,615 INFO rag: Vector search: 20 candidates in 117 ms
+INFO:     127.0.0.1:57356 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:33,327 INFO rag: Rerank: 3 candidates in 1712 ms
+INFO:     172.24.0.6:56704 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:36,837 INFO rag: Vector search: 20 candidates in 169 ms
+2026-12-10 09:47:38,895 INFO rag: Rerank: 3 candidates in 2057 ms
+INFO:     172.24.0.6:58864 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:41,911 INFO rag: Vector search: 20 candidates in 157 ms
+INFO:     127.0.0.1:34970 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:44,212 INFO rag: Rerank: 3 candidates in 2301 ms
+INFO:     172.24.0.6:58868 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:46,270 INFO rag: Vector search: 20 candidates in 165 ms
+2026-12-10 09:47:48,049 INFO rag: Rerank: 3 candidates in 1779 ms
+INFO:     172.24.0.6:43874 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:51,072 INFO rag: Vector search: 20 candidates in 204 ms
+INFO:     127.0.0.1:39576 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:47:52,885 INFO rag: Rerank: 3 candidates in 1813 ms
+INFO:     172.24.0.6:43884 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:47:56,233 INFO rag: Vector search: 20 candidates in 150 ms
+2026-12-10 09:47:58,310 INFO rag: Rerank: 3 candidates in 2076 ms
+INFO:     172.24.0.6:45042 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:48:00,552 INFO rag: Vector search: 20 candidates in 158 ms
+INFO:     127.0.0.1:38252 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:02,699 INFO rag: Rerank: 3 candidates in 2147 ms
+INFO:     172.24.0.6:45044 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:48:06,048 INFO rag: Vector search: 20 candidates in 186 ms
+2026-12-10 09:48:07,969 INFO rag: Rerank: 3 candidates in 1922 ms
+INFO:     172.24.0.6:37882 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:48:11,152 INFO rag: Vector search: 20 candidates in 120 ms
+INFO:     127.0.0.1:44742 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:13,283 INFO rag: Rerank: 3 candidates in 2131 ms
+INFO:     172.24.0.6:37886 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:48:17,863 INFO rag: Vector search: 20 candidates in 159 ms
+2026-12-10 09:48:19,807 INFO rag: Rerank: 3 candidates in 1944 ms
+INFO:     172.24.0.6:57772 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54850 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:23,234 INFO rag: Vector search: 20 candidates in 127 ms
+2026-12-10 09:48:24,633 INFO rag: Rerank: 3 candidates in 1398 ms
+INFO:     172.24.0.6:57788 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38910 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:38,129 INFO rag: Vector search: 20 candidates in 148 ms
+2026-12-10 09:48:39,943 INFO rag: Rerank: 3 candidates in 1813 ms
+INFO:     172.24.0.6:42520 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34896 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:48,871 INFO rag: Vector search: 20 candidates in 116 ms
+2026-12-10 09:48:50,410 INFO rag: Rerank: 3 candidates in 1539 ms
+INFO:     172.24.0.6:55342 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41358 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:48:53,844 INFO rag: Vector search: 20 candidates in 121 ms
+2026-12-10 09:48:55,746 INFO rag: Rerank: 3 candidates in 1902 ms
+INFO:     172.24.0.6:55348 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:48:58,981 INFO rag: Vector search: 20 candidates in 131 ms
+2026-12-10 09:49:00,577 INFO rag: Rerank: 3 candidates in 1595 ms
+INFO:     172.24.0.6:59622 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39208 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:03,661 INFO rag: Vector search: 20 candidates in 145 ms
+2026-12-10 09:49:05,690 INFO rag: Rerank: 3 candidates in 2029 ms
+INFO:     172.24.0.6:59628 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:11,640 INFO rag: Vector search: 20 candidates in 132 ms
+INFO:     127.0.0.1:47812 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:13,272 INFO rag: Rerank: 3 candidates in 1632 ms
+INFO:     172.24.0.6:58954 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:17,061 INFO rag: Vector search: 20 candidates in 128 ms
+2026-12-10 09:49:18,687 INFO rag: Rerank: 3 candidates in 1627 ms
+INFO:     172.24.0.6:54290 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:21,984 INFO rag: Vector search: 20 candidates in 219 ms
+INFO:     127.0.0.1:35060 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:24,485 INFO rag: Rerank: 3 candidates in 2501 ms
+INFO:     172.24.0.6:54292 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:27,257 INFO rag: Vector search: 20 candidates in 129 ms
+2026-12-10 09:49:28,809 INFO rag: Rerank: 3 candidates in 1552 ms
+INFO:     172.24.0.6:44722 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:32,017 INFO rag: Vector search: 20 candidates in 135 ms
+INFO:     127.0.0.1:46294 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:33,763 INFO rag: Rerank: 3 candidates in 1746 ms
+INFO:     172.24.0.6:44734 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:36,595 INFO rag: Vector search: 20 candidates in 142 ms
+2026-12-10 09:49:38,194 INFO rag: Rerank: 3 candidates in 1599 ms
+INFO:     172.24.0.6:39886 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:41,114 INFO rag: Vector search: 20 candidates in 117 ms
+2026-12-10 09:49:42,706 INFO rag: Rerank: 3 candidates in 1592 ms
+INFO:     172.24.0.6:39902 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46258 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:47,757 INFO rag: Vector search: 20 candidates in 177 ms
+2026-12-10 09:49:49,541 INFO rag: Rerank: 3 candidates in 1784 ms
+INFO:     172.24.0.6:50854 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:52,148 INFO rag: Vector search: 20 candidates in 124 ms
+INFO:     127.0.0.1:38118 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:49:53,926 INFO rag: Rerank: 3 candidates in 1778 ms
+INFO:     172.24.0.6:50868 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:49:57,173 INFO rag: Vector search: 20 candidates in 139 ms
+2026-12-10 09:49:58,518 INFO rag: Rerank: 3 candidates in 1344 ms
+INFO:     172.24.0.6:33160 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:01,324 INFO rag: Vector search: 20 candidates in 111 ms
+2026-12-10 09:50:03,286 INFO rag: Rerank: 3 candidates in 1962 ms
+INFO:     172.24.0.6:33174 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35432 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:06,284 INFO rag: Vector search: 20 candidates in 119 ms
+2026-12-10 09:50:07,964 INFO rag: Rerank: 3 candidates in 1680 ms
+INFO:     172.24.0.6:56686 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:10,970 INFO rag: Vector search: 20 candidates in 151 ms
+2026-12-10 09:50:12,596 INFO rag: Rerank: 3 candidates in 1626 ms
+INFO:     172.24.0.6:56688 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35332 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:16,156 INFO rag: Vector search: 20 candidates in 153 ms
+2026-12-10 09:50:17,897 INFO rag: Rerank: 3 candidates in 1742 ms
+INFO:     172.24.0.6:56644 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:22,074 INFO rag: Vector search: 20 candidates in 146 ms
+INFO:     127.0.0.1:50184 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:23,740 INFO rag: Rerank: 3 candidates in 1666 ms
+INFO:     172.24.0.6:56652 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:29,504 INFO rag: Vector search: 20 candidates in 141 ms
+2026-12-10 09:50:31,206 INFO rag: Rerank: 3 candidates in 1702 ms
+INFO:     172.24.0.6:45858 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52818 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:34,914 INFO rag: Vector search: 20 candidates in 144 ms
+2026-12-10 09:50:36,674 INFO rag: Rerank: 3 candidates in 1761 ms
+INFO:     172.24.0.6:45862 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:39,462 INFO rag: Vector search: 20 candidates in 109 ms
+2026-12-10 09:50:41,241 INFO rag: Rerank: 3 candidates in 1779 ms
+INFO:     172.24.0.6:46068 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54464 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:45,955 INFO rag: Vector search: 20 candidates in 159 ms
+2026-12-10 09:50:48,155 INFO rag: Rerank: 3 candidates in 2200 ms
+INFO:     172.24.0.6:59958 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:50:51,434 INFO rag: Vector search: 20 candidates in 140 ms
+2026-12-10 09:50:53,334 INFO rag: Rerank: 3 candidates in 1900 ms
+INFO:     172.24.0.6:59962 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49780 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:50:56,212 INFO rag: Vector search: 20 candidates in 179 ms
+2026-12-10 09:50:58,647 INFO rag: Rerank: 3 candidates in 2435 ms
+INFO:     172.24.0.6:60610 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:01,796 INFO rag: Vector search: 20 candidates in 179 ms
+INFO:     127.0.0.1:43228 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:51:03,841 INFO rag: Rerank: 3 candidates in 2045 ms
+INFO:     172.24.0.6:60620 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:07,150 INFO rag: Vector search: 20 candidates in 112 ms
+2026-12-10 09:51:08,715 INFO rag: Rerank: 3 candidates in 1564 ms
+INFO:     172.24.0.6:53954 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:11,518 INFO rag: Vector search: 20 candidates in 132 ms
+2026-12-10 09:51:13,541 INFO rag: Rerank: 3 candidates in 2023 ms
+INFO:     172.24.0.6:53958 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36560 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:51:17,265 INFO rag: Vector search: 20 candidates in 124 ms
+2026-12-10 09:51:19,574 INFO rag: Rerank: 3 candidates in 2308 ms
+INFO:     172.24.0.6:38334 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49216 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:51:26,585 INFO rag: Vector search: 20 candidates in 167 ms
+2026-12-10 09:51:28,215 INFO rag: Rerank: 3 candidates in 1630 ms
+INFO:     172.24.0.6:51838 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:31,648 INFO rag: Vector search: 20 candidates in 130 ms
+2026-12-10 09:51:33,602 INFO rag: Rerank: 3 candidates in 1954 ms
+INFO:     172.24.0.6:51840 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40998 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:51:37,381 INFO rag: Vector search: 20 candidates in 112 ms
+2026-12-10 09:51:39,086 INFO rag: Rerank: 3 candidates in 1705 ms
+INFO:     172.24.0.6:53650 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:42,644 INFO rag: Vector search: 20 candidates in 164 ms
+INFO:     127.0.0.1:43034 - "GET /ping HTTP/1.1" 200 OK
+2026-12-10 09:51:44,278 INFO rag: Rerank: 3 candidates in 1634 ms
+INFO:     172.24.0.6:53656 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK
+2026-12-10 09:51:47,528 INFO rag: Vector search: 20 candidates in 132 ms
+2026-12-10 09:51:49,372 INFO rag: Rerank: 3 candidates in 1844 ms
+INFO:     172.24.0.6:34856 - "POST /knowledge_base/policies/search HTTP/1.1" 200 OK

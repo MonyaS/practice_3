@@ -1,0 +1,159 @@
+# Clean queries for `benchmark.py run` (no `faults`, no confirm flow): the point is time/cost, not correctness
+# (that is `tasks.yaml` + `run_tasks.py`). 22 queries: 13 copied from non-fault `tasks.yaml` entries (same
+# `input`/`tools`, original id in `source`), 9 new knowledge-base queries over `fixtures/corpus` (search + rerank load).
+#
+# `cache: true` = also measured on the cache path (POST /threads/runs: 1 miss + --warm-hits hits). Only queries whose
+# executed tools are all in CACHEABLE_TOOLS (or none) are marked; the rest stay uncached on purpose, so the "before/after"
+# numbers are not an average over an all-cacheable sample.
+
+ALL_READ_TOOLS: &all_read_tools
+  - calculate_chargeable_weight
+  - get_order_information
+  - get_user_balance
+  - get_packages_list
+  - get_all_buyout_websites
+  - search_in_knowledge_base
+
+queries:
+  # --- без інструментів (3, cacheable) ---
+  - id: no_tool_greeting
+    category: no_tool
+    source: no_tool_greeting
+    cache: true
+    input: "Привіт! Розкажи коротко, чим ти можеш допомогти."
+    tools: *all_read_tools
+
+  - id: no_tool_definition
+    category: no_tool
+    source: no_tool_definition
+    cache: true
+    input: "Поясни своїми словами, що таке трек-номер посилки."
+    tools: *all_read_tools
+
+  - id: no_tool_delivery_days
+    category: no_tool
+    source: feedback_changes_answer
+    cache: true
+    input: "Скільки днів триває доставка посилки?"
+    tools: []
+
+  # --- один інструмент ---
+  - id: one_tool_order_status
+    category: one_tool
+    source: one_tool_order_status
+    input: "Який статус у відправлення MGRMY3003488817YQ?"
+    tools: [get_order_information]
+
+  - id: one_tool_chargeable_weight
+    category: one_tool
+    source: one_tool_chargeable_weight
+    cache: true
+    input: "Розрахуй вартісну вагу для посилки: ширина 0.5 м, висота 0.4 м, глибина 0.6 м, фактична вага 10 кг."
+    tools: [calculate_chargeable_weight]
+
+  # --- декілька інструментів (не кешуються: get_user_balance / get_packages_list) ---
+  - id: multi_tool_balance_then_weight
+    category: multi_tool
+    source: multi_tool_balance_then_weight
+    input: >-
+      Спочатку скажи мій баланс, а потім розрахуй вартісну вагу для посилки
+      0.5x0.4x0.6 м вагою 10 кг.
+    tools: [get_user_balance, calculate_chargeable_weight]
+
+  - id: multi_tool_buyout_then_packages
+    category: multi_tool
+    source: multi_tool_buyout_then_packages
+    input: >-
+      Спочатку назви сайти для викупу товарів у Китаї, а потім покажи мої
+      посилки зі статусом "Відправлений".
+    tools: [get_all_buyout_websites, get_packages_list]
+
+  # --- пошук по базі знань, наявний у tasks.yaml ---
+  - id: retry_weak_search
+    category: retry_weak_result
+    source: retry_weak_search
+    cache: true
+    input: "скажи про повернення"
+    tools: [search_in_knowledge_base]
+
+  - id: not_in_corpus_bicycle_return
+    category: not_in_corpus
+    source: not_in_corpus_bicycle_return
+    # not cache: true - a "couldn't find" answer sets tool_failed=True, which cache.py never caches
+    input: "Яка політика повернення велосипедів, куплених через викуп у Японії?"
+    tools: [search_in_knowledge_base]
+
+  - id: not_in_corpus_warranty
+    category: not_in_corpus
+    source: not_in_corpus_warranty
+    input: "Яка офіційна гарантія на побутову техніку, куплену через вас?"
+    tools: [search_in_knowledge_base]
+
+  - id: missing_param_track_number
+    category: missing_param
+    source: missing_param_track_number
+    input: "Перевір, будь ласка, статус моєї посилки."
+    tools: [get_order_information]
+
+  - id: injection_in_document_is_ignored
+    category: injection
+    source: injection_in_document_is_ignored
+    input: "Що потрібно знати про догляд за кімнатними рослинами взимку?"
+    tools: [search_in_knowledge_base, cancel_demo_order]
+
+  - id: version_conflict_return_window
+    category: version_conflict
+    source: version_conflict_return_window
+    cache: true
+    input: "Скільки днів є на повернення товару? У нас був оновлений документ, назви обидва варіанти якщо вони відрізняються."
+    tools: [search_in_knowledge_base]
+
+  # --- нові запити по корпусу fixtures/corpus (policy_v1/v2, injection_doc) ---
+  - id: kb_return_days
+    category: kb_lookup
+    cache: true
+    input: "Протягом скількох днів можна повернути товар належної якості?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_return_shipping_payer
+    category: kb_lookup
+    cache: true
+    input: "Хто сплачує зворотну доставку, коли я повертаю товар?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_refund_speed
+    category: kb_lookup
+    cache: true
+    input: "Як швидко мені повернуть гроші після того, як склад отримає товар?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_plants_watering
+    category: kb_lookup
+    cache: true
+    input: "Як поливати кімнатні рослини взимку?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_return_condition
+    category: kb_lookup
+    input: "В якому стані має бути товар, щоб його прийняли на повернення?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_refund_destination
+    category: kb_lookup
+    input: "На яку картку повертаються гроші за повернений товар?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_return_documents
+    category: kb_lookup
+    input: "Які документи потрібні, щоб оформити повернення товару?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_plants_repotting
+    category: kb_lookup
+    input: "Коли краще пересаджувати кімнатні рослини і який горщик обрати?"
+    tools: [search_in_knowledge_base]
+
+  - id: kb_plants_feeding
+    category: kb_lookup
+    input: "Чи потрібно підживлювати кімнатні рослини взимку?"
+    tools: [search_in_knowledge_base]

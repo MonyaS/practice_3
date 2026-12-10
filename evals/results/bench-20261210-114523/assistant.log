@@ -1,0 +1,911 @@
+INFO:     Will watch for changes in these directories: ['/home/monyaw/Desktop/courses_ai/practice_3/assistant']
+INFO:     Uvicorn running on http://127.0.0.1:3099 (Press CTRL+C to quit)
+INFO:     Started reloader process [70865] using StatReload
+INFO:     Started server process [70894]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:44130 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44144 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44158 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:27,686 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:27,686 INFO mcp.client.streamable_http: Received session ID: 803f68abee604d4ca1a9d15b9dd63c66
+2026-12-10 11:45:27,686 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:45:27,689 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:45:27,691 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:27,700 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:27,702 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:27,704 INFO apps.ai_agent.mcp_client: MCP tools loaded from http://127.0.0.1:8013/mcp: ['calculate_chargeable_weight', 'get_all_buyout_websites', 'get_order_information', 'get_user_balance', 'get_packages_list', 'search_in_knowledge_base']
+2026-12-10 11:45:29,570 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:44160 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:31,227 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:44172 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:32,873 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:34,361 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:44180 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44182 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44192 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44208 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44216 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44228 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:35,903 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55332 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:37,583 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55340 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:39,354 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:41,250 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55350 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55352 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55356 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55368 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55384 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55400 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:42,994 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55410 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:45,644 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:46678 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:47,132 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:49,031 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:46680 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46692 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46700 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46706 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46714 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46724 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:50,499 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:50,511 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:50,511 INFO mcp.client.streamable_http: Received session ID: 3ab44b17f83742b096e205a3b233fa17
+2026-12-10 11:45:50,512 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:45:50,514 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:45:50,515 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:50,520 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:50,523 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:50,527 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:52,580 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:46736 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:53,766 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:53,777 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:53,777 INFO mcp.client.streamable_http: Received session ID: bc0b0efc7d504d61b4f0e9d0336bfb35
+2026-12-10 11:45:53,778 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:45:53,782 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:45:53,784 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:53,785 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:53,787 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:53,790 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:56,118 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52578 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:45:57,239 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:45:57,249 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:57,249 INFO mcp.client.streamable_http: Received session ID: 8b9bbf8704c64ae4abdfa27c449f3f83
+2026-12-10 11:45:57,249 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:45:57,253 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:45:57,255 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:57,257 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:57,264 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:57,267 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:45:59,688 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52580 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52590 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:01,104 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,115 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,115 INFO mcp.client.streamable_http: Received session ID: a96b333b125e40f294fb6644c7e12262
+2026-12-10 11:46:01,115 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:01,120 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:01,121 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,124 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,128 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,131 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:01,131 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:03,372 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52598 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:04,706 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:04,718 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:04,718 INFO mcp.client.streamable_http: Received session ID: ee320f2385664d249e4d0c9a2e192856
+2026-12-10 11:46:04,719 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:04,721 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:04,722 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:04,725 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:04,728 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:04,730 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:07,046 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:34762 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:08,138 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:08,147 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:08,147 INFO mcp.client.streamable_http: Received session ID: 7c7ecdfd6c29426db67f2225869f4d81
+2026-12-10 11:46:08,147 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:08,149 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:08,151 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:08,152 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:08,154 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:08,157 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:10,440 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,565 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,623 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,624 INFO mcp.client.streamable_http: Received session ID: 6279dc3a0a624e5c9ee825461e00036d
+2026-12-10 11:46:11,625 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:11,632 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:11,637 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,644 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,652 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:11,656 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:11,657 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:14,047 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:34776 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34790 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34802 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34812 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34820 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34830 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:16,211 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,224 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,224 INFO mcp.client.streamable_http: Received session ID: 606be83a9cdb442288cddc677602550c
+2026-12-10 11:46:16,224 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:16,227 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:16,228 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,230 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,233 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,241 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,241 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:16,251 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,252 INFO mcp.client.streamable_http: Received session ID: 36f9952722fb4752a0e45a378436e9a2
+2026-12-10 11:46:16,252 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:16,257 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:16,265 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,268 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,271 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:16,276 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:16,276 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:18,850 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:43048 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:20,506 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,518 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,518 INFO mcp.client.streamable_http: Received session ID: ccb0d54811e8442d9a115d72c00cf2a4
+2026-12-10 11:46:20,519 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:20,522 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:20,523 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,528 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,531 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,534 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,546 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,546 INFO mcp.client.streamable_http: Received session ID: 8eed9725813a42089cbf013eae668c93
+2026-12-10 11:46:20,546 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:20,549 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:20,550 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,552 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,554 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:20,558 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:23,293 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:43058 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:24,689 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,712 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,713 INFO mcp.client.streamable_http: Received session ID: b78d1ad825b64aee8adad11a90feaec7
+2026-12-10 11:46:24,713 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:24,718 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:24,724 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,726 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,732 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,741 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:24,743 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,769 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,769 INFO mcp.client.streamable_http: Received session ID: 6d56d91ea0f74f8992345edc7556892f
+2026-12-10 11:46:24,769 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:24,772 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:24,784 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,786 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,790 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,793 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:24,794 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:27,639 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52032 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52034 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:29,577 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,601 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,601 INFO mcp.client.streamable_http: Received session ID: 58b243ed511c41e383705d2fede7943e
+2026-12-10 11:46:29,601 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:29,605 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:29,607 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,676 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,685 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,688 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,689 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:29,704 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,705 INFO mcp.client.streamable_http: Received session ID: e8222a2ffd7747e6b0e3364fa3fb1092
+2026-12-10 11:46:29,705 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:29,708 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:29,712 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,715 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,722 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:29,729 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:29,729 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:32,696 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:52046 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:34,776 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,789 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,789 INFO mcp.client.streamable_http: Received session ID: a05046e814a543c1bca4dc0b36d9b4cf
+2026-12-10 11:46:34,789 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:34,793 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:34,796 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,799 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,802 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,806 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,816 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,816 INFO mcp.client.streamable_http: Received session ID: 126c081fe1c4450f8c5bf5f8b18090ac
+2026-12-10 11:46:34,817 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:34,819 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:34,821 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,824 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,828 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:34,831 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:36,886 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49420 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:38,029 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,041 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,041 INFO mcp.client.streamable_http: Received session ID: 2abf4779d03d4f909f38d2a7239de5e9
+2026-12-10 11:46:38,042 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:38,045 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:38,046 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,048 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,050 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,054 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:38,055 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:40,206 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:40,237 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:40,237 INFO mcp.client.streamable_http: Received session ID: ba696e093dc046f3a3c0938ed9812f67
+2026-12-10 11:46:40,237 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:40,250 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:40,265 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:40,274 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:40,289 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:40,305 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:46:40,305 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:42,219 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49432 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49446 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:43,604 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:43,627 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:43,627 INFO mcp.client.streamable_http: Received session ID: 588876108fcb4019a723b4a7769352c2
+2026-12-10 11:46:43,627 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:43,633 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:43,638 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:51,758 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:51,762 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:51,765 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:54,461 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45956 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:46:55,785 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:46:55,799 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:55,799 INFO mcp.client.streamable_http: Received session ID: dd4b08e1492843b1ad0ea5a55ae20383
+2026-12-10 11:46:55,800 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:46:55,802 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:46:55,803 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:57,408 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:57,411 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:57,413 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:46:59,404 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:44210 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:47:00,834 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:00,846 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:00,846 INFO mcp.client.streamable_http: Received session ID: bdaed7b521264123b76511f8fe349d15
+2026-12-10 11:47:00,847 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:00,849 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:00,850 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:02,675 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:02,679 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:02,683 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:06,952 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:08,306 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:08,322 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:08,323 INFO mcp.client.streamable_http: Received session ID: b6ff37e14fb04fcba4a54df82d289aa4
+2026-12-10 11:47:08,325 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:08,328 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:08,330 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:10,525 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:10,534 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:10,539 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:14,823 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:34900 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34904 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34914 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34924 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34940 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34948 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:47:16,191 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:16,203 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:16,203 INFO mcp.client.streamable_http: Received session ID: 476ae8e90f0a4d749a9ba909b827b3a9
+2026-12-10 11:47:16,203 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:16,205 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:16,205 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:18,086 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:18,089 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:18,093 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:18,094 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:19,930 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:19,945 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:19,945 INFO mcp.client.streamable_http: Received session ID: eaf40366d9e14dc0a831cc86a7e41bbf
+2026-12-10 11:47:19,946 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:19,950 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:19,952 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:22,445 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:22,448 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:22,451 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:22,451 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:24,413 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:53278 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:47:25,802 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:25,813 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:25,813 INFO mcp.client.streamable_http: Received session ID: 7530504c2e2343d0b10d1096fe7cb7ec
+2026-12-10 11:47:25,813 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:25,819 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:25,824 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:29,703 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:29,711 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:29,718 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:47:29,719 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:29,723 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:31,471 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:31,481 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:31,481 INFO mcp.client.streamable_http: Received session ID: c407d00eefa04eba8d6b077c819eb24b
+2026-12-10 11:47:31,482 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:31,483 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:31,485 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:33,329 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:33,331 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:33,334 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:33,334 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:35,206 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:34246 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:47:36,637 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:36,647 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:36,647 INFO mcp.client.streamable_http: Received session ID: e829e589f0e94c6cbde9d98dc39d2cde
+2026-12-10 11:47:36,648 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:36,649 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:36,651 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:38,902 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:38,907 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:38,911 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:38,912 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:40,605 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:41,723 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:41,733 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:41,733 INFO mcp.client.streamable_http: Received session ID: 6ef1ac2aa9c84bd2b306dbfcf422f7c5
+2026-12-10 11:47:41,734 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:41,737 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:41,741 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:44,214 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:44,220 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:44,225 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:47:44,226 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:44,230 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:46,063 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:46,076 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:46,076 INFO mcp.client.streamable_http: Received session ID: 81fbd244b63040b583bedcd1c8cd3257
+2026-12-10 11:47:46,077 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:46,083 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:46,089 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:48,051 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:48,054 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:48,059 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:48,059 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:47:48,060 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:49,758 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:47720 - "POST /threads/runs HTTP/1.1" 200 OK
+2026-12-10 11:47:50,838 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:50,849 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:50,849 INFO mcp.client.streamable_http: Received session ID: 74b10fdfda584504843ae648e94dd674
+2026-12-10 11:47:50,849 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:50,851 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:50,852 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:52,887 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:52,891 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:52,894 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:52,895 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:47:54,981 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:41368 - "POST /threads/runs HTTP/1.1" 200 OK
+2026-12-10 11:47:56,053 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:47:56,067 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:56,067 INFO mcp.client.streamable_http: Received session ID: 7a97e33b8f0a497eb4c525ee988ef722
+2026-12-10 11:47:56,068 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:47:56,069 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:47:56,070 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:58,312 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:58,316 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:58,319 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:47:58,320 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:00,353 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:00,371 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:00,371 INFO mcp.client.streamable_http: Received session ID: e439f1b8b8af4f2b8f1692b66c2f00f9
+2026-12-10 11:48:00,371 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:00,373 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:00,380 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:02,702 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:02,704 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:02,708 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:02,709 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:04,479 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:41384 - "POST /threads/runs HTTP/1.1" 200 OK
+2026-12-10 11:48:05,831 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:05,842 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:05,842 INFO mcp.client.streamable_http: Received session ID: ca6a1613022044f483c97850865334af
+2026-12-10 11:48:05,843 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:05,845 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:05,846 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:07,971 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:07,974 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:07,976 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:07,977 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:09,653 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:57928 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43550 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43566 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:11,005 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:11,015 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:11,015 INFO mcp.client.streamable_http: Received session ID: f142e952716c4589a4084e1105cccbf1
+2026-12-10 11:48:11,016 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:11,018 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:11,019 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:13,285 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:13,288 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:13,292 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:13,292 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:15,707 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:54200 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:17,675 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:17,686 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:17,686 INFO mcp.client.streamable_http: Received session ID: 3e177f7feb5142bca1df6b4f6a1027b9
+2026-12-10 11:48:17,686 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:17,688 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:17,689 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:19,808 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:19,811 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:19,814 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:19,815 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:21,804 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:54206 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:23,078 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:23,088 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:23,088 INFO mcp.client.streamable_http: Received session ID: f1ce2f1c99a743c7a572d8441465bb7d
+2026-12-10 11:48:23,088 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:23,091 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:23,094 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:24,635 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:24,637 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:24,640 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:24,641 ERROR apps.ai_agent.tool_layer: Tool 'search_in_knowledge_base' broke the response contract (fault=None, got list)
+2026-12-10 11:48:27,581 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51058 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51072 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:29,263 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51076 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:30,595 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51090 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:32,485 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51094 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51102 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:36,742 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55024 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:37,951 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:37,964 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:37,964 INFO mcp.client.streamable_http: Received session ID: 6682fd60b44a4fa8add4fdc597134c21
+2026-12-10 11:48:37,964 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:37,967 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:37,968 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:39,946 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:39,948 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:39,950 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:43,475 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55034 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:47,552 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:39482 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39490 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:48,729 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:48,739 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:48,739 INFO mcp.client.streamable_http: Received session ID: d7a498e1b858461591a8578a53267cf8
+2026-12-10 11:48:48,739 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:48,741 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:48,743 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:50,413 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:50,416 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:50,420 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:52,477 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:39492 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:53,695 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:53,706 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:53,707 INFO mcp.client.streamable_http: Received session ID: a13f2b4f370e4e95bcbf90d13dc9265b
+2026-12-10 11:48:53,707 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:53,709 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:53,710 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:55,749 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:55,752 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:55,755 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:57,662 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40014 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:48:58,818 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:48:58,831 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:48:58,831 INFO mcp.client.streamable_http: Received session ID: 943e445d2aec4a20b5ac5d7601e64610
+2026-12-10 11:48:58,832 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:48:58,834 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:48:58,835 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:00,580 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:00,583 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:00,586 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:02,343 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:03,490 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:03,501 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:03,501 INFO mcp.client.streamable_http: Received session ID: b08451524e284553828e33e810013115
+2026-12-10 11:49:03,501 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:03,503 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:03,504 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:05,694 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:05,697 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:05,700 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:07,608 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40030 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34950 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34964 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34978 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34990 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34992 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:11,480 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:11,489 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:11,489 INFO mcp.client.streamable_http: Received session ID: 9d9417e0eb4549a19a832038f1952133
+2026-12-10 11:49:11,490 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:11,493 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:11,495 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:13,275 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:13,278 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:13,281 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:15,888 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:39378 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:16,904 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:16,914 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:16,914 INFO mcp.client.streamable_http: Received session ID: bb923eaccda44819845d92be57f542c6
+2026-12-10 11:49:16,914 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:16,916 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:16,918 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:18,693 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:18,695 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:18,698 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:20,413 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:39390 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:21,664 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:21,692 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:21,696 INFO mcp.client.streamable_http: Received session ID: befeed7422bf4374880d3dd78cfe0c20
+2026-12-10 11:49:21,701 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:21,731 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:21,748 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:24,488 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:24,492 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:24,495 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:26,097 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:27,099 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:27,109 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:27,109 INFO mcp.client.streamable_http: Received session ID: c0c881e458844d8cbc23ad013313a4b2
+2026-12-10 11:49:27,109 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:27,111 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:27,114 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:28,813 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:28,815 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:28,819 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:30,583 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:42492 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42494 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42520 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42524 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42534 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:31,853 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:31,865 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:31,865 INFO mcp.client.streamable_http: Received session ID: eacd43998dfd4da8a63de4e57e127172
+2026-12-10 11:49:31,866 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:31,867 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:31,869 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:33,766 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:33,768 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:33,771 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:35,090 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:42548 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:36,425 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:36,434 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:36,434 INFO mcp.client.streamable_http: Received session ID: e185b02a29e84ffa8c0dcef278c9640d
+2026-12-10 11:49:36,434 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:36,437 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:36,441 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:38,198 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:38,200 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:38,204 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:39,708 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:54044 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:40,971 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:40,982 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:40,982 INFO mcp.client.streamable_http: Received session ID: 9802a5610c29462eaf8b6daec011ba3b
+2026-12-10 11:49:40,982 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:40,984 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:40,985 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:42,709 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:42,712 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:42,715 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:42,715 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:49:46,235 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:47,548 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:47,562 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:47,562 INFO mcp.client.streamable_http: Received session ID: 2c52900b310f421b9bada90325ee08f3
+2026-12-10 11:49:47,562 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:47,564 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:47,565 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:49,545 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:49,548 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:49,550 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:50,861 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:58950 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58966 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58982 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58992 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58994 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58998 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:51,998 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:52,008 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:52,008 INFO mcp.client.streamable_http: Received session ID: 805eacebab75484f864a81dd3e1e9af9
+2026-12-10 11:49:52,009 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:52,010 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:52,011 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:53,931 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:53,933 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:53,937 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:55,456 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59002 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:49:57,005 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:49:57,014 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:57,014 INFO mcp.client.streamable_http: Received session ID: 5898ebcceb824776b13a47ede7ead7eb
+2026-12-10 11:49:57,015 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:49:57,018 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:49:57,020 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:58,522 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:58,524 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:58,527 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:49:59,927 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:42098 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:01,185 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:01,196 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:01,196 INFO mcp.client.streamable_http: Received session ID: 220a927b7be44879875fb19075a9f72c
+2026-12-10 11:50:01,196 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:01,198 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:01,200 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:03,299 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:03,310 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:03,324 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:03,325 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:50:05,034 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:06,133 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:06,143 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:06,143 INFO mcp.client.streamable_http: Received session ID: d4a20d1b8c70478399972530cbd13159
+2026-12-10 11:50:06,143 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:06,146 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:06,147 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:07,967 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:07,970 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:07,973 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:09,530 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:42100 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51142 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51146 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51154 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51164 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51176 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:10,789 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:10,802 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:10,802 INFO mcp.client.streamable_http: Received session ID: 8b0e4eec61a147cea82db95c4333bd25
+2026-12-10 11:50:10,802 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:10,805 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:10,806 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:12,599 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:12,602 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:12,605 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:14,918 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:51182 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:15,972 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:15,983 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:15,983 INFO mcp.client.streamable_http: Received session ID: a570eb2d3e474325ad5707c083acdfc0
+2026-12-10 11:50:15,984 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:15,986 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:15,987 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:17,904 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:17,907 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:17,911 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:50:17,911 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:20,557 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:42958 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:21,887 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:21,898 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:21,898 INFO mcp.client.streamable_http: Received session ID: a6d18a01b89e4a2e88688d30c4331597
+2026-12-10 11:50:21,899 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:21,902 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:21,906 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:23,744 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:23,746 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:23,750 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:27,816 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:29,329 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:29,342 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:29,343 INFO mcp.client.streamable_http: Received session ID: ca4f6b61a775462d8fe96146a11e0330
+2026-12-10 11:50:29,343 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:29,345 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:29,349 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:31,209 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:31,212 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:31,214 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:33,619 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:56588 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56602 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56608 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "POST /threads/runs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56626 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56638 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:34,738 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:34,748 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:34,748 INFO mcp.client.streamable_http: Received session ID: d5d4a7022dae48c88195c3f0e165bdcc
+2026-12-10 11:50:34,749 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:34,750 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:34,752 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:36,682 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:36,685 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:36,687 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:38,235 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40580 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:39,325 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:39,334 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:39,334 INFO mcp.client.streamable_http: Received session ID: b2dfeb93bbb1440486d5c516f9a3fc3a
+2026-12-10 11:50:39,334 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:39,336 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:39,340 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:41,245 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:41,249 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:41,252 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:41,253 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:50:44,686 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40584 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:45,767 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:45,780 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:45,780 INFO mcp.client.streamable_http: Received session ID: b297101077bb46d98bb85eacdcc94476
+2026-12-10 11:50:45,781 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:45,783 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:45,784 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:48,171 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:48,203 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:48,217 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:50:48,218 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:49,969 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55824 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55828 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:51,264 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:51,273 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:51,273 INFO mcp.client.streamable_http: Received session ID: 51094fed31f047f79979296dc1946da4
+2026-12-10 11:50:51,274 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:51,276 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:51,278 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:53,341 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:53,344 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:53,347 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:54,988 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55838 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:50:55,991 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:50:56,009 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:56,009 INFO mcp.client.streamable_http: Received session ID: ddfedd4d97644a3cb1f6a1fae9fd2a07
+2026-12-10 11:50:56,010 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:50:56,013 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:50:56,020 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:58,650 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:58,653 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:58,658 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:50:58,659 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:51:00,460 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55954 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:01,586 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:01,599 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:01,599 INFO mcp.client.streamable_http: Received session ID: dfa947bbf2174e028f10415462f86e3f
+2026-12-10 11:51:01,600 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:01,602 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:01,604 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:03,844 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:03,846 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:03,848 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:05,567 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:55968 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55982 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:07,009 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:07,020 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:07,021 INFO mcp.client.streamable_http: Received session ID: 91de4b40b16f4aae919ac1bd9006f53e
+2026-12-10 11:51:07,021 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:07,024 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:07,025 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:08,720 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:08,725 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:08,727 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:10,419 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:54750 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:11,360 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:11,370 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:11,370 INFO mcp.client.streamable_http: Received session ID: 59a52fca82444eb589b45a982005f3dc
+2026-12-10 11:51:11,371 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:11,372 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:11,374 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:13,544 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:13,547 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:13,550 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:15,869 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40808 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:17,110 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:17,123 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:17,123 INFO mcp.client.streamable_http: Received session ID: 930ee627eeb9409fa2ca17e37efda6d8
+2026-12-10 11:51:17,124 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:17,126 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:17,128 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:19,581 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:19,585 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:19,591 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:51:19,591 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:21,304 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40812 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40814 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:25,238 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40830 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:26,383 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:26,395 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:26,395 INFO mcp.client.streamable_http: Received session ID: b5efeb213a8348c797c0a7d1eb67b95e
+2026-12-10 11:51:26,396 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:26,399 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:26,404 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:28,219 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:28,224 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:28,227 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:29,984 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40202 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:31,488 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:31,501 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:31,501 INFO mcp.client.streamable_http: Received session ID: dbcb4624e6ce4855b2c337809fffa2f8
+2026-12-10 11:51:31,501 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:31,505 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:31,507 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:33,605 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:33,608 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:33,610 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:36,063 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59974 - "POST /assistants HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59978 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:37,241 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:37,251 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:37,251 INFO mcp.client.streamable_http: Received session ID: fcda66fc052a47c7a259d54f1dbadce1
+2026-12-10 11:51:37,251 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:37,253 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:37,256 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:39,091 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:39,093 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:39,096 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:41,329 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:59984 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:42,448 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:42,463 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:42,463 INFO mcp.client.streamable_http: Received session ID: 5afdbeb306f94864a7baed0e91f6438b
+2026-12-10 11:51:42,463 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:42,466 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:42,467 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:44,282 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:44,285 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:44,288 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:44,289 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:51:45,972 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49936 - "POST /threads/runs/stream HTTP/1.1" 200 OK
+2026-12-10 11:51:47,365 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2026-12-10 11:51:47,375 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:47,375 INFO mcp.client.streamable_http: Received session ID: 6d2e0525ddbd4d92bc3f4c5289ad9e8f
+2026-12-10 11:51:47,376 INFO mcp.client.streamable_http: Negotiated protocol version: 2025-11-25
+2026-12-10 11:51:47,381 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 202 Accepted"
+2026-12-10 11:51:47,381 INFO httpx: HTTP Request: GET http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:49,375 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:49,381 INFO httpx: HTTP Request: POST http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:49,384 INFO httpx: HTTP Request: DELETE http://127.0.0.1:8013/mcp "HTTP/1.1 200 OK"
+2026-12-10 11:51:49,385 INFO mcp.client.streamable_http: GET stream disconnected, reconnecting in 1000ms...
+2026-12-10 11:51:51,050 INFO httpx2: HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70894]
+INFO:     Stopping reloader process [70865]

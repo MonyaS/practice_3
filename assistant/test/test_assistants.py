@@ -1,16 +1,19 @@
-import pytest
 import requests
 
 
 class TestCreateAssistant:
     def test_create_returns_200(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assert resp.status_code == 200
         data = resp.json()
         requests.delete(f"{base_url}/assistants/{data['id']}", headers=headers)
 
     def test_create_response_shape(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         data = resp.json()
         requests.delete(f"{base_url}/assistants/{data['id']}", headers=headers)
 
@@ -43,7 +46,9 @@ class TestRetrieveAssistant:
         assert resp.json()["id"] == assistant_id
 
     def test_retrieve_nonexistent_returns_404(self, base_url, headers):
-        resp = requests.get(f"{base_url}/assistants/assistant_nonexistent_000", headers=headers)
+        resp = requests.get(
+            f"{base_url}/assistants/assistant_nonexistent_000", headers=headers
+        )
         assert resp.status_code == 404
 
     def test_retrieve_by_alias(self, base_url, headers, assistant_payload):
@@ -86,7 +91,9 @@ class TestListAssistants:
 
 class TestModifyAssistant:
     def test_modify_name(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
 
         modify_resp = requests.post(
@@ -107,7 +114,9 @@ class TestModifyAssistant:
         assert resp.status_code == 404
 
     def test_modify_metadata(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
 
         modify_resp = requests.post(
@@ -121,10 +130,14 @@ class TestModifyAssistant:
 
 class TestDeleteAssistant:
     def test_delete_existing(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
 
-        del_resp = requests.delete(f"{base_url}/assistants/{assistant_id}", headers=headers)
+        del_resp = requests.delete(
+            f"{base_url}/assistants/{assistant_id}", headers=headers
+        )
         assert del_resp.status_code == 200
         data = del_resp.json()
         assert data["id"] == assistant_id
@@ -132,13 +145,21 @@ class TestDeleteAssistant:
         assert data["deleted"] is True
 
     def test_delete_nonexistent_returns_404(self, base_url, headers):
-        resp = requests.delete(f"{base_url}/assistants/assistant_nonexistent_000", headers=headers)
+        resp = requests.delete(
+            f"{base_url}/assistants/assistant_nonexistent_000", headers=headers
+        )
         assert resp.status_code == 404
 
-    def test_deleted_assistant_not_retrievable(self, base_url, headers, assistant_payload):
-        resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+    def test_deleted_assistant_not_retrievable(
+        self, base_url, headers, assistant_payload
+    ):
+        resp = requests.post(
+            f"{base_url}/assistants", json=assistant_payload, headers=headers
+        )
         assistant_id = resp.json()["id"]
         requests.delete(f"{base_url}/assistants/{assistant_id}", headers=headers)
 
-        get_resp = requests.get(f"{base_url}/assistants/{assistant_id}", headers=headers)
+        get_resp = requests.get(
+            f"{base_url}/assistants/{assistant_id}", headers=headers
+        )
         assert get_resp.status_code == 404

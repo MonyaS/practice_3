@@ -1,54 +1,63 @@
 from __future__ import annotations
 
-from flask import Flask
-from marshmallow import Schema, fields
+from typing import Annotated
 
-from apps.general.validation import arguments, body
+from fastapi import FastAPI, Query
+from fastapi.testclient import TestClient
 
+from apps.general.errors import register_handlers
+from apps.general.general_docs import ApiModel
 
-class Payload(Schema):
-    name = fields.Str(required=True)
-    count = fields.Int(load_default=1)
-
-
-app = Flask(__name__)
+app = FastAPI()
+register_handlers(app)
 
 
-@app.post("/echo/<tag>")
-@body(Payload)
-def echo(data, tag):
-    return {"data": data, "tag": tag}
+class Payload(ApiModel):
+    name: str
+    count: int = 1
+
+
+@app.post("/echo/{tag}")
+def echo(tag: str, data: Payload) -> dict:
+    return {"data": data.to_data(), "tag": tag}
 
 
 @app.get("/query")
-@arguments(Payload)
-def query(data):
-    return data
+def query(data: Annotated[Payload, Query()]) -> dict:
+    return data.to_data()
 
 
-def test_body_ok_passes_data_first_and_path_kwargs_after():
-    response = app.test_client().post("/echo/x", json={"name": "a"})
+client = TestClient(app)
+
+
+def test_body_ok_passes_data_and_path_params():
+    response = client.post("/echo/x", json={"name": "a"})
     assert response.status_code == 200
-    assert response.get_json() == {"data": {"name": "a", "count": 1}, "tag": "x"}
+    assert response.json() == {"data": {"name": "a", "count": 1}, "tag": "x"}
 
 
 def test_body_invalid_json_is_422():
-    response = app.test_client().post(
-        "/echo/x", data="{not json", content_type="application/json"
+    response = client.post(
+        "/echo/x", content="{not json", headers={"content-type": "application/json"}
     )
     assert response.status_code == 422
-    assert response.get_json()["error"] == "Validation error"
+    assert response.json()["error"] == "Validation error"
 
 
 def test_body_schema_error_is_422():
-    response = app.test_client().post("/echo/x", json={"count": "many"})
+    response = client.post("/echo/x", json={"count": "many"})
     assert response.status_code == 422
-    assert "name" in response.get_json()["details"]
+    assert "name" in response.json()["details"]
+    assert "count" in response.json()["details"]
+
+
+def test_unknown_fields_are_ignored():
+    assert client.post("/echo/x", json={"name": "a", "zzz": 1}).json()["data"] == {
+        "name": "a",
+        "count": 1,
+    }
 
 
 def test_arguments_loaded_from_query_string():
-    assert app.test_client().get("/query?name=b&count=3").get_json() == {
-        "name": "b",
-        "count": 3,
-    }
-    assert app.test_client().get("/query").status_code == 422
+    assert client.get("/query?name=b&count=3").json() == {"name": "b", "count": 3}
+    assert client.get("/query").status_code == 422

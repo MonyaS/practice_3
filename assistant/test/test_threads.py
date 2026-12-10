@@ -1,6 +1,4 @@
-import pytest
 import requests
-
 
 THREAD_PAYLOAD = {
     "messages": [{"role": "user", "content": "Hello"}],
@@ -10,13 +8,17 @@ THREAD_PAYLOAD = {
 
 class TestCreateThread:
     def test_create_returns_200(self, base_url, headers):
-        resp = requests.post(f"{base_url}/threads", json=THREAD_PAYLOAD, headers=headers)
+        resp = requests.post(
+            f"{base_url}/threads", json=THREAD_PAYLOAD, headers=headers
+        )
         assert resp.status_code == 200
         data = resp.json()
         requests.delete(f"{base_url}/threads/{data['id']}", headers=headers)
 
     def test_create_response_shape(self, base_url, headers):
-        resp = requests.post(f"{base_url}/threads", json=THREAD_PAYLOAD, headers=headers)
+        resp = requests.post(
+            f"{base_url}/threads", json=THREAD_PAYLOAD, headers=headers
+        )
         data = resp.json()
         requests.delete(f"{base_url}/threads/{data['id']}", headers=headers)
 
@@ -47,7 +49,9 @@ class TestRetrieveThread:
         assert resp.json()["id"] == thread_id
 
     def test_retrieve_nonexistent_returns_404(self, base_url, headers):
-        resp = requests.get(f"{base_url}/threads/thread_nonexistent_000", headers=headers)
+        resp = requests.get(
+            f"{base_url}/threads/thread_nonexistent_000", headers=headers
+        )
         assert resp.status_code == 404
 
     def test_retrieve_response_has_messages(self, base_url, headers, created_thread):
@@ -93,7 +97,9 @@ class TestDeleteThread:
         assert data["deleted"] is True
 
     def test_delete_nonexistent_returns_404(self, base_url, headers):
-        resp = requests.delete(f"{base_url}/threads/thread_nonexistent_000", headers=headers)
+        resp = requests.delete(
+            f"{base_url}/threads/thread_nonexistent_000", headers=headers
+        )
         assert resp.status_code == 404
 
     def test_deleted_thread_not_retrievable(self, base_url, headers):
@@ -108,12 +114,16 @@ class TestDeleteThread:
 class TestListThreadsByAssistant:
     def test_list_returns_200(self, base_url, headers, created_assistant):
         assistant_id = created_assistant["id"]
-        resp = requests.get(f"{base_url}/assistants/{assistant_id}/threads", headers=headers)
+        resp = requests.get(
+            f"{base_url}/assistants/{assistant_id}/threads", headers=headers
+        )
         assert resp.status_code == 200
 
     def test_list_response_shape(self, base_url, headers, created_assistant):
         assistant_id = created_assistant["id"]
-        resp = requests.get(f"{base_url}/assistants/{assistant_id}/threads", headers=headers)
+        resp = requests.get(
+            f"{base_url}/assistants/{assistant_id}/threads", headers=headers
+        )
         data = resp.json()
         assert data["object"] == "list"
         assert "data" in data

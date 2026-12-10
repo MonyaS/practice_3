@@ -44,7 +44,7 @@ class Message:
             self.created_at = datetime.now().timestamp()  # noqa: DTZ005
 
     @classmethod
-    def create_message(cls, data: dict):
+    async def create_message(cls, data: dict):
         """
         Create mesage object
         :param data:
@@ -61,19 +61,21 @@ class Message:
         )
 
         # Add thread to
-        add_message(message_obj)
+        await add_message(message_obj)
 
         return message_obj
 
     @classmethod
-    def get_message_from_id(cls, thread_id, message_id: str):
+    async def get_message_from_id(cls, thread_id, message_id: str):
         """
         Get Message obj from db
         :param message_id:
         :param thread_id:
         :return:
         """
-        message = get_messages_from_filters(message_id=message_id, thread_id=thread_id)
+        message = await get_messages_from_filters(
+            message_id=message_id, thread_id=thread_id
+        )
 
         if not message:
             return None
@@ -81,14 +83,14 @@ class Message:
         return message_obj
 
     @staticmethod
-    def messages_list(data: dict) -> dict:
+    async def messages_list(data: dict) -> dict:
         """
         Get list of messages.
         :param data:
         :return:
         """
         # Create thread obj
-        messages, total_count = get_messages_from_filters(
+        messages, total_count = await get_messages_from_filters(
             thread_id=data["thread_id"],
             after=data.get("after"),
             before=data.get("before"),
@@ -120,24 +122,24 @@ class Message:
         )
 
     @staticmethod
-    def add_feedback(
+    async def add_feedback(
         message_id: str, rating: str, correction: str | None
     ) -> dict | None:
         """Rate a message; rating=bad with a correction is remembered as a fact of the thread's user.
 
         Returns the response body, or None when the message does not exist.
         """
-        message = get_message_by_id(message_id)
+        message = await get_message_by_id(message_id)
         if not message:
             return None
-        add_feedback(message_id, rating, correction)
+        await add_feedback(message_id, rating, correction)
         remembered = False
         if rating == "bad" and correction:
-            thread = get_thread_obj_from_id(message.thread_id)
+            thread = await get_thread_obj_from_id(message.thread_id)
             user_id = (thread.meta or {}).get("user_id") if thread else None
             if user_id:
                 # ponytail: key = feedback:<message_id>, one fact per rated message (a re-rating replaces it).
-                Fact.remember(
+                await Fact.remember(
                     user_id,
                     f"feedback:{message_id}",
                     correction[:MAX_FACT_CHARS],

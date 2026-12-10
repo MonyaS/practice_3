@@ -9,19 +9,19 @@ MAX_FACT_CHARS = 500
 
 class Fact:
     @staticmethod
-    def remember(user_id: str, key: str, fact: str, source: str = "user") -> None:
+    async def remember(user_id: str, key: str, fact: str, source: str = "user") -> None:
         if source not in FACT_SOURCES:
             raise ValueError(f"source must be one of {FACT_SOURCES}")
         if len(fact) > MAX_FACT_CHARS:
             raise ValueError(
                 f"fact is too long ({len(fact)} chars, max {MAX_FACT_CHARS}); shorten it to one sentence"
             )
-        upsert_fact(user_id, key, fact, source, config.FACT_TTL_DAYS)
+        await upsert_fact(user_id, key, fact, source, config.FACT_TTL_DAYS)
 
     @staticmethod
-    def facts_block(user_id: str) -> str:
+    async def facts_block(user_id: str) -> str:
         """Text block for the system prompt, or '' when the user has no live facts."""
-        facts = get_active_facts(user_id, config.FACTS_IN_PROMPT)
+        facts = await get_active_facts(user_id, config.FACTS_IN_PROMPT)
         if not facts:
             return ""
         lines = "\n".join(f"- {f.fact}" for f in facts)

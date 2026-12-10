@@ -1,0 +1,131 @@
+# Whole-stack local dev compose: rag (+ its Postgres/pgvector) -> mcp -> assistant (+ MySQL, Redis).
+# `docker compose up -d --build` from the repo root. Needs a root `.env` (see `.env.example`):
+# a real OPENAI_API_KEY, plus the shared dev token/db creds below.
+#
+# Evals (`evals/run_tasks.py`) do NOT use the `assistant` service here: they spawn their own
+# short-lived assistant process per (FAULTS, MAX_STEPS) group against a local SQLite file, reaching
+# this compose's `mcp` over its published port (127.0.0.1:${MCP_PORT}). Bring up everything except
+# `assistant` for evals: `docker compose up -d --build rag-api mcp`.
+
+services:
+  rag-postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${RAG_DB_NAME:-rag}
+      POSTGRES_USER: ${RAG_DB_USERNAME:-rag}
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:-rag}
+    volumes:
+      - rag_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RAG_DB_USERNAME:-rag} -d ${RAG_DB_NAME:-rag}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rag-migrate:
+    build:
+      context: ./rag
+    image: rag:local
+    environment:
+      DATABASE_URL: postgresql://${RAG_DB_USERNAME:-rag}:${RAG_DB_PASSWORD:-rag}@rag-postgres:5432/${RAG_DB_NAME:-rag}
+    command: ["migrate"]
+    restart: "no"
+    depends_on:
+      rag-postgres:
+        condition: service_healthy
+
+  rag-api:
+    image: rag:local
+    environment:
+      DATABASE_URL: postgresql://${RAG_DB_USERNAME:-rag}:${RAG_DB_PASSWORD:-rag}@rag-postgres:5432/${RAG_DB_NAME:-rag}
+      AUTHORIZATION_TOKEN: ${AUTHORIZATION_TOKEN:-local-dev-token}
+      HEALTH_TOKEN: ${AUTHORIZATION_TOKEN:-local-dev-token}
+      HF_HOME: /hf_cache
+    volumes:
+      - rag_hf_cache:/hf_cache
+    ports:
+      - "${RAG_PORT:-3010}:3010"
+    depends_on:
+      rag-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3010/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-assistant_app}
+      MYSQL_USER: ${MYSQL_USER:-assistant}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-assistant}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-assistant-root}
+    volumes:
+      - assistant_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-assistant-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mcp:
+    build:
+      context: ./mcp
+    environment:
+      MCP_PORT: ${MCP_PORT:-8013}
+      MCP_RAG_TASK_NAME: ${MCP_RAG_TASK_NAME:-policies}
+      RAG_BASE_URL: http://rag-api:3010
+      RAG_API_TOKEN: ${AUTHORIZATION_TOKEN:-local-dev-token}
+    ports:
+      - "${MCP_PORT:-8013}:${MCP_PORT:-8013}"
+    depends_on:
+      rag-api:
+        condition: service_healthy
+
+  assistant:
+    build:
+      context: ./assistant
+    environment:
+      ENV: docker
+      PORT: ${ASSISTANT_PORT:-3009}
+      AUTHORIZATION_TOKEN: ${AUTHORIZATION_TOKEN:-local-dev-token}
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-assistant}:${MYSQL_PASSWORD:-assistant}@mysql:3306/${MYSQL_DATABASE:-assistant_app}
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      MCP_URL: http://mcp:${MCP_PORT:-8013}/mcp
+      TRACE_DIR: /tmp/traces
+      REDIS_URL: redis://redis:6379/0
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FALLBACK_MODEL: ${FALLBACK_MODEL:-gemini-3.6-flash}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-60}
+      DAILY_BUDGET_USD: ${DAILY_BUDGET_USD:-0}
+      DAILY_BUDGET_TOKENS: ${DAILY_BUDGET_TOKENS:-0}
+      ALERT_BUDGET_RATIO: ${ALERT_BUDGET_RATIO:-0.8}
+      CACHE_TTL_S: ${CACHE_TTL_S:-300}
+    ports:
+      - "${ASSISTANT_PORT:-3009}:3009"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mcp:
+        condition: service_started
+
+volumes:
+  rag_postgres_data:
+  rag_hf_cache:
+  assistant_mysql_data:

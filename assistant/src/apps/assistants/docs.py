@@ -1,302 +1,208 @@
 from __future__ import annotations
 
-from marshmallow import EXCLUDE, Schema, ValidationError, fields, validate
+from typing import Annotated
 
-from apps.general.general_docs import ListModelRequest, ListResponseSchema
+from pydantic import AfterValidator, BaseModel, Field, JsonValue
+
+from apps.general.general_docs import ApiModel, ListModelRequest, ListResponseSchema
 
 ALLOWED_PROVIDERS = ("openai", "gemini", "anthropic")
 
 
-def provider_validator(value: str) -> None:
+def provider_validator(value: str) -> str:
     if value.lower() not in ALLOWED_PROVIDERS:
-        raise ValidationError(
+        raise ValueError(
             f"provider must be one of {list(ALLOWED_PROVIDERS)} (case-insensitive)"
         )
+    return value
 
 
-def tool_item_validator(value):
-    if isinstance(value, str):
-        return
-    if isinstance(value, dict):
-        return
-    raise ValidationError("Tool must be a string or a dictionary")
+Provider = Annotated[str, AfterValidator(provider_validator)]
+# A tool is a name (str) or an OpenAI-shaped dict.
+ToolItem = str | dict[str, JsonValue]
+
+MAX_COMPLETION_TOKENS_DESCRIPTION = (
+    "Ceiling on the model's output tokens for this assistant. "
+    "Leave empty to use the service default (8192). Raise it for "
+    "reasoning models: they spend output tokens on thinking, and "
+    "with the default ceiling they run out before writing the answer."
+)
+RATE_LIMIT_DESCRIPTION = (
+    "Chat requests per minute allowed for this assistant. "
+    "Leave empty to use the service default (RATE_LIMIT_PER_MIN)."
+)
+DAILY_BUDGET_DESCRIPTION = (
+    "Daily spend limit (USD, UTC day) for this assistant. "
+    "Leave empty to use the service default (DAILY_BUDGET_USD)."
+)
 
 
-class ThreadMessageSchema(Schema):
-    language = fields.Str(required=True)
-    text = fields.Str(required=True)
+class ThreadMessageSchema(ApiModel):
+    language: str
+    text: str
 
 
-class CreateAssistantRequest(Schema):
-    alias = fields.Str(
-        required=False,
-        allow_none=True,
-        load_default=None,
-        metadata={
-            "description": "Human-readable alias for the assistant. Can be used instead of assistant_id in API requests."
-        },
+class AssistantFields(ApiModel):
+    """Fields shared by create and modify: all optional here, `CreateAssistantRequest` tightens some."""
+
+    alias: str | None = Field(
+        default=None,
+        description="Human-readable alias for the assistant. Can be used instead of assistant_id in API requests.",
     )
-    provider = fields.Str(
-        required=True,
-        validate=provider_validator,
-        metadata={
-            "description": "LLM provider: openai, gemini or anthropic (case-insensitive)."
-        },
+    description: str | None = Field(
+        default=None,
+        description="The description of the assistant. The maximum length is 512 characters.",
     )
-    model = fields.Str(
-        required=True,
-        metadata={
-            "description": "ID of the model to use. You can use the List models API to see all of your available models, or see our Model overview for descriptions of them."
-        },
+    metadata: dict[str, JsonValue] | None = Field(
+        default=None,
+        description="Set of 16 key-value pairs that can be attached to an object. Keys are strings (max 64 chars), values are strings (max 512 chars).",
+    )
+    name: str | None = Field(
+        default=None,
+        description="The name of the assistant. The maximum length is 256 characters.",
+    )
+    response_format: JsonValue = Field(
+        default=None,
+        description="Specifies the format that the model must output. Can be 'auto', { 'type': 'json_object' }, or { 'type': 'json_schema', 'json_schema': {...} }.",
+    )
+    temperature: float | None = Field(
+        default=None,
+        description="What sampling temperature to use (0–2). Defaults to 1. Higher = more random, lower = more focused.",
+    )
+    tool_resources: dict[str, JsonValue] | None = Field(
+        default=None,
+        description="A set of resources used by the assistant's tools. E.g., file IDs for code_interpreter or vector store IDs for file_search.",
+    )
+    tools: list[ToolItem] | None = Field(
+        default=None,
+        description="A list of tools enabled on the assistant (max 128). Supported types: code_interpreter, file_search, function.",
+    )
+    top_p: float | None = Field(
+        default=None,
+        description="Nucleus sampling. The model considers tokens within the top_p probability mass. Defaults to 1.",
+    )
+    max_completion_tokens: int | None = Field(
+        default=None, ge=256, le=200000, description=MAX_COMPLETION_TOKENS_DESCRIPTION
+    )
+    rate_limit_per_min: int | None = Field(
+        default=None, ge=1, description=RATE_LIMIT_DESCRIPTION
+    )
+    daily_budget_usd: float | None = Field(
+        default=None, ge=0, description=DAILY_BUDGET_DESCRIPTION
     )
 
-    description = fields.Str(
-        required=False,
-        allow_none=True,
-        metadata={
-            "description": "The description of the assistant. The maximum length is 512 characters."
-        },
+
+class CreateAssistantRequest(AssistantFields):
+    provider: Provider = Field(
+        description="LLM provider: openai, gemini or anthropic (case-insensitive)."
+    )
+    model: str = Field(
+        description="ID of the model to use. You can use the List models API to see all of your available models, or see our Model overview for descriptions of them."
+    )
+    prompts: list[ThreadMessageSchema] = Field(
+        description="The system instructions that the assistant uses. The maximum length is 256,000 characters."
+    )
+    metadata: dict[str, JsonValue] = Field(
+        default_factory=dict,
+        description="Set of 16 key-value pairs that can be attached to an object. Keys are strings (max 64 chars), values are strings (max 512 chars).",
+    )
+    tool_resources: dict[str, JsonValue] = Field(
+        default_factory=dict,
+        description="A set of resources used by the assistant's tools. E.g., file IDs for code_interpreter or vector store IDs for file_search.",
     )
 
-    prompts = fields.List(
-        fields.Nested(ThreadMessageSchema),
-        required=True,
-        metadata={
-            "description": "The system instructions that the assistant uses. The maximum length is 256,000 characters."
-        },
-    )
 
-    metadata = fields.Dict(
-        required=False,
-        load_default={},
-        metadata={
-            "description": "Set of 16 key-value pairs that can be attached to an object. Keys are strings (max 64 chars), values are strings (max 512 chars)."
-        },
-    )
+class ModifyAssistantRequest(AssistantFields):
+    """Only the fields the client sent are updated (`prompts` are managed through the prompts endpoints)."""
 
-    name = fields.Str(
-        required=False,
-        allow_none=True,
-        metadata={
-            "description": "The name of the assistant. The maximum length is 256 characters."
-        },
+    provider: Provider | None = Field(
+        default=None,
+        description="LLM provider: openai, gemini or anthropic (case-insensitive).",
     )
-
-    response_format = fields.Raw(
-        required=False,
-        allow_none=True,
-        metadata={
-            "description": "Specifies the format that the model must output. Can be 'auto', { 'type': 'json_object' }, or { 'type': 'json_schema', 'json_schema': {...} }."
-        },
-    )
-
-    temperature = fields.Float(
-        required=False,
-        allow_none=True,
-        metadata={
-            "description": "What sampling temperature to use (0–2). Defaults to 1. Higher = more random, lower = more focused."
-        },
-    )
-
-    tool_resources = fields.Dict(
-        required=False,
-        load_default={},
-        metadata={
-            "description": "A set of resources used by the assistant's tools. E.g., file IDs for code_interpreter or vector store IDs for file_search."
-        },
-    )
-
-    tools = fields.List(
-        fields.Raw(validate=tool_item_validator),
-        required=False,
-        metadata={
-            "description": "A list of tools enabled on the assistant (max 128). Supported types: code_interpreter, file_search, function."
-        },
-    )
-
-    top_p = fields.Float(
-        required=False,
-        metadata={
-            "description": "Nucleus sampling. The model considers tokens within the top_p probability mass. Defaults to 1."
-        },
-    )
-    max_completion_tokens = fields.Int(
-        required=False,
-        allow_none=True,
-        validate=validate.Range(min=256, max=200000),
-        metadata={
-            "description": "Ceiling on the model's output tokens for this assistant. "
-            "Leave empty to use the service default (8192). Raise it for "
-            "reasoning models: they spend output tokens on thinking, and "
-            "with the default ceiling they run out before writing the answer."
-        },
-    )
-
-    class Meta:
-        # This tells Marshmallow to keep fields not defined above
-        unknown = EXCLUDE
+    model: str | None = Field(default=None, description="ID of the model to use.")
 
 
-class ModifyAssistantRequest(CreateAssistantRequest):
-    provider = fields.Str(
-        required=False,
-        validate=provider_validator,
-        metadata={
-            "description": "LLM provider: openai, gemini or anthropic (case-insensitive)."
-        },
+class CreateAssistantResponse(BaseModel):
+    id: str = Field(description="The identifier of the assistant.")
+    alias: str | None = Field(
+        default=None, description="Human-readable alias for the assistant."
     )
-    model = fields.Str(
-        required=False,
-        metadata={
-            "description": "ID of the model to use. You can use the List models API to see all of your available models, or see our Model overview for descriptions of them."
-        },
+    object: str = Field(description="The object type, which is always 'assistant'.")
+    created_at: float = Field(
+        description="The Unix timestamp when the assistant was created."
     )
-    alias = fields.Str(
-        required=False,
-        allow_none=True,
-        metadata={
-            "description": "Human-readable alias for the assistant. Can be used instead of assistant_id in API requests."
-        },
+    name: str | None = Field(default=None, description="The name of the assistant.")
+    description: str | None = Field(
+        default=None, description="The description of the assistant."
     )
-    metadata = fields.Dict(
-        required=False,
-        metadata={
-            "description": "Set of 16 key-value pairs that can be attached to an object. Keys are strings (max 64 chars), values are strings (max 512 chars)."
-        },
+    provider: str = Field(
+        description="LLM provider: openai, gemini or anthropic (case-insensitive)."
     )
-    tool_resources = fields.Dict(
-        required=False,
-        metadata={
-            "description": "A set of resources used by the assistant's tools. E.g., file IDs for code_interpreter or vector store IDs for file_search."
-        },
+    model: str = Field(description="ID of the model to use.")
+    instructions: str | None = Field(
+        default=None, description="The system instructions that the assistant uses."
     )
-    prompts = fields.Raw(load_only=True, dump_only=True)  # type: ignore[assignment]  # intentionally overrides the parent List field
-
-    class Meta:
-        # This tells Marshmallow to keep fields not defined above
-        unknown = EXCLUDE
-
-
-class CreateAssistantResponse(Schema):
-    id = fields.Str(
-        required=True, metadata={"description": "The identifier of the assistant."}
+    tools: list[ToolItem] = Field(
+        default_factory=list, description="A list of tools enabled on the assistant."
     )
-    alias = fields.Str(
-        allow_none=True,
-        metadata={"description": "Human-readable alias for the assistant."},
+    metadata: dict[str, JsonValue] = Field(
+        default_factory=dict,
+        description="Set of key-value pairs attached to the assistant.",
     )
-    object = fields.Str(
-        required=True,
-        metadata={"description": "The object type, which is always 'assistant'."},
+    max_completion_tokens: int | None = Field(
+        default=None, description=MAX_COMPLETION_TOKENS_DESCRIPTION
     )
-    created_at = fields.Float(
-        required=True,
-        metadata={"description": "The Unix timestamp when the assistant was created."},
+    rate_limit_per_min: int | None = Field(
+        default=None, description=RATE_LIMIT_DESCRIPTION
     )
-    name = fields.Str(
-        allow_none=True, metadata={"description": "The name of the assistant."}
+    daily_budget_usd: float | None = Field(
+        default=None, description=DAILY_BUDGET_DESCRIPTION
     )
-    description = fields.Str(
-        allow_none=True, metadata={"description": "The description of the assistant."}
-    )
-    provider = fields.Str(
-        required=True,
-        metadata={
-            "description": "LLM provider: openai, gemini or anthropic (case-insensitive)."
-        },
-    )
-    model = fields.Str(
-        required=True, metadata={"description": "ID of the model to use."}
-    )
-    instructions = fields.Str(
-        allow_none=True,
-        metadata={"description": "The system instructions that the assistant uses."},
-    )
-    tools = fields.List(
-        fields.Dict(),
-        metadata={"description": "A list of tools enabled on the assistant."},
-    )
-    metadata = fields.Dict(
-        metadata={"description": "Set of key-value pairs attached to the assistant."}
-    )
-    max_completion_tokens = fields.Int(
-        required=False,
-        allow_none=True,
-        validate=validate.Range(min=256, max=200000),
-        metadata={
-            "description": "Ceiling on the model's output tokens for this assistant. "
-            "Leave empty to use the service default (8192). Raise it for "
-            "reasoning models: they spend output tokens on thinking, and "
-            "with the default ceiling they run out before writing the answer."
-        },
-    )
-    top_p = fields.Float(metadata={"description": "Nucleus sampling parameter."})
-    temperature = fields.Float(metadata={"description": "Sampling temperature."})
-    response_format = fields.Str(
-        metadata={"description": "Response format specification."}
+    top_p: float | None = Field(default=None, description="Nucleus sampling parameter.")
+    temperature: float | None = Field(default=None, description="Sampling temperature.")
+    response_format: str | None = Field(
+        default=None, description="Response format specification."
     )
 
 
 class AssistantsListRequest(ListModelRequest):
-    search = fields.Str(
-        required=False,
-        allow_none=True,
-        load_default=None,
-        metadata={
-            "description": "Search assistants by name, alias or id (substring match)."
-        },
+    search: str | None = Field(
+        default=None,
+        description="Search assistants by name, alias or id (substring match).",
     )
 
 
 class AssistantsListSchema(ListResponseSchema):
     """List of assistants with pagination."""
 
-    data = fields.List(fields.Nested(CreateAssistantResponse), required=True)
+    data: list[CreateAssistantResponse]  # type: ignore[assignment]
 
 
-class AssistantStatsRequest(Schema):
-    days = fields.Int(
-        required=False,
-        load_default=7,
-        metadata={"description": "Aggregation window in days (default 7)."},
-    )
-
-    class Meta:
-        unknown = EXCLUDE
+class AssistantStatsRequest(ApiModel):
+    days: int = Field(default=7, description="Aggregation window in days (default 7).")
 
 
-class AssistantStatsResponse(Schema):
-    object = fields.Str(metadata={"description": "Always 'assistant.stats'."})
-    days = fields.Int(metadata={"description": "Aggregation window in days."})
-    total_runs = fields.Int(metadata={"description": "Total runs in the window."})
-    total_threads = fields.Int(
-        metadata={"description": "Distinct threads with runs in the window."}
+class AssistantStatsResponse(BaseModel):
+    object: str = Field(description="Always 'assistant.stats'.")
+    days: int = Field(description="Aggregation window in days.")
+    total_runs: int = Field(description="Total runs in the window.")
+    total_threads: int = Field(description="Distinct threads with runs in the window.")
+    per_day: list[dict[str, JsonValue]] = Field(description="Run counts per day.")
+    per_hour: list[dict[str, JsonValue]] = Field(
+        description="Run counts per hour for the last 24h."
     )
-    per_day = fields.List(
-        fields.Dict(), metadata={"description": "Run counts per day."}
+    per_hour_of_day: list[dict[str, JsonValue]] = Field(
+        description="Run counts by hour of day (0-23) over the window."
     )
-    per_hour = fields.List(
-        fields.Dict(), metadata={"description": "Run counts per hour for the last 24h."}
+    peak_minute: dict[str, JsonValue] | None = Field(
+        default=None, description="Minute with the most runs in the window."
     )
-    per_hour_of_day = fields.List(
-        fields.Dict(),
-        metadata={"description": "Run counts by hour of day (0-23) over the window."},
+    avg_per_minute: float = Field(
+        description="Average runs per active minute (minutes with at least one run)."
     )
-    peak_minute = fields.Dict(
-        allow_none=True,
-        metadata={"description": "Minute with the most runs in the window."},
+    avg_per_hour: float = Field(
+        description="Average runs per active hour (hours with at least one run)."
     )
-    avg_per_minute = fields.Float(
-        metadata={
-            "description": "Average runs per active minute (minutes with at least one run)."
-        }
-    )
-    avg_per_hour = fields.Float(
-        metadata={
-            "description": "Average runs per active hour (hours with at least one run)."
-        }
-    )
-    peak_hour = fields.Dict(
-        allow_none=True,
-        metadata={"description": "Hour with the most runs in the window."},
+    peak_hour: dict[str, JsonValue] | None = Field(
+        default=None, description="Hour with the most runs in the window."
     )

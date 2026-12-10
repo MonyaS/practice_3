@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block title %}Чат{% endblock %}
+{% block content %}
+<h1>Тестовий чат</h1>
+<p class="muted">Спілкування з реальним асистентом через той самий пайплайн, що й публічний API
+  (<code>Run.add_run</code> → <code>LLMAgent.invoke</code>) — включно з підтвердженням
+  side-effect викликів.</p>
+
+<details class="box" open>
+  <summary>+ Новий чат</summary>
+  <form method="post" action="{{ url_for('admin_start_chat') }}">
+    <label>Асистент <select name="assistant_id" required>
+      {% for a in assistants %}
+      <option value="{{ a.assistant_id }}">{{ a.alias or a.name or a.assistant_id }} ({{ a.provider }}/{{ a.model }})</option>
+      {% endfor %}
+    </select></label>
+    <button type="submit">Почати чат</button>
+  </form>
+</details>
+
+<h2>Останні тестові чати</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>Тред</th><th>Асистент</th><th>Почато</th></tr>
+  {% for t in threads %}
+  <tr>
+    <td><a class="id-link" href="{{ url_for('admin_chat_thread', thread_id=t.thread_id) }}">{{ t.thread_id }}</a></td>
+    <td>{{ (t.meta or {}).get("assistant_id", "-") }}</td>
+    <td>{{ t.created_at|ts }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3" class="muted">Тестових чатів ще немає — почніть вище.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

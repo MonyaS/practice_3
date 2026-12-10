@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import json
 import logging
@@ -13,8 +14,11 @@ from langchain_core.tools import BaseTool
 from pydantic import BaseModel, ValidationError
 
 import config
+from apps.ai_agent.guardrails import count_pii, mask_pii, sanitize_tool_result
 from apps.ai_agent.sql_service import add_side_effect, get_side_effect
 from apps.ai_agent.trace import Tracer
+from apps.general.async_bridge import call_async
+from apps.general.metrics import GUARDRAIL_BLOCKS
 
 log = logging.getLogger(__name__)
 
@@ -37,6 +41,8 @@ KIND_UNAVAILABLE = (
 KIND_NEEDS_CONFIRMATION = "needs_confirmation"
 KIND_DECLINED = "declined"
 STOPPING_KINDS = (KIND_TIMEOUT, KIND_UNAVAILABLE)
+# A tool that did not deliver its data: such a run may still end "completed" with a "can't find" text.
+FAILURE_KINDS = (KIND_ERROR, KIND_FORBIDDEN, KIND_TIMEOUT, KIND_UNAVAILABLE)
 REPLAY_MARK = "[already performed earlier, not repeated] "
 
 
@@ -159,6 +165,7 @@ class ToolLayer:
         timeout_s: float | None = None,
         backoff: list[float] | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        loop: asyncio.AbstractEventLoop | None = None,
     ) -> None:
         self.tools = {t.name: t for t in tools}
         self.thread_id = thread_id
@@ -167,6 +174,9 @@ class ToolLayer:
         self.timeout_s = config.TOOL_TIMEOUT_S if timeout_s is None else timeout_s
         self.backoff = list(config.TOOL_RETRY_BACKOFF if backoff is None else backoff)
         self.sleep = sleep
+        # The app's event loop: the idempotency log is async, this class runs in a worker thread.
+        self.loop = loop
+        self.failed = False  # at least one tool of this run did not deliver its data
 
     def key_for(self, name: str, args: dict) -> str:
         return idempotency_key(self.thread_id, name, args)
@@ -193,6 +203,12 @@ class ToolLayer:
         else:
             outcome = self.run_read_only(tool, args)
 
+        if outcome.kind in FAILURE_KINDS:
+            self.failed = True
+
+        if outcome.kind != KIND_NEEDS_CONFIRMATION and outcome.text:
+            outcome.text = self.apply_guardrails(outcome.text)
+
         if self.tracer and outcome.kind != KIND_NEEDS_CONFIRMATION:
             self.tracer.event(
                 "tool_call",
@@ -207,6 +223,17 @@ class ToolLayer:
                 error=None if outcome.ok else outcome.text,
             )
         return outcome
+
+    @staticmethod
+    def apply_guardrails(text: str) -> str:
+        """Once per outcome, before the tracer and the model: injected instructions out, PII masked."""
+        clean = sanitize_tool_result(text)
+        if clean != text:
+            GUARDRAIL_BLOCKS.labels("tool_injection").inc()
+        pii = count_pii(clean)
+        if pii:
+            GUARDRAIL_BLOCKS.labels("pii_masked").inc(pii)
+        return mask_pii(clean)
 
     def fault(self) -> str | None:
         return next((f for f in FAULT_ORDER if f in self.faults), None)
@@ -234,11 +261,11 @@ class ToolLayer:
     ) -> ToolOutcome:
         text = normalize_result(raw, tool)
         if text is None:
-            log.error(
-                "Tool '%s' broke the response contract (fault=%s): %r",
+            log.error(  # never the raw payload: it may carry PII
+                "Tool '%s' broke the response contract (fault=%s, got %s)",
                 tool.name,
                 fault,
-                raw,
+                type(raw).__name__,
             )
             return ToolOutcome(
                 KIND_ERROR,
@@ -292,7 +319,7 @@ class ToolLayer:
         self, tool: BaseTool, args: dict, approved: bool | None
     ) -> ToolOutcome:
         key = self.key_for(tool.name, args)
-        done = get_side_effect(key)
+        done = call_async(get_side_effect(key), self.loop)
         if (
             done
         ):  # already executed (duplicate call or repeated confirm): never run twice
@@ -328,7 +355,7 @@ class ToolLayer:
     def execute_side_effect_once(
         self, tool: BaseTool, args: dict, key: str, fault: str | None
     ) -> ToolOutcome:
-        done = get_side_effect(key)
+        done = call_async(get_side_effect(key), self.loop)
         if done:
             return self.replay(done.result, key)
         try:
@@ -363,5 +390,8 @@ class ToolLayer:
             )
         outcome.idempotency_key = key
         if outcome.ok:
-            add_side_effect(key, self.thread_id, tool.name, args, outcome.text)
+            call_async(
+                add_side_effect(key, self.thread_id, tool.name, args, outcome.text),
+                self.loop,
+            )
         return outcome

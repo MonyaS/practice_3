@@ -5,7 +5,7 @@ Storing prompts, history and ai functions.
 
 ## Installation
 
-Start the web server (plain Flask + waitress).
+Start the web server (FastAPI + uvicorn; needs Redis, `REDIS_URL`). Interactive docs: `GET /docs`.
 
 ```bash
 bash start.sh
@@ -67,11 +67,80 @@ Content-Type: application/json
 X-PyCharm: true
 ```
 
+## Hardening (HW4)
+
+Auth below: `-H "Authorization: Bearer $TOKEN"`; `$A` is an assistant id.
+
+```bash
+# cached/limited chat; 429 + Retry-After on rate limit or daily budget
+curl -X POST $HOST/threads/runs -H "$AUTH" -H 'Content-Type: application/json' \
+  -d '{"assistant_id":"'$A'","thread":{"messages":[{"role":"user","content":"Which sites can I buy from?"}]}}'
+# SSE stream: run_started, delta..., run_completed (or error)
+curl -N -X POST $HOST/threads/runs/stream -H "$AUTH" -H 'Content-Type: application/json' -d '{...same body...}'
+# background job: 202 {"job_id"}, then poll
+curl -X POST $HOST/jobs -H "$AUTH" -H 'Content-Type: application/json' -d '{...same body...}'
+curl $HOST/jobs/$JOB_ID -H "$AUTH"   # pending | running | done {run, answer} | failed {error}
+curl $HOST/metrics                    # Prometheus, no auth
+```
+
+Every chat response carries `X-Trace-Id`; the request trace is `<TRACE_DIR>/requests/<trace_id>.jsonl`
+(sha256 + length of the input, never raw text) and links to the run trace via `run_linked`.
+
+### Architecture
+
+```
+client -> gateway (FastAPI: auth, trace_id, rate limit, daily budget, cache, metrics)
+            -> reasoning (agent_loop: max steps/tokens/USD, tool_layer: retry/idempotency/confirm)
+                 -> retrieval (MCP -> rag)            -> memory (MySQL: threads, facts, summaries)
+            -> failover (primary LLM -> Gemini via FALLBACK_MODEL)
+Redis: rl:*, budget:*, cache:*, job:*        /metrics: latency, errors, cache, blocks, budget gauge
+```
+
+### Limits
+
+- Rate limit: fixed 1-minute window per assistant, `assistants.rate_limit_per_min` (NULL = `RATE_LIMIT_PER_MIN`, 0 = off).
+- Daily budget: `assistants.daily_budget_usd` (NULL = `DAILY_BUDGET_USD`, 0 = off), UTC day; if the model has no price,
+  tokens against `DAILY_BUDGET_TOKENS` are counted instead. Cost is charged by the model that actually answered
+  (fallback included). Both limits answer 429; the budget `Retry-After` is the time to UTC midnight.
+- Alert: when used/limit >= `ALERT_BUDGET_RATIO` (0.8) a `budget_alert` warning is logged and the
+  `assistant_budget_used_ratio` gauge is set. Addressee: the service owner on duty (log/Prometheus alert rule).
+  Action: raise the assistant's budget or find the heavy caller by `trace_id`; at 100% requests get 429.
+
+### Cache: what is and is not cached
+
+Only a stateless `POST /threads/runs` (no `thread.metadata.user_id`) whose run completed and executed only
+tools from `CACHEABLE_TOOLS` (read-only, deterministic). The key includes payload, assistant, model, prompts+tools hash,
+`CACHE_VERSION` and the UTC day (the prompt has `{current_date}`). NOT cached: runs with side-effect or per-user tools
+(`get_packages_list`, balance, `cancel_*`...), any user-bound thread, failed/incomplete/awaiting-confirmation runs, `/confirm`,
+streaming and jobs. A hit costs no thread, rate-limit slot or budget. Bump `CACHE_VERSION` after prompt/tool changes.
+
+### Jobs
+
+`POST /jobs` uses FastAPI `BackgroundTasks` + Redis status (`job:{id}`, TTL `JOB_TTL_S`). A restart loses pending/running
+jobs (the key stays `pending`/`running` until TTL). Needs a real queue if that matters.
+
+### Guardrails and threat model
+
+Lethal trifecta: private data (user parcels via MCP) + untrusted content (KB documents, tool output, user text) +
+a way to act/leak (side-effect tools, answers). We break the combination: side effects need explicit confirmation and are
+idempotent; tool output is sanitized before the model sees it; PII is masked before it reaches the LLM and logs.
+
+- PII (email, `+380XXXXXXXXX`/`0XXXXXXXXX`, 10-digit ІПН; parcel ids such as `MGRMY...` are kept) is masked in model input,
+  tool results and traces. A bare 10-digit number is treated as an ІПН (known false positive).
+- Injection (EN+UA patterns, e.g. "ignore previous instructions"): in tool results the line is replaced with
+  `[redacted: possible prompt injection]`; in user text it is flagged and counted only (not blocked). Pattern lists are a
+  heuristic, not a guarantee.
+
+### Fallback
+
+`FALLBACK_MODEL` (Gemini, needs `GEMINI_API_KEY`, non-Gemini primary) is wired with `with_fallbacks`. `FAULTS=llm_down`
+makes the primary fail; the run still answers via Gemini. Without the key there is no fallback.
+
 ## Configuration
 
 All settings come from environment variables, see `.env.example`. Default provider is OpenAI
 (`LLM_PROVIDER`, `OPENAI_API_KEY`); Gemini / Anthropic are optional extras (`pdm install -G gemini`).
-The DB is MySQL (`DATABASE_URL`, or `DB_*`). Auth is a single Bearer token (`AUTHORIZATION_TOKEN`).
+The DB is MySQL (`DATABASE_URL`, or `DB_*`); Redis (`REDIS_URL`) holds limits, cache and jobs. Auth is a single Bearer token (`AUTHORIZATION_TOKEN`).
 
 Do not commit real keys. **All secrets that were ever listed in the old `.env`/defaults of this repo
 (Gemini, Sentry, MCP, DB password, OpenAI) are compromised: rotate them.**
@@ -88,8 +157,7 @@ Every run writes a JSON-lines trace to `TRACE_DIR/<run_id>.jsonl` (`evals/result
 Tool layer: timeout per call, read-only tools are retried (1, 2, 4 s) on transient errors, side-effect tools
 (`tool.metadata["side_effect"]`) are never retried. `FAULTS=timeout,503,429,schema,dup,403` injects failures.
 
-System prompt: `prompts/system/v1.md` (versioned, has a changelog) + the assistant prompt from the DB +
-known facts about the user + `additional_instructions`.
+System prompt: the assistant prompt from the DB + known facts about the user + `additional_instructions`.
 
 ### Confirmation of side effects
 
@@ -168,7 +236,7 @@ Chat in the terminal; `/good`, `/bad <correction>` rate the last answer; side-ef
 
 ```bash
 pdm install -G test
-pdm run pytest src/tests
+pdm run pytest src/tests   # fakeredis, no network
 ```
 
 Runs on SQLite in memory with a scripted fake model, no network. `test/` holds HTTP tests for a running instance.

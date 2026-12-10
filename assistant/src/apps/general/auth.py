@@ -1,29 +1,32 @@
 from __future__ import annotations
 
 import hmac
-from functools import wraps
+from typing import Annotated
 
-from flask import request
+from fastapi import Depends
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 import config
+from apps.general.errors import AuthError
+
+bearer = HTTPBearer(auto_error=False)
 
 
-def unauthorized(status: int = 401):
-    return {"message": "Unauthorized", "data": None, "error": "Unauthorized"}, status
+def unauthorized(status: int = 401) -> JSONResponse:
+    return JSONResponse(
+        {"message": "Unauthorized", "data": None, "error": "Unauthorized"},
+        status_code=status,
+    )
 
 
-def token_required(func):
+def token_required(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> None:
     """Require `Authorization: Bearer <AUTHORIZATION_TOKEN>`. An empty configured token rejects everything."""
-
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        header = request.headers.get("Authorization", "")
-        scheme, _, token = header.partition(" ")
-        expected = config.AUTHORIZATION_TOKEN
-        if scheme.lower() != "bearer" or not token or not expected:
-            return unauthorized()
-        if not hmac.compare_digest(token.strip().encode(), expected.encode()):
-            return unauthorized()
-        return func(*args, **kwargs)
-
-    return wrapper
+    expected = config.AUTHORIZATION_TOKEN
+    token = credentials.credentials.strip() if credentials else ""
+    if not token or not expected:
+        raise AuthError(unauthorized())
+    if not hmac.compare_digest(token.encode(), expected.encode()):
+        raise AuthError(unauthorized())

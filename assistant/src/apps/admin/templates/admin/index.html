@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% block title %}Дашборд{% endblock %}
+{% block content %}
+<h1>Дашборд</h1>
+<table style="width:auto">
+  <tr><th>Сутність</th><th>Кількість</th></tr>
+  <tr><td><a href="/admin/assistants">Асистенти</a></td><td>{{ counts.assistants }}</td></tr>
+  <tr><td><a href="/admin/threads">Треди</a></td><td>{{ counts.threads }}</td></tr>
+  <tr><td><a href="/admin/runs">Запуски</a></td><td>{{ counts.runs }}</td></tr>
+  <tr><td><a href="/admin/side-effects">Побічні ефекти</a></td><td>{{ counts.side_effects }}</td></tr>
+  <tr><td><a href="/admin/facts">Запам'ятані факти</a></td><td>{{ counts.facts }}</td></tr>
+  <tr><td><a href="/admin/feedback">Відгуки</a></td><td>{{ counts.feedback }}</td></tr>
+</table>
+<p class="muted">Лише перегляд. Додайте <code>?limit=N</code> до будь-якої сторінки списку, щоб побачити більше за дефолтні 50 рядків.</p>
+{% endblock %}

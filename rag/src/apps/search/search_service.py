@@ -61,7 +61,11 @@ def search(knowledge_base_id: str, query: str, limit: int, score_threshold: floa
     store = get_vector_store()
     knowledge_base_filter = {"knowledge_base_id": knowledge_base_id}
     # Over-fetch candidates (several may belong to one document), then rerank.
+    started = time.perf_counter()
     candidates = store.similarity_search(query, k=RERANKER_CANDIDATES, filter=knowledge_base_filter)
+    elapsed_ms = (time.perf_counter() - started) * 1000
+    # k requested, not len(candidates): the unit tests hand back a Mock here
+    log.info(f"Vector search: {RERANKER_CANDIDATES} candidates in {elapsed_ms:.0f} ms")
     hits = rerank_candidates(query, candidates, max(limit, RERANKER_CANDIDATES), score_threshold)
     return expand_to_documents(knowledge_base_id, hits, limit)
 

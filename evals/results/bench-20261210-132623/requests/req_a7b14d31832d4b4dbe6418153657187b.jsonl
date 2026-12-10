@@ -1,0 +1,4 @@
+{"ts": 1796902022.396136, "trace_id": "req_a7b14d31832d4b4dbe6418153657187b", "type": "request_received", "route": "/threads/runs/stream", "assistant_id": "assistant_0302b4b9-6a61-4488-a9e3-4a0430ff4dd6", "body_sha256": "d404e847ef8ced5c839ac6ba07afa7888a33dd9567aa9a031844d8dfc232ddaa", "body_len": 301}
+{"ts": 1796902022.3971574, "trace_id": "req_a7b14d31832d4b4dbe6418153657187b", "type": "guardrails", "pii_in_input": 0, "injection_in_input": false}
+{"ts": 1796902022.3981183, "trace_id": "req_a7b14d31832d4b4dbe6418153657187b", "type": "rate_limit_check", "allowed": true, "reason": null}
+{"ts": 1796902025.919, "trace_id": "req_a7b14d31832d4b4dbe6418153657187b", "type": "run_linked", "run_id": "run_8564c90b-ee94-4546-9ce1-9cc467d8c197"}

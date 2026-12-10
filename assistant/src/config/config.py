@@ -20,7 +20,7 @@ def env_list(name: str, default: str = "") -> list[str]:
 
 
 # General
-# "local" / "dev" run the Flask dev server; anything else, including unset, runs waitress (safe default).
+# "local" / "dev" run uvicorn on 127.0.0.1 with reload; anything else, including unset, binds 0.0.0.0 without reload (safe default).
 ENV = os.getenv("ENV", "")
 DEBUG = env_bool("DEBUG", False)
 PORT = int(os.getenv("PORT", "3009"))
@@ -70,11 +70,25 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "60"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "3"))
-# Price per 1M tokens: {"model-name": {"input": 0.15, "output": 0.6}}. Unknown model -> budget by tokens only.
-MODEL_PRICES: dict = json.loads(os.getenv("MODEL_PRICES", "{}"))
+# Price per 1M tokens (USD): {"model-name": {"input": 0.15, "output": 0.6, "cache": 0.075}}.
+# Built-in table = approximate public list prices, so the models we actually run (the default
+# FALLBACK_MODEL included) are always priced and `assistant.daily_budget_usd` can trigger for them.
+# MODEL_PRICES in the env overrides/extends it per model. A model missing from the table is charged
+# $0 and reported loudly (log.error + budget_price_missing_total), see debug_middleware.calculate_cost.
+DEFAULT_MODEL_PRICES: dict = {
+    "gemini-3.6-flash": {"input": 0.30, "output": 2.50, "cache": 0.075},
+    "gpt-4o": {"input": 2.50, "output": 10.0, "cache": 1.25},
+    "gpt-4o-mini": {"input": 0.15, "output": 0.60, "cache": 0.075},
+    # developers.openai.com/api/docs/pricing, checked 2026-12-10
+    "gpt-6-luna": {"input": 0.10, "output": 0.50, "cache": 0.01},
+}
+MODEL_PRICES: dict = {
+    **DEFAULT_MODEL_PRICES,
+    **json.loads(os.getenv("MODEL_PRICES", "{}")),
+}
 
 # MCP server (no authorization, see mcp-rework.md)
-MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8003/mcp")
+MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8013/mcp")
 MCP_TIMEOUT_S = float(os.getenv("MCP_TIMEOUT_S", "30"))
 
 # Agent loop limits
@@ -87,18 +101,31 @@ TOOL_RETRY_BACKOFF = [1, 2, 4]
 # Fault injection for tests/demos: timeout,503,429,schema,dup,403 (code flag, not a prompt)
 FAULTS = env_list("FAULTS")
 
-# Prompt / trace
-SYSTEM_PROMPT_PATH = os.getenv(
-    "SYSTEM_PROMPT_PATH",
-    os.path.join(
-        os.path.dirname(os.path.abspath(__file__)),
-        "..",
-        "..",
-        "prompts",
-        "system",
-        "v1.md",
-    ),
+# Redis (rate limit, daily budget, response cache, jobs). Counters live only here; MySQL keeps just the per-assistant limits.
+REDIS_URL = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+# Defaults for assistants whose rate_limit_per_min / daily_budget_usd is NULL in the DB. 0 = unlimited.
+RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "60"))
+DAILY_BUDGET_USD = float(os.getenv("DAILY_BUDGET_USD", "0"))
+DAILY_BUDGET_TOKENS = int(
+    os.getenv("DAILY_BUDGET_TOKENS", "0")
+)  # used when the model price is unknown
+ALERT_BUDGET_RATIO = float(os.getenv("ALERT_BUDGET_RATIO", "0.8"))
+# Response cache: only for runs whose every executed tool is in CACHEABLE_TOOLS (read-only, deterministic).
+CACHE_TTL_S = int(os.getenv("CACHE_TTL_S", "300"))
+CACHE_VERSION = os.getenv(
+    "CACHE_VERSION", "1"
+)  # bump to invalidate everything (prompt/tool changes)
+CACHEABLE_TOOLS = env_list(
+    "CACHEABLE_TOOLS",
+    "search_in_knowledge_base,calculate_chargeable_weight,get_all_buyout_websites",
 )
+JOB_TTL_S = int(os.getenv("JOB_TTL_S", "3600"))
+STREAM_CHUNK_DELAY_S = float(os.getenv("STREAM_CHUNK_DELAY_S", "0.02"))
+# Fallback LLM (Gemini is fixed as the second provider). Active only with GEMINI_API_KEY set and a
+# non-Gemini primary; empty FALLBACK_MODEL = no fallback.
+FALLBACK_MODEL = os.getenv("FALLBACK_MODEL", "gemini-3.6-flash")
+
+# Trace
 TRACE_DIR = os.getenv(
     "TRACE_DIR",
     os.path.join(

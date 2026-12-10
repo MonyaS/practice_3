@@ -1,3 +1,5 @@
+> Примітка: п.11/п.15 (Flask/waitress/marshmallow) замінено на FastAPI/uvicorn/pydantic, див. `docs/tasks/feat_hw4-hardened.md`.
+
 # feat: переробка assistant (RAG-прибирання, без itstep-пакетів, агентний цикл, пам'ять і feedback)
 
 Джерело: `../tasks/03-assistant.md` (§1-§4), контекст: `../task.md`, `../tasks/00-overall-plan.md`, `../tasks/02-mcp.md`, `../mcp/docs/tasks/mcp-rework.md`.

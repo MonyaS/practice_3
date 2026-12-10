@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}Побічні ефекти{% endblock %}
+{% block content %}
+<h1>Журнал побічних ефектів ({{ rows|length }})</h1>
+<p class="muted">Один рядок на ключ ідемпотентності — доказ, що підтверджена дія виконалась
+  рівно один раз (див. `tool_layer.py`). Створення/редагування тут немає свідомо: рукописний
+  рядок змусив би систему думати, що дія виконалась, хоча насправді ні. Видалення лише знімає
+  захист ідемпотентності для цього ключа (відповідна дія зможе виконатись знову).</p>
+<div class="table-wrap">
+<table>
+  <tr><th>Ключ ідемпотентності</th><th>Тред</th><th>Інструмент</th><th>Аргументи</th><th>Результат</th><th>Створено</th><th>Дії</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td class="id-link">{{ row.idempotency_key }}</td>
+    <td>{% if row.thread_id %}<a class="id-link" href="{{ url_for('admin_thread_detail', thread_id=row.thread_id) }}">{{ row.thread_id }}</a>{% else %}-{% endif %}</td>
+    <td>{{ row.tool_name }}</td>
+    <td><pre>{{ row.args or "" }}</pre></td>
+    <td><pre>{{ row.result or "" }}</pre></td>
+    <td>{{ row.created_at|ts }}</td>
+    <td>
+      <form method="post" action="{{ url_for('admin_delete_side_effect', idempotency_key=row.idempotency_key) }}" onsubmit="return confirm('Прибрати захист ідемпотентності для цього ключа?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">Побічних ефектів ще не зафіксовано.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

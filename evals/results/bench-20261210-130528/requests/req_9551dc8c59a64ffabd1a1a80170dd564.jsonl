@@ -1,0 +1,2 @@
+{"ts": 1796900731.0833938, "trace_id": "req_9551dc8c59a64ffabd1a1a80170dd564", "type": "request_received", "route": "/threads/runs/stream", "assistant_id": "assistant_e798a9e5-1ab2-4df6-aa43-c98e5efe2166", "body_sha256": "063b0776e088a85588c782706e68a82e77b2c9389ff4436386b1e2dd24ca665e", "body_len": 307}
+{"ts": 1796900731.0843685, "trace_id": "req_9551dc8c59a64ffabd1a1a80170dd564", "type": "guardrails", "pii_in_input": 0, "injection_in_input": false}

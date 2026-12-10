@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block title %}Змінні промптів{% endblock %}
+{% block content %}
+<h1>Змінні промптів ({{ variables|length }})</h1>
+<p class="muted">Глобальні дефолти для токенів <code>{placeholder}</code> у текстах промптів
+  (наприклад, <code>{company_address}</code>). Власна <code>metadata.prompt_data</code> треда
+  перевизначає їх для конкретної розмови.</p>
+
+<details class="box">
+  <summary>+ Встановити змінну</summary>
+  <form method="post" action="{{ url_for('admin_upsert_prompt_variable') }}">
+    <label>Назва <input name="name" placeholder="company_address" required></label>
+    <label>Значення <input name="value" required></label>
+    <button type="submit">Зберегти</button>
+  </form>
+</details>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Назва</th><th>Значення</th><th>Дії</th></tr>
+  {% for v in variables %}
+  <tr>
+    <td class="id-link">{{ "{" }}{{ v.name }}{{ "}" }}</td>
+    <td>
+      <details>
+        <summary>{{ v.value[:60] }}{{ "…" if v.value|length > 60 else "" }}</summary>
+        <form method="post" action="{{ url_for('admin_upsert_prompt_variable') }}" class="box">
+          <input type="hidden" name="name" value="{{ v.name }}">
+          <label>Значення <input name="value" value="{{ v.value }}"></label>
+          <button type="submit">Зберегти</button>
+        </form>
+      </details>
+    </td>
+    <td>
+      <form method="post" action="{{ url_for('admin_delete_prompt_variable', name=v.name) }}" onsubmit="return confirm('Видалити змінну {{ v.name }}?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3" class="muted">Змінні ще не задані.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

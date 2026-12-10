@@ -196,7 +196,7 @@ def test_mcp_down_degrades_to_a_run_without_mcp_tools(
     agent_env.model = scripted(answer("I can still talk."))
     thread_id = make_thread(client, auth)
     response = run_agent(client, auth, thread_id, make_assistant(client, auth, ["x"]))
-    run = response.get_json()
+    run = response.json()
     assert response.status_code == 200 and run["status"] == "completed"
     events = read_trace(os.path.join(config.TRACE_DIR, f"{run['id']}.jsonl"))
     assert [e["error"] for e in events if e["type"] == "mcp_unavailable"] == [

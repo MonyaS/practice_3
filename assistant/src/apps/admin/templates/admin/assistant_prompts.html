@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}Промпти{% endblock %}
+{% block content %}
+<p class="muted"><a href="{{ url_for('admin_assistants') }}">← Асистенти</a></p>
+<h1>Промпти — {{ assistant.alias or assistant.name or assistant.assistant_id }}</h1>
+<p class="muted">{{ assistant.assistant_id }} · {{ assistant.provider }}/{{ assistant.model }}</p>
+
+{% for p in assistant.prompts %}
+<div class="box" style="max-width: 1100px;">
+  <form method="post" action="{{ url_for('admin_edit_prompt', assistant_id=assistant.assistant_id, prompt_id=p.prompt_id) }}">
+    <label>Мова <input name="language" value="{{ p.language }}" style="max-width: 120px;"></label>
+    <label>Текст (підтримує <code>{placeholder}</code> зі <a href="{{ url_for('admin_prompt_variables') }}">змінних промптів</a>)
+      <textarea name="text" rows="26" style="font-size: 14px; resize: vertical;">{{ p.prompt }}</textarea>
+    </label>
+    <button type="submit">Зберегти</button>
+  </form>
+  <form class="inline" method="post" action="{{ url_for('admin_delete_prompt', assistant_id=assistant.assistant_id, prompt_id=p.prompt_id) }}" onsubmit="return confirm('Видалити промпт мовою {{ p.language }}?')">
+    <button type="submit" class="danger">видалити</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">Промптів ще немає — додайте нижче.</p>
+{% endfor %}
+
+<details class="box" style="max-width: 1100px;">
+  <summary>+ Додати промпт (нова мова)</summary>
+  <form method="post" action="{{ url_for('admin_create_prompt', assistant_id=assistant.assistant_id) }}">
+    <label>Мова <input name="language" placeholder="uk" required style="max-width: 120px;"></label>
+    <label>Текст <textarea name="text" rows="26" style="font-size: 14px; resize: vertical;" required></textarea></label>
+    <button type="submit">Додати</button>
+  </form>
+</details>
+{% endblock %}

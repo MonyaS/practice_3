@@ -10,26 +10,41 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
-    create_engine,
 )
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import registry, relationship, sessionmaker
 from sqlalchemy.orm.decl_api import DeclarativeMeta
 
 from config import DATABASE_URL
 
+ASYNC_DRIVERS = {
+    "mysql+pymysql": "mysql+aiomysql",
+    "mysql": "mysql+aiomysql",
+    "sqlite": "sqlite+aiosqlite",
+}
+
+
+def async_database_url(url: str) -> str:
+    """DATABASE_URL names the sync driver (alembic uses it as is); the service itself talks to the DB async."""
+    scheme, sep, rest = url.partition("://")
+    return f"{ASYNC_DRIVERS.get(scheme, scheme)}{sep}{rest}"
+
+
 if DATABASE_URL.startswith("sqlite"):
     from sqlalchemy.pool import StaticPool
 
-    # SQLite (tests only): one shared in-memory connection, usable from any thread.
-    engine = create_engine(
-        DATABASE_URL,
+    # SQLite (tests only): one shared in-memory connection, usable from any event loop.
+    engine = create_async_engine(
+        async_database_url(DATABASE_URL),
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
 else:
-    engine = create_engine(
-        DATABASE_URL,
-        pool_pre_ping=True,
+    engine = create_async_engine(
+        async_database_url(DATABASE_URL),
+        # pool_pre_ping=True is broken on SQLAlchemy 1.4 + aiomysql: the dialect's ping() wrapper
+        # requires a positional `reconnect` arg the pool never passes (fixed only in SQLAlchemy 2.x,
+        # which this app can't use yet). pool_recycle covers the stale-connection case instead.
         pool_recycle=1800,
         pool_size=5,
         max_overflow=10,
@@ -65,6 +80,9 @@ class AssistantModel(Base):
     # default. Needed for reasoning models: they spend output tokens on thinking, so a
     # single shared ceiling leaves them no room to write the answer (CRM-5510).
     max_completion_tokens = Column(Integer, nullable=True)
+    # Per-assistant gateway limits. NULL = use RATE_LIMIT_PER_MIN / DAILY_BUDGET_USD from env.
+    rate_limit_per_min = Column(Integer, nullable=True)
+    daily_budget_usd = Column(Float, nullable=True)
     # Relationships
 
     messages = relationship("MessageModel", back_populates="assistant")
@@ -231,5 +249,10 @@ class MessageFeedbackModel(Base):
     created_at = Column(Integer, nullable=False)
 
 
-Base.metadata.create_all(engine)
-Session = sessionmaker(bind=engine)
+# expire_on_commit=False: rows returned after a commit stay readable once the session is closed.
+Session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+
+async def create_tables() -> None:
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)

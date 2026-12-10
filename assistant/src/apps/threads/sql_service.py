@@ -2,87 +2,88 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from sqlalchemy import asc, desc
+from sqlalchemy import asc, desc, select, update
 from sqlalchemy.orm import joinedload
 
-from sql_services.models import Session, ThreadModel
+from sql_services.models import RunModel, Session, ThreadModel
+from sql_services.pagination import fetch_page
 
 if TYPE_CHECKING:
     from apps.threads.thread_class import Thread
 
 
-def add_tread(tread: Thread):
+async def add_tread(tread: Thread) -> None:
     """Store thread in database.
 
     Args:
         tread: Thread object to store
     """
-    with Session() as session:
+    async with Session() as session:
         try:
-            vector_doc = ThreadModel(
-                thread_id=tread.thread_id,
-                created_at=tread.created_at,
-                meta=tread.metadata,
-                tool_resources=tread.tool_resources,
+            session.add(
+                ThreadModel(
+                    thread_id=tread.thread_id,
+                    created_at=tread.created_at,
+                    meta=tread.metadata,
+                    tool_resources=tread.tool_resources,
+                )
             )
-            session.add(vector_doc)
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def delete_thread(thread_id: str):
+async def delete_thread(thread_id: str) -> None:
     """Delete thread from database.
 
     Args:
         thread_id: Thread ID to delete
     """
-    with Session() as session:
+    async with Session() as session:
         try:
-            thread = session.query(ThreadModel).filter_by(thread_id=thread_id).first()
-            session.delete(thread)
-            session.commit()
+            thread = await session.scalar(
+                select(ThreadModel).where(ThreadModel.thread_id == thread_id)
+            )
+            await session.delete(thread)
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def get_thread_obj_from_id(thread_id) -> Thread:
+async def get_thread_obj_from_id(thread_id) -> ThreadModel | None:
     """Retrieve thread by ID.
 
     Args:
         thread_id: Thread ID to search for
 
     Returns:
-        Thread object or None if not found
+        ThreadModel or None if not found
     """
-
-    with Session() as session:
-        thread = (
-            session.query(ThreadModel)
-            .filter_by(thread_id=str(thread_id))
+    async with Session() as session:
+        result = await session.execute(
+            select(ThreadModel)
+            .where(ThreadModel.thread_id == str(thread_id))
             .options(joinedload(ThreadModel.messages))
-            .first()
         )
-        return thread
+        return result.unique().scalars().first()
 
 
-def update_thread(thread_id: str, update_data: dict):
+async def update_thread(thread_id: str, update_data: dict) -> None:
     """Update thread in database.
 
     Args:
         thread_id: Thread ID to update
         update_data: Dictionary of fields to update
     """
-
-    with Session() as session:
+    async with Session() as session:
         try:
             if "metadata" in update_data:
                 update_data["meta"] = update_data.pop("metadata") or {}
                 # modify must not drop the memory key
-                current = (
-                    session.query(ThreadModel).filter_by(thread_id=thread_id).first()
+                current = await session.scalar(
+                    select(ThreadModel).where(ThreadModel.thread_id == thread_id)
                 )
                 old_user_id = (current.meta or {}).get("user_id") if current else None
                 if old_user_id and not update_data["meta"].get("user_id"):
@@ -90,16 +91,19 @@ def update_thread(thread_id: str, update_data: dict):
                         **update_data["meta"],
                         "user_id": old_user_id,
                     }
-            session.query(ThreadModel).filter_by(thread_id=thread_id).update(
-                update_data
+            await session.execute(
+                update(ThreadModel)
+                .where(ThreadModel.thread_id == thread_id)
+                .values(**update_data)
+                .execution_options(synchronize_session=False)
             )
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def get_threads_from_assistant(
+async def get_threads_from_assistant(
     assistant_id,
     after=None,
     before=None,
@@ -120,39 +124,26 @@ def get_threads_from_assistant(
     Returns:
         Tuple with list of ThreadModel objects and total count
     """
-
-    with Session() as session:
-        # Get all run IDs for this assistant
-        from sql_services.models import RunModel
-
-        run_query = (
-            session.query(RunModel.thread_id)
-            .filter_by(assistant_id=assistant_id)
-            .distinct()
-        )
-        thread_ids = [row[0] for row in run_query.all()]
-
+    async with Session() as session:
+        thread_ids = (
+            await session.scalars(
+                select(RunModel.thread_id)
+                .where(RunModel.assistant_id == assistant_id)
+                .distinct()
+            )
+        ).all()
         if not thread_ids:
             return [], 0
 
-        # Query threads by thread_ids
-        query = session.query(ThreadModel).filter(ThreadModel.thread_id.in_(thread_ids))
-
+        query = select(ThreadModel).where(ThreadModel.thread_id.in_(thread_ids))
         if after:
-            query = query.filter(ThreadModel.created_at > after)
+            query = query.where(ThreadModel.created_at > after)
         if before:
-            query = query.filter(ThreadModel.created_at < before)
+            query = query.where(ThreadModel.created_at < before)
 
         if order == "desc":
             query = query.order_by(desc(ThreadModel.created_at))
         else:
             query = query.order_by(asc(ThreadModel.created_at))
 
-        total_count = query.count()
-
-        if offset:
-            query = query.offset(int(offset))
-        if limit:
-            query = query.limit(int(limit))
-
-        return query.all(), total_count
+        return await fetch_page(session, query, offset, limit)

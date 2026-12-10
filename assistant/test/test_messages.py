@@ -46,9 +46,7 @@ class TestCreateMessage:
 class TestListMessages:
     def test_list_returns_200(self, base_url, headers, created_thread):
         thread_id = created_thread["id"]
-        resp = requests.get(
-            f"{base_url}/threads/{thread_id}/messages", headers=headers
-        )
+        resp = requests.get(f"{base_url}/threads/{thread_id}/messages", headers=headers)
         assert resp.status_code == 200
 
     def test_list_response_shape(self, base_url, headers, created_thread):
@@ -106,7 +104,8 @@ class TestRetrieveMessage:
     def test_retrieve_nonexistent_returns_404(self, base_url, headers, created_thread):
         thread_id = created_thread["id"]
         resp = requests.get(
-            f"{base_url}/threads/{thread_id}/messages/msg_nonexistent_000", headers=headers
+            f"{base_url}/threads/{thread_id}/messages/msg_nonexistent_000",
+            headers=headers,
         )
         assert resp.status_code == 404
 
@@ -166,6 +165,7 @@ class TestDeleteMessage:
     def test_delete_nonexistent_returns_404(self, base_url, headers, created_thread):
         thread_id = created_thread["id"]
         resp = requests.delete(
-            f"{base_url}/threads/{thread_id}/messages/msg_nonexistent_000", headers=headers
+            f"{base_url}/threads/{thread_id}/messages/msg_nonexistent_000",
+            headers=headers,
         )
         assert resp.status_code == 404

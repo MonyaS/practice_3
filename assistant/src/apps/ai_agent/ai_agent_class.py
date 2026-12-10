@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 import uuid
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from fastapi.concurrency import run_in_threadpool
 from langchain_core.messages import BaseMessage, SystemMessage
 from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import BaseTool, StructuredTool
@@ -20,11 +22,11 @@ from apps.ai_agent.message_codec import (
     row_type,
     rows_to_messages,
 )
-from apps.ai_agent.system_prompt import load_system_prompt
 from apps.ai_agent.tool_layer import ToolLayer
-from apps.ai_agent.tools.utils import get_tools_for_assistant
+from apps.ai_agent.tools.utils import get_local_tools, get_tools_for_assistant
 from apps.ai_agent.trace import Tracer
 from apps.assistants.assistant_class import Assistant
+from apps.general.async_bridge import call_async
 from apps.memory.fact_class import Fact
 from apps.messages.message_class import Message
 from apps.messages.sql_service import add_message
@@ -56,55 +58,76 @@ class LLMAgent:
         self.run = run
         self.user_id: str | None = (self.thread.metadata or {}).get("user_id")
         self.last_created_at = 0.0
+        self.mcp_unavailable = False
+        self.tool_failed = (
+            False  # set by execute(): some tool of the run did not deliver its data
+        )
+        self.agent_loop: AgentLoop | None = None
 
-    def invoke(self):
+    async def invoke(self):
         """New run: persist it, build the context, run the agent loop."""
         self.run.started_at = datetime.now().timestamp()  # noqa: DTZ005
         self.run.status = "in_progress"
-        add_run(self.run)
-        return self.execute(approvals=None)
+        await add_run(self.run)
+        return await self.execute(approvals=None)
 
-    def resume(self, approve: bool):
+    async def resume(self, approve: bool):
         """Continue a run paused with `requires_action`: the user's answer decides the pending tool call.
 
         The caller has already claimed the run (claim_run_for_resume), so the DB status is in_progress.
         """
         required = (self.run.metadata or {}).get("required_action") or {}
         self.run.status = "in_progress"
-        return self.execute(approvals={required.get("tool_call_id"): approve})
+        return await self.execute(approvals={required.get("tool_call_id"): approve})
 
-    def execute(self, approvals: dict[str | None, bool] | None):
+    async def execute(self, approvals: dict[str | None, bool] | None):
+        """Async orchestration: DB work awaits on the event loop; the blocking model/MCP/tool calls
+        (the sync agent loop) run in the threadpool, with the loop handed over for their DB access."""
+        loop = asyncio.get_running_loop()
         try:
-            model = self.build_model()
-            context = self.build_context(model)
+            model = await run_in_threadpool(self.build_model)
+            context = await self.build_context(model)
             tracer = Tracer(self.run.run_id)
-            tools = self.build_tools(tracer)
-            loop = AgentLoop(
+            tools = await run_in_threadpool(self.build_tools, tracer, loop)
+            tool_layer = ToolLayer(tools, self.thread.thread_id, tracer, loop=loop)
+            self.agent_loop = agent_loop = AgentLoop(
                 model.bind_tools(tools) if tools else model,
-                ToolLayer(tools, self.thread.thread_id, tracer),
+                tool_layer,
                 tracer,
                 model_name=self.assistant.model,
             )
-            system = self.build_system_message()
-            result = loop.run([system, *context], approvals=approvals)
+            system = await self.build_system_message()
+            result = await run_in_threadpool(
+                agent_loop.run, [system, *context], approvals
+            )
         except Exception as ex:  # noqa: BLE001
-            return self.fail(ex)
-        return self.finish(result)
+            return await self.fail(ex)
+        self.tool_failed = tool_layer.failed or self.mcp_unavailable
+        return await self.finish(result)
+
+    @property
+    def loop_usage(self) -> dict:
+        """Tokens the model spent in this invoke/resume so far (even if the run then crashed)."""
+        return dict(self.agent_loop.usage) if self.agent_loop else {}
 
     def build_model(self):
+        # top_p is deliberately never sent: some models (e.g. gpt-5) reject it with a 400
+        # ("Unsupported parameter: 'top_p'"), and it isn't worth a per-model allowlist.
         return build_chat_model(
             self.assistant.provider,
             self.assistant.model,
             temperature=self.assistant.temperature
             if self.run.temperature is None
             else self.run.temperature,
-            top_p=self.run.top_p or None,
             max_tokens=self.resolve_max_completion_tokens(
                 self.run.max_completion_tokens
             ),
         )
 
-    def build_tools(self, tracer: Tracer) -> list[BaseTool]:
+    def build_tools(
+        self, tracer: Tracer, loop: asyncio.AbstractEventLoop
+    ) -> list[BaseTool]:
+        """Blocking (MCP network call): run it in the threadpool."""
         try:
             tools = list(get_tools_for_assistant(self.assistant))
         except Exception as ex:
@@ -113,16 +136,21 @@ class LLMAgent:
                 "MCP tools unavailable for run %s; continuing without them",
                 self.run.run_id,
             )
+            self.mcp_unavailable = True
             tracer.event("mcp_unavailable", error=str(ex))
             tools = []
+        tools.extend(get_local_tools(self.assistant))
         if self.user_id:
-            tools.append(self.remember_fact_tool(self.user_id))
+            tools.append(self.remember_fact_tool(self.user_id, loop))
         return tools
 
     @staticmethod
-    def remember_fact_tool(user_id: str) -> StructuredTool:
+    def remember_fact_tool(
+        user_id: str, loop: asyncio.AbstractEventLoop | None = None
+    ) -> StructuredTool:
         def remember_fact(key: str, fact: str) -> str:
-            Fact.remember(user_id, key[:100], fact, source="user")
+            # runs in a tool worker thread: the async DB write is scheduled on the app's loop
+            call_async(Fact.remember(user_id, key[:100], fact, source="user"), loop)
             return "Saved."
 
         return StructuredTool.from_function(
@@ -133,7 +161,7 @@ class LLMAgent:
             metadata={"side_effect": False},
         )
 
-    def build_context(self, model) -> list[BaseMessage]:
+    async def build_context(self, model) -> list[BaseMessage]:
         """History as the model sees it: [summary] + last messages; old rows are never deleted."""
         rows = [r for r in self.thread.messages if row_type(r) != SUMMARY_TYPE]
         summaries = [r for r in self.thread.messages if row_type(r) == SUMMARY_TYPE]
@@ -148,19 +176,21 @@ class LLMAgent:
 
         for data in self.run.additional_messages or []:
             data["thread_id"] = self.thread.thread_id
-            rows.append(Message.create_message(data))
+            rows.append(await Message.create_message(data))
 
         history = close_dangling_calls(rows_to_messages(rows))
         summary, kept = None, 0
         # ponytail: skip compression when synthetic tool answers were injected (history no longer maps 1:1 to rows)
         if len(history) == len(rows):
             try:
-                summary, kept = compress_history(prefix + history, model)
+                summary, kept = await run_in_threadpool(
+                    compress_history, prefix + history, model
+                )
             except Exception:
                 log.exception("History summarization failed; sending the full history")
         if summary and 0 < kept < len(history):
             first_kept = rows[len(rows) - kept]
-            self.add_row(
+            await self.add_row(
                 "system",
                 summary,
                 {"type": SUMMARY_TYPE, "kept_from": first_kept.message_id},
@@ -168,31 +198,31 @@ class LLMAgent:
             return [summary_message(summary), *history[-kept:]]
         return prefix + history
 
-    def build_system_message(self):
-        parts = [load_system_prompt()["text"]]
+    async def build_system_message(self):
+        parts = []
         prompt = self.get_system_prompt(self.assistant, self.run.language)
         if prompt:
-            parts.append(self.format_prompt(prompt.text))
+            parts.append(await self.format_prompt(prompt.text))
         if self.user_id:
-            facts = Fact.facts_block(self.user_id)
+            facts = await Fact.facts_block(self.user_id)
             if facts:
                 parts.append(facts)
         if self.run.additional_instructions:
             parts.append(self.run.additional_instructions)
         return SystemMessage(content="\n\n".join(parts))
 
-    def format_prompt(self, text: str) -> str:
+    async def format_prompt(self, text: str) -> str:
         variables = {
             "current_date": datetime.now(ZoneInfo("Europe/Kyiv")).strftime("%d/%m/%Y")
         }
         # Global defaults from DB; thread prompt_data below overrides them
-        variables.update(get_prompt_variables())
+        variables.update(await get_prompt_variables())
         prompt_data = (self.thread.metadata or {}).get("prompt_data")
         if prompt_data and isinstance(prompt_data, dict):
             variables.update(prompt_data)
         return PromptTemplate.from_template(text).format(**variables)
 
-    def finish(self, result: LoopResult):
+    async def finish(self, result: LoopResult):
         stored = result.new_messages
         if result.run_status == "fail":
             stored = stored[
@@ -200,7 +230,7 @@ class LLMAgent:
             ]  # the model-error notice is for the trace/last_error, not for the dialog
         for message in stored:
             role, content, metadata = message_to_row(message)
-            self.add_row(role, content, metadata)
+            await self.add_row(role, content, metadata)
 
         now = datetime.now().timestamp()  # noqa: DTZ005
         metadata = {
@@ -221,7 +251,7 @@ class LLMAgent:
             update["incomplete_details"] = {"reason": result.stop_reason.value}
             update["completed_at"] = now
         update["metadata"] = metadata
-        update_run(self.thread.thread_id, self.run.run_id, dict(update))
+        await update_run(self.thread.thread_id, self.run.run_id, dict(update))
 
         self.run.metadata = metadata
         self.run.status = update["status"]
@@ -234,7 +264,7 @@ class LLMAgent:
         )
         return self.run.__dict__, 500 if result.run_status == "fail" else 200
 
-    def fail(self, ex: Exception):
+    async def fail(self, ex: Exception):
         """Failure before/outside the loop (prompt variables, provider config, MCP down...)."""
         match = re.search(r"missing variables\s+\{([^}]+)\}", str(ex))
         if match:
@@ -246,15 +276,15 @@ class LLMAgent:
         self.run.failed_at = datetime.now().timestamp()  # noqa: DTZ005
         self.run.status = "fail"
         self.run.last_error = last_error
-        update_run(
-            self.thread.thread_id,
-            self.run.run_id,
-            {
-                "failed_at": self.run.failed_at,
-                "status": self.run.status,
-                "last_error": last_error,
-            },
-        )
+        update: dict = {
+            "failed_at": self.run.failed_at,
+            "status": self.run.status,
+            "last_error": last_error,
+        }
+        if self.loop_usage.get("total_tokens"):  # the model answered before the crash
+            self.run.usage = self.merge_usage(self.run.usage, self.loop_usage)
+            update["usage"] = self.run.usage
+        await update_run(self.thread.thread_id, self.run.run_id, update)
         return self.run.__dict__, 500
 
     @staticmethod
@@ -265,11 +295,13 @@ class LLMAgent:
             merged[name] = (previous or {}).get(name, 0) + current.get(name, 0)
         return merged
 
-    def add_row(self, role: str, content: str, metadata: dict | None = None) -> None:
+    async def add_row(
+        self, role: str, content: str, metadata: dict | None = None
+    ) -> None:
         # Monotonic created_at: rows of one run are written in one burst and must keep their order.
         now = datetime.now().timestamp()  # noqa: DTZ005
         self.last_created_at = max(now, self.last_created_at + 0.000001)
-        add_message(
+        await add_message(
             Message(
                 message_id=f"msg_{uuid.uuid4()}",
                 thread_id=self.thread.thread_id,

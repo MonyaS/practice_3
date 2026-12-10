@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage
+from langchain_core.runnables import Runnable
 from langchain_core.tools import StructuredTool
 
 
@@ -10,7 +11,7 @@ class ScriptedModel(GenericFakeChatModel):
 
     seen: list = []  # noqa: RUF012  (pydantic field, per-instance)
 
-    def bind_tools(self, tools, **kwargs):
+    def bind_tools(self, tools, **kwargs) -> Runnable:
         return self
 
     def _generate(self, messages, *args, **kwargs):
@@ -20,6 +21,20 @@ class ScriptedModel(GenericFakeChatModel):
 
 def scripted(*replies: AIMessage) -> ScriptedModel:
     return ScriptedModel(messages=iter(replies), seen=[])
+
+
+class BrokenModel(GenericFakeChatModel):
+    """A model whose provider call always raises (a real failure, unlike an exhausted script)."""
+
+    def bind_tools(self, tools, **kwargs) -> Runnable:
+        return self
+
+    def _generate(self, messages, *args, **kwargs):
+        raise RuntimeError("provider exploded")
+
+
+def broken() -> BrokenModel:
+    return BrokenModel(messages=iter(()))
 
 
 def tool_call(
@@ -98,8 +113,8 @@ def make_assistant(client, auth, tools=None, name="tester") -> str:
             "tools": tools or [],
         },
     )
-    assert response.status_code == 200, response.get_data(as_text=True)
-    return response.get_json()["id"]
+    assert response.status_code == 200, response.text
+    return response.json()["id"]
 
 
 def make_thread(client, auth, text="hello", metadata=None) -> str:
@@ -111,8 +126,8 @@ def make_thread(client, auth, text="hello", metadata=None) -> str:
             "metadata": metadata or {},
         },
     )
-    assert response.status_code == 200, response.get_data(as_text=True)
-    return response.get_json()["id"]
+    assert response.status_code == 200, response.text
+    return response.json()["id"]
 
 
 def run_agent(client, auth, thread_id, assistant_id, **extra):
@@ -126,6 +141,6 @@ def run_agent(client, auth, thread_id, assistant_id, **extra):
 
 def thread_rows(client, auth, thread_id, technical: bool = True) -> list[dict]:
     query = "?order=asc&technical_messages=1" if technical else "?order=asc"
-    return client.get(f"/threads/{thread_id}/messages{query}", headers=auth).get_json()[
+    return client.get(f"/threads/{thread_id}/messages{query}", headers=auth).json()[
         "data"
     ]

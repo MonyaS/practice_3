@@ -2,75 +2,89 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from sqlalchemy import delete, select, update
+
 from sql_services.models import PromptModel, PromptVariableModel, Session
+from sql_services.pagination import fetch_page
 
 if TYPE_CHECKING:
     from apps.assistants.assistant_class import Assistant
     from apps.prompts.prompt_class import Prompt
 
 
-def get_prompt_variables() -> dict:
+async def get_prompt_variables() -> dict:
     """Global prompt formatting defaults as {name: value}."""
-    with Session() as session:
-        return {v.name: v.value for v in session.query(PromptVariableModel).all()}
+    async with Session() as session:
+        result = await session.execute(select(PromptVariableModel))
+        return {v.name: v.value for v in result.scalars().all()}
 
 
-def list_prompt_variables() -> list[dict]:
-    with Session() as session:
-        return [v.to_dict() for v in session.query(PromptVariableModel).all()]
+async def list_prompt_variables() -> list[dict]:
+    async with Session() as session:
+        result = await session.execute(select(PromptVariableModel))
+        return [v.to_dict() for v in result.scalars().all()]
 
 
-def upsert_prompt_variable(name: str, value: str) -> dict:
-    with Session() as session:
+async def upsert_prompt_variable(name: str, value: str) -> dict:
+    async with Session() as session:
         try:
-            variable = session.query(PromptVariableModel).filter_by(name=name).first()
+            variable = await session.scalar(
+                select(PromptVariableModel).where(PromptVariableModel.name == name)
+            )
             if variable:
                 variable.value = value
             else:
                 variable = PromptVariableModel(name=name, value=value)
                 session.add(variable)
-            session.commit()
+            await session.commit()
             return variable.to_dict()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def delete_prompt_variable(name: str) -> bool:
-    with Session() as session:
+async def delete_prompt_variable(name: str) -> bool:
+    async with Session() as session:
         try:
-            deleted = session.query(PromptVariableModel).filter_by(name=name).delete()
-            session.commit()
-            return bool(deleted)
+            result = await session.execute(
+                delete(PromptVariableModel)
+                .where(PromptVariableModel.name == name)
+                .execution_options(synchronize_session=False)
+            )
+            await session.commit()
+            return bool(result.rowcount)
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def add_prompt(assistant: Assistant, prompt: Prompt):
+async def add_prompt(assistant: Assistant, prompt: Prompt) -> None:
     """Add prompt for assistant.
 
     Args:
         assistant: Assistant object
         prompt: Document object with metadata
     """
-    with Session() as session:
+    async with Session() as session:
         try:
-            vector_doc = PromptModel(
-                prompt_id=prompt.prompt_id,
-                assistant_id=assistant.assistant_id,
-                prompt=prompt.text,
-                language=prompt.language,
-                meta=prompt.metadata,
+            session.add(
+                PromptModel(
+                    prompt_id=prompt.prompt_id,
+                    assistant_id=assistant.assistant_id,
+                    prompt=prompt.text,
+                    language=prompt.language,
+                    meta=prompt.metadata,
+                )
             )
-            session.add(vector_doc)
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def get_prompts_from_filters(assistant_id, language=None, limit=None, offset=None):
+async def get_prompts_from_filters(
+    assistant_id, language=None, limit=None, offset=None
+) -> tuple[list[PromptModel], int] | PromptModel | None:
     """Get list of prompts for certain assistant.
 
     Args:
@@ -78,44 +92,31 @@ def get_prompts_from_filters(assistant_id, language=None, limit=None, offset=Non
         assistant_id: Assistant ID to search for
         limit: Maximum number of prompts to return
         offset: Number for records to skip
-        order: Sort order ('asc' or 'desc')
 
     Returns:
         Single PromptModel if language provided, otherwise tuple with list of PromptModel objects and total count
     """
-    with Session() as session:
-        query = session.query(PromptModel).filter_by(assistant_id=str(assistant_id))
+    async with Session() as session:
+        query = select(PromptModel).where(PromptModel.assistant_id == str(assistant_id))
 
         if language:
-            query = query.filter_by(language=str(language))
-            return query.first()
+            result = await session.execute(
+                query.where(PromptModel.language == str(language))
+            )
+            return result.scalars().first()
 
-        total_count = query.count()
-
-        if offset:
-            query = query.offset(int(offset))
-        if limit:
-            query = query.limit(int(limit))
-
-        return query.all(), total_count
+        return await fetch_page(session, query, offset, limit)
 
 
-def get_prompt_by_id(prompt_id) -> list[PromptModel] | PromptModel:
-    """Get prompt for certain prompt.
-
-    Args:
-        prompt_id: Prompt ID to search for
-
-    Returns:
-        Thread object or None if not found
-    """
-    with Session() as session:
-        query = session.query(PromptModel).filter_by(prompt_id=str(prompt_id))
-
-        return query.first()
+async def get_prompt_by_id(prompt_id) -> PromptModel | None:
+    """Get prompt by id, or None if not found."""
+    async with Session() as session:
+        return await session.scalar(
+            select(PromptModel).where(PromptModel.prompt_id == str(prompt_id))
+        )
 
 
-def update_prompt(assistant_id: str, prompt_id: str, update_data: dict):
+async def update_prompt(assistant_id: str, prompt_id: str, update_data: dict) -> None:
     """Update prompt in database.
 
     Args:
@@ -123,38 +124,37 @@ def update_prompt(assistant_id: str, prompt_id: str, update_data: dict):
         prompt_id: Prompt ID to update
         update_data: Dictionary of fields to update
     """
-    with Session() as session:
+    async with Session() as session:
         try:
             if "metadata" in update_data:
                 update_data["meta"] = update_data.pop("metadata")
             if "text" in update_data:
                 update_data["prompt"] = update_data.pop("text")
-            session.query(PromptModel).filter_by(prompt_id=prompt_id).update(
-                update_data
+            await session.execute(
+                update(PromptModel)
+                .where(PromptModel.prompt_id == prompt_id)
+                .values(**update_data)
+                .execution_options(synchronize_session=False)
             )
-            session.commit()
+            await session.commit()
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise
 
 
-def delete_prompt(assistant_id: str, prompt_id: str):
-    """Delete prompt from database.
-
-    Args:
-        assistant_id: Thread ID
-        prompt_id: Message ID to delete
-    """
-    with Session() as session:
+async def delete_prompt(assistant_id: str, prompt_id: str) -> bool:
+    """Delete prompt from database."""
+    async with Session() as session:
         try:
-            run = (
-                session.query(PromptModel)
-                .filter_by(assistant_id=assistant_id, prompt_id=prompt_id)
-                .first()
+            row = await session.scalar(
+                select(PromptModel).where(
+                    PromptModel.assistant_id == assistant_id,
+                    PromptModel.prompt_id == prompt_id,
+                )
             )
-            session.delete(run)
-            session.commit()
+            await session.delete(row)
+            await session.commit()
             return True
         except Exception:
-            session.rollback()
+            await session.rollback()
             raise

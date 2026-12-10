@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 from mcp.server import MCPServer
+from mcp.types import ToolAnnotations
 
 from config import config
 from logger import logger
@@ -43,12 +44,14 @@ class ChatBotServer:
         logger.info("MCP Server initialized successfully")
 
     def register_tools(self) -> None:
-        """Register all available tools."""
+        """Register all available tools. All six are read-only (no mutation on the mock backend
+        or on rag); mark them so MCP clients don't gate them behind confirmation."""
         for tool_cls in TOOLS:
             self.server.add_tool(
                 flatten_tool_args(tool_cls().run_tool),
                 name=tool_cls.name,
                 description=load_description(tool_cls.name),
+                annotations=ToolAnnotations(read_only_hint=True),
             )
             logger.info(f"Registered tool: {tool_cls.name}")
 

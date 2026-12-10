@@ -24,6 +24,8 @@ class Assistant:
         top_p=1.0,
         temperature=1.0,
         max_completion_tokens=None,
+        rate_limit_per_min=None,
+        daily_budget_usd=None,
     ):
         self.assistant_id = assistant_id
         self.alias = alias
@@ -37,6 +39,8 @@ class Assistant:
         self.top_p = top_p
         self.temperature = temperature
         self.max_completion_tokens = max_completion_tokens
+        self.rate_limit_per_min = rate_limit_per_min
+        self.daily_budget_usd = daily_budget_usd
         self.response_format = "auto"
         if created_at:
             self.created_at = created_at
@@ -44,7 +48,7 @@ class Assistant:
             self.created_at = datetime.now().timestamp()  # noqa: DTZ005
 
     @classmethod
-    def create_assistant(cls, data: dict) -> dict:
+    async def create_assistant(cls, data: dict) -> dict:
         """
         Create assistant object
         :param data:
@@ -63,27 +67,29 @@ class Assistant:
             top_p=data.get("top_p", 1),
             temperature=data.get("temperature", 1),
             max_completion_tokens=data.get("max_completion_tokens"),
+            rate_limit_per_min=data.get("rate_limit_per_min"),
+            daily_budget_usd=data.get("daily_budget_usd"),
         )
         # Add assistant to Db
-        add_assistant(assistant_obj)
+        await add_assistant(assistant_obj)
 
         # Process prompts
         prompts = data.get("prompts", [])
         prompts_obj = []
         if prompts:
             for prompt in prompts:
-                prompts_obj.append(Prompt.create_prompt(prompt, assistant_obj))
+                prompts_obj.append(await Prompt.create_prompt(prompt, assistant_obj))
 
         assistant_obj.prompts = prompts_obj
         return assistant_obj.to_dict()
 
     @staticmethod
-    def list_assistants(data) -> dict:
+    async def list_assistants(data) -> dict:
         """
         Get list of assistants.
         :return:
         """
-        assistants, total_count = get_assistants_from_filter(
+        assistants, total_count = await get_assistants_from_filter(
             after=data.get("after"),
             before=data.get("before"),
             limit=data.get("limit"),
@@ -99,8 +105,8 @@ class Assistant:
         )
 
     @classmethod
-    def get_assistant_from_id(cls, assistant_id):
-        assistant = get_assistants_from_filter(assistant_id=assistant_id)
+    async def get_assistant_from_id(cls, assistant_id):
+        assistant = await get_assistants_from_filter(assistant_id=assistant_id)
         if not assistant:
             return None
         return cls.from_db_data(assistant)
@@ -119,6 +125,8 @@ class Assistant:
             top_p=assistant.top_p,
             temperature=assistant.temperature,
             max_completion_tokens=assistant.max_completion_tokens,
+            rate_limit_per_min=assistant.rate_limit_per_min,
+            daily_budget_usd=assistant.daily_budget_usd,
             prompts=assistant.prompts,
         )
 
@@ -140,6 +148,8 @@ class Assistant:
             "top_p": self.top_p,
             "temperature": self.temperature,
             "max_completion_tokens": self.max_completion_tokens,
+            "rate_limit_per_min": self.rate_limit_per_min,
+            "daily_budget_usd": self.daily_budget_usd,
             "response_format": "auto",
         }
 
@@ -159,5 +169,7 @@ class Assistant:
             "top_p": self.top_p,
             "temperature": self.temperature,
             "max_completion_tokens": self.max_completion_tokens,
+            "rate_limit_per_min": self.rate_limit_per_min,
+            "daily_budget_usd": self.daily_budget_usd,
             "response_format": "auto",
         }

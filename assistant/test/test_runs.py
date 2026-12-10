@@ -3,7 +3,9 @@ import requests
 
 
 class TestCreateRun:
-    def test_create_run_returns_200(self, base_url, headers, created_thread, created_assistant):
+    def test_create_run_returns_200(
+        self, base_url, headers, created_thread, created_assistant
+    ):
         thread_id = created_thread["id"]
         assistant_id = created_assistant["id"]
         payload = {"assistant_id": assistant_id}
@@ -12,7 +14,9 @@ class TestCreateRun:
         )
         assert resp.status_code == 200
 
-    def test_create_run_response_shape(self, base_url, headers, created_thread, created_assistant):
+    def test_create_run_response_shape(
+        self, base_url, headers, created_thread, created_assistant
+    ):
         thread_id = created_thread["id"]
         assistant_id = created_assistant["id"]
         payload = {"assistant_id": assistant_id}
@@ -28,7 +32,9 @@ class TestCreateRun:
         assert "status" in data
         assert "created_at" in data
 
-    def test_create_run_in_nonexistent_thread_returns_404(self, base_url, headers, created_assistant):
+    def test_create_run_in_nonexistent_thread_returns_404(
+        self, base_url, headers, created_assistant
+    ):
         payload = {"assistant_id": created_assistant["id"]}
         resp = requests.post(
             f"{base_url}/threads/thread_nonexistent_000/runs",
@@ -37,14 +43,18 @@ class TestCreateRun:
         )
         assert resp.status_code == 404
 
-    def test_create_run_missing_assistant_id_returns_error(self, base_url, headers, created_thread):
+    def test_create_run_missing_assistant_id_returns_error(
+        self, base_url, headers, created_thread
+    ):
         thread_id = created_thread["id"]
         resp = requests.post(
             f"{base_url}/threads/{thread_id}/runs", json={}, headers=headers
         )
         assert resp.status_code in (400, 422, 500)
 
-    def test_create_run_with_model_override(self, base_url, headers, created_thread, created_assistant):
+    def test_create_run_with_model_override(
+        self, base_url, headers, created_thread, created_assistant
+    ):
         thread_id = created_thread["id"]
         payload = {
             "assistant_id": created_assistant["id"],
@@ -61,7 +71,9 @@ class TestCreateRun:
 
 
 class TestCreateThreadAndRun:
-    def test_create_thread_and_run_returns_200(self, base_url, headers, created_assistant):
+    def test_create_thread_and_run_returns_200(
+        self, base_url, headers, created_assistant
+    ):
         payload = {
             "assistant_id": created_assistant["id"],
             "thread": {
@@ -71,7 +83,9 @@ class TestCreateThreadAndRun:
         resp = requests.post(f"{base_url}/threads/runs", json=payload, headers=headers)
         assert resp.status_code == 200
 
-    def test_create_thread_and_run_response_shape(self, base_url, headers, created_assistant):
+    def test_create_thread_and_run_response_shape(
+        self, base_url, headers, created_assistant
+    ):
         payload = {
             "assistant_id": created_assistant["id"],
             "thread": {"messages": [{"role": "user", "content": "Shape check"}]},
@@ -85,7 +99,9 @@ class TestCreateThreadAndRun:
         assert "thread_id" in data
         assert "assistant_id" in data
 
-    def test_create_thread_and_run_missing_assistant_returns_error(self, base_url, headers):
+    def test_create_thread_and_run_missing_assistant_returns_error(
+        self, base_url, headers
+    ):
         payload = {"thread": {"messages": [{"role": "user", "content": "Hi"}]}}
         resp = requests.post(f"{base_url}/threads/runs", json=payload, headers=headers)
         assert resp.status_code in (400, 422, 500)
@@ -146,7 +162,9 @@ class TestRetrieveRun:
         data = run_resp.json()
         if "id" not in data:
             requests.delete(f"{base_url}/threads/{thread_id}", headers=headers)
-            pytest.skip(f"Run creation failed: {data.get('error', run_resp.status_code)}")
+            pytest.skip(
+                f"Run creation failed: {data.get('error', run_resp.status_code)}"
+            )
         run_id = data["id"]
         yield thread_id, run_id
         requests.delete(f"{base_url}/threads/{thread_id}", headers=headers)
@@ -159,7 +177,9 @@ class TestRetrieveRun:
         assert resp.status_code == 200
         assert resp.json()["id"] == run_id
 
-    def test_retrieve_nonexistent_run_returns_404(self, base_url, headers, created_thread):
+    def test_retrieve_nonexistent_run_returns_404(
+        self, base_url, headers, created_thread
+    ):
         thread_id = created_thread["id"]
         resp = requests.get(
             f"{base_url}/threads/{thread_id}/runs/run_nonexistent_000", headers=headers
@@ -180,7 +200,9 @@ class TestModifyRun:
         data = run_resp.json()
         if "id" not in data:
             requests.delete(f"{base_url}/threads/{thread_id}", headers=headers)
-            pytest.skip(f"Run creation failed: {data.get('error', run_resp.status_code)}")
+            pytest.skip(
+                f"Run creation failed: {data.get('error', run_resp.status_code)}"
+            )
         run_id = data["id"]
         yield thread_id, run_id
         requests.delete(f"{base_url}/threads/{thread_id}", headers=headers)
@@ -194,7 +216,9 @@ class TestModifyRun:
         )
         assert resp.status_code == 200
 
-    def test_modify_nonexistent_run_returns_404(self, base_url, headers, created_thread):
+    def test_modify_nonexistent_run_returns_404(
+        self, base_url, headers, created_thread
+    ):
         thread_id = created_thread["id"]
         resp = requests.post(
             f"{base_url}/threads/{thread_id}/runs/run_nonexistent_000",

@@ -1,17 +1,22 @@
 from __future__ import annotations
 
-import json
+from typing import Annotated
 
-from flask import Blueprint, jsonify
+from fastapi import APIRouter, Depends, Query
+from fastapi.responses import JSONResponse
 
 from apps.assistants.sql_service import get_assistants_from_filter
 from apps.general import auth
-from apps.general.validation import arguments, body
+from apps.general.errors import error_response
 from apps.prompts.docs import (
     ListPromptsSchema,
     ModifyPromptRequest,
     PromptSchema,
+    PromptSchemaListItem,
+    PromptsListSchema,
+    PromptVariableResponse,
     PromptVariableSchema,
+    PromptVariablesListSchema,
 )
 from apps.prompts.prompt_class import Prompt
 from apps.prompts.sql_service import (
@@ -24,188 +29,110 @@ from apps.prompts.sql_service import (
     upsert_prompt_variable,
 )
 
-prompts_blueprint = Blueprint("Prompts", __name__)
+prompts_router = APIRouter(
+    tags=["Prompts"], dependencies=[Depends(auth.token_required)]
+)
 
 
-@prompts_blueprint.post("/assistants/<assistant_id>/prompts")
-@auth.token_required
-@body(PromptSchema)
-def create_prompt(data, assistant_id):
-    """
-    Create a new prompt for an assistant.
-
-    Args:
-        data (PromptSchema): The prompt creation request containing prompt details.
-        assistant_id (str): The unique identifier of the assistant.
-
-    Returns:
-        tuple: A tuple containing the created prompt data (PromptSchemaListItem) and HTTP status code 202.
-               Returns a 404 error if the assistant is not found.
-               Returns a 422 error if a prompt with the same language already exists.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
-    assistant = get_assistants_from_filter(assistant_id=assistant_id)
+@prompts_router.post(
+    "/assistants/{assistant_id}/prompts",
+    response_model=PromptSchemaListItem,
+    status_code=202,
+)
+async def create_prompt(assistant_id: str, data: PromptSchema) -> JSONResponse:
+    """Create a new prompt for an assistant (404 unknown assistant, 422 duplicate language)."""
+    assistant = await get_assistants_from_filter(assistant_id=assistant_id)
     if not assistant:
-        return jsonify({"error": "Assistant not found"}), 404
-    if get_prompts_from_filters(assistant_id, data["language"]):
-        return jsonify(
-            {
-                "error": "Duplicate prompt error. Prompt with same language already exist."
-            }
-        ), 422
-
+        return error_response("Assistant not found", 404)
+    if await get_prompts_from_filters(assistant_id, data.language):
+        return error_response(
+            "Duplicate prompt error. Prompt with same language already exist.", 422
+        )
     try:
-        return Prompt.create_prompt(data, assistant).to_dict(), 202
+        return JSONResponse(
+            (await Prompt.create_prompt(data.to_data(), assistant)).to_dict(), 202
+        )
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@prompts_blueprint.get("/assistants/<assistant_id>/prompts")
-@auth.token_required
-@arguments(ListPromptsSchema)
-def list_prompts(data, assistant_id):
-    """
-    Retrieve a list of prompts for an assistant with optional filtering.
-
-    Args:
-        data (ListPromptsSchema): The request containing filtering and pagination parameters.
-        assistant_id (str): The unique identifier of the assistant.
-
-    Returns:
-        tuple: A tuple containing the list of prompts (PromptsListSchema) and HTTP status code 200.
-               Returns a 404 error if the assistant is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
-    assistant = get_assistants_from_filter(assistant_id=assistant_id)
-    if not assistant:
-        return jsonify({"error": "Assistant not found"}), 404
+@prompts_router.get(
+    "/assistants/{assistant_id}/prompts", response_model=PromptsListSchema
+)
+async def list_prompts(
+    assistant_id: str, data: Annotated[ListPromptsSchema, Query()]
+) -> JSONResponse:
+    """Retrieve a list of prompts for an assistant with optional filtering."""
+    if not await get_assistants_from_filter(assistant_id=assistant_id):
+        return error_response("Assistant not found", 404)
     try:
-        data["assistant_id"] = assistant_id
-        return Prompt.prompt_list(data), 200
+        payload = data.to_data()
+        payload["assistant_id"] = assistant_id
+        return JSONResponse(await Prompt.prompt_list(payload))
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@prompts_blueprint.post("/assistants/<assistant_id>/prompts/<prompt_id>")
-@auth.token_required
-@body(ModifyPromptRequest)
-def modify_prompts(data, assistant_id, prompt_id):
-    """
-    Modify an existing prompt for an assistant.
-
-    Args:
-        data (ModifyMessageRequest): The request containing the fields to update.
-        assistant_id (str): The unique identifier of the assistant.
-        prompt_id (str): The unique identifier of the prompt.
-
-    Returns:
-        tuple: A tuple containing the updated prompt data and HTTP status code 200.
-               Returns a 404 error if the prompt is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
+@prompts_router.post(
+    "/assistants/{assistant_id}/prompts/{prompt_id}",
+    response_model=PromptSchemaListItem,
+)
+async def modify_prompts(
+    assistant_id: str, prompt_id: str, data: ModifyPromptRequest
+) -> JSONResponse:
+    """Modify an existing prompt for an assistant."""
     try:
-        prompt = get_prompt_by_id(prompt_id=prompt_id)
-        if not prompt:
-            return {"error": "Prompt not found."}, 404
-        update_prompt(assistant_id, prompt_id, data)
-        prompt = get_prompt_by_id(prompt_id=prompt_id)
-
-        return prompt.to_dict(), 200
+        if not await get_prompt_by_id(prompt_id=prompt_id):
+            return error_response("Prompt not found.", 404)
+        await update_prompt(assistant_id, prompt_id, data.to_data())
+        return JSONResponse((await get_prompt_by_id(prompt_id=prompt_id)).to_dict())
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@prompts_blueprint.delete("/assistants/<assistant_id>/prompts/<prompt_id>")
-@auth.token_required
-def delete_prompts(assistant_id, prompt_id):
-    """
-    Delete a prompt for an assistant.
-
-    Args:
-        assistant_id (str): The unique identifier of the assistant.
-        prompt_id (str): The unique identifier of the prompt.
-
-    Returns:
-        tuple: A tuple containing the deletion status and HTTP status code 200.
-               Returns a 404 error if the prompt is not found.
-               Returns a 422 error if trying to delete the last prompt of an assistant.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
+@prompts_router.delete("/assistants/{assistant_id}/prompts/{prompt_id}")
+async def delete_prompts(assistant_id: str, prompt_id: str) -> JSONResponse:
+    """Delete a prompt for an assistant (404 unknown, 422 when it is the last prompt)."""
     try:
-        assistant = get_assistants_from_filter(assistant_id=assistant_id)
-        if not assistant:
-            return jsonify({"error": "Assistant not found"}), 404
-        data = {"assistant_id": assistant_id}
-        prmt_list = Prompt.prompt_list(data)
-        if len(prmt_list["data"]) == 1:
-            return jsonify({"error": "Cant delete last prompt"}), 422
-        if not get_prompt_by_id(prompt_id):
-            return {"error": "Prompt not found"}, 404
-        status = delete_prompt(assistant_id, prompt_id)
-        if status:
-            return {
-                "id": prompt_id,
-                "object": "assistant.prompt.deleted",
-                "deleted": True,
-            }, 200
-        else:
-            return {"error": "Prompt not found"}, 404
+        if not await get_assistants_from_filter(assistant_id=assistant_id):
+            return error_response("Assistant not found", 404)
+        prompts = await Prompt.prompt_list({"assistant_id": assistant_id})
+        if len(prompts["data"]) == 1:
+            return error_response("Cant delete last prompt", 422)
+        if not await get_prompt_by_id(prompt_id):
+            return error_response("Prompt not found", 404)
+        if await delete_prompt(assistant_id, prompt_id):
+            return JSONResponse(
+                {"id": prompt_id, "object": "assistant.prompt.deleted", "deleted": True}
+            )
+        return error_response("Prompt not found", 404)
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@prompts_blueprint.get("/prompt-variables")
-@auth.token_required
-def list_prompt_variables_view():
-    """
-    List global prompt formatting variables.
-
-    Returns:
-        tuple: Variable list (PromptVariablesListSchema) and HTTP status code 200.
-    """
-    return {"object": "list", "data": list_prompt_variables()}, 200
+@prompts_router.get("/prompt-variables", response_model=PromptVariablesListSchema)
+async def list_prompt_variables_view() -> JSONResponse:
+    """List global prompt formatting variables."""
+    return JSONResponse({"object": "list", "data": await list_prompt_variables()})
 
 
-@prompts_blueprint.post("/prompt-variables")
-@auth.token_required
-@body(PromptVariableSchema)
-def upsert_prompt_variable_view(data):
-    """
-    Create or update a global prompt formatting variable.
-
-    The value is substituted into prompt placeholders like {name} as a default;
-    thread metadata prompt_data still overrides it per thread.
-
-    Args:
-        data (PromptVariableSchema): Variable name and default value.
-
-    Returns:
-        tuple: The saved variable (PromptVariableResponse) and HTTP status code 200.
-               On errors, returns a JSON error message and HTTP status code 500.
-    """
+@prompts_router.post("/prompt-variables", response_model=PromptVariableResponse)
+async def upsert_prompt_variable_view(data: PromptVariableSchema) -> JSONResponse:
+    """Create or update a global prompt variable; thread metadata `prompt_data` still overrides it per thread."""
     try:
-        return upsert_prompt_variable(data["name"], data["value"]), 200
+        return JSONResponse(await upsert_prompt_variable(data.name, data.value))
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@prompts_blueprint.delete("/prompt-variables/<name>")
-@auth.token_required
-def delete_prompt_variable_view(name):
-    """
-    Delete a global prompt formatting variable.
-
-    Args:
-        name (str): Placeholder name.
-
-    Returns:
-        tuple: Deletion confirmation and HTTP status code 200.
-               Returns a 404 error if the variable is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
+@prompts_router.delete("/prompt-variables/{name}")
+async def delete_prompt_variable_view(name: str) -> JSONResponse:
+    """Delete a global prompt formatting variable."""
     try:
-        if not delete_prompt_variable(name):
-            return jsonify({"error": "Variable not found"}), 404
-        return {"name": name, "object": "prompt.variable.deleted", "deleted": True}, 200
+        if not await delete_prompt_variable(name):
+            return error_response("Variable not found", 404)
+        return JSONResponse(
+            {"name": name, "object": "prompt.variable.deleted", "deleted": True}
+        )
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)

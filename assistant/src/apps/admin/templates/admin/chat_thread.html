@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% block title %}Чат{% endblock %}
+{% block content %}
+<h1>Чат</h1>
+<p class="muted">Тред <span class="id-link">{{ thread.thread_id }}</span> · асистент
+  <span class="id-link">{{ (thread.meta or {}).get("assistant_id") }}</span> ·
+  <a href="{{ url_for('admin_thread_detail', thread_id=thread.thread_id) }}">сирий вигляд треда</a></p>
+
+<div class="box" id="chat-log" style="max-width: 760px;">
+  {% for m in messages %}
+    {% if m.role in ("user", "assistant") %}
+    <div style="margin-bottom: 14px; {{ 'text-align: right;' if m.role == 'user' else '' }}">
+      <div class="muted" style="font-size: 11px; margin-bottom: 2px;">{{ m.role }} · {{ m.created_at|ts }}</div>
+      <div style="display: inline-block; max-width: 85%; padding: 10px 14px; border-radius: 12px;
+                  text-align: left; white-space: pre-wrap;
+                  background: {{ 'var(--primary-soft)' if m.role == 'user' else '#f3f4f6' }};">{{ display_body(m.role, m.content, m.meta) }}</div>
+    </div>
+    {% endif %}
+  {% else %}
+  <p class="muted">Повідомлень ще немає — напишіть щось нижче.</p>
+  {% endfor %}
+</div>
+
+{% if pending %}
+<div class="box" style="border-color: var(--wait); background: var(--wait-soft); max-width: 760px;">
+  <strong>⏸ Очікує підтвердження</strong>
+  <p>Інструмент <code>{{ (pending.meta or {}).get("required_action", {}).get("tool") }}</code>
+    з аргументами <code>{{ (pending.meta or {}).get("required_action", {}).get("args") }}</code></p>
+  <form method="post" action="{{ url_for('admin_confirm_chat_run', thread_id=thread.thread_id) }}" class="inline js-busy-form">
+    <input type="hidden" name="run_id" value="{{ pending.run_id }}">
+    <input type="hidden" name="approve" value="true">
+    <button type="submit">✅ Підтвердити</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_confirm_chat_run', thread_id=thread.thread_id) }}" class="inline js-busy-form">
+    <input type="hidden" name="run_id" value="{{ pending.run_id }}">
+    <input type="hidden" name="approve" value="false">
+    <button type="submit" class="danger">❌ Відхилити</button>
+  </form>
+</div>
+{% else %}
+<form method="post" action="{{ url_for('admin_send_chat_message', thread_id=thread.thread_id) }}" class="box js-busy-form" id="send-form" style="max-width: 760px;">
+  <textarea name="content" rows="2" placeholder="Повідомлення..." required></textarea>
+  <button type="submit">Надіслати</button>
+</form>
+{% endif %}
+
+<script>
+  document.querySelectorAll(".js-busy-form").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      var button = form.querySelector("button[type=submit]");
+      if (!button || button.disabled) {
+        return;
+      }
+      button.disabled = true;
+      button.dataset.originalText = button.textContent;
+      button.textContent = "🤔 Думає…";
+      button.classList.add("thinking");
+
+      if (form.id === "send-form") {
+        var log = document.getElementById("chat-log");
+        var bubble = document.createElement("div");
+        bubble.innerHTML =
+          '<div class="muted" style="font-size: 11px; margin-bottom: 2px;">assistant</div>' +
+          '<div style="display: inline-block; padding: 10px 14px; border-radius: 12px; background: #f3f4f6;">' +
+          '<span class="typing-dots"><span></span><span></span><span></span></span></div>';
+        bubble.style.marginBottom = "14px";
+        log.appendChild(bubble);
+        log.scrollTop = log.scrollHeight;
+      }
+    });
+  });
+</script>
+{% endblock %}

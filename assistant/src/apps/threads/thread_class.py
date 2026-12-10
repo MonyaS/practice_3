@@ -25,7 +25,7 @@ class Thread:
             self.created_at = datetime.now().timestamp()  # noqa: DTZ005
 
     @classmethod
-    def create_thread(cls, data: dict):
+    async def create_thread(cls, data: dict):
         """
         Create thread object
         :param data:
@@ -43,7 +43,7 @@ class Thread:
         )
 
         # Add thread to
-        add_tread(thread_obj)
+        await add_tread(thread_obj)
 
         # Create all messages data
         messages_objs = []
@@ -59,20 +59,20 @@ class Thread:
                     ),
                     tool_resources=message_data.get("tool_resources"),
                 )
-                add_message(message)
+                await add_message(message)
                 messages_objs.append(message)
         thread_obj.messages = messages_objs
 
         return thread_obj
 
     @classmethod
-    def get_thread_from_id(cls, thread_id):
-        thread = get_thread_obj_from_id(thread_id)
+    async def get_thread_from_id(cls, thread_id):
+        thread = await get_thread_obj_from_id(thread_id)
 
         if not thread:
             return None
 
-        messages, _ = get_messages_from_filters(thread_id=thread_id)
+        messages, _ = await get_messages_from_filters(thread_id=thread_id)
         messages = [Message.from_db_data(message) for message in messages]
 
         thread_obj = cls(
@@ -84,7 +84,7 @@ class Thread:
         return thread_obj
 
     @classmethod
-    def get_threads_from_assistant(cls, assistant_id, **filters):
+    async def get_threads_from_assistant(cls, assistant_id, **filters):
         """
         Get threads for a specific assistant with pagination support.
 
@@ -97,11 +97,13 @@ class Thread:
         """
         from apps.threads.sql_service import get_threads_from_assistant
 
-        threads_list, total_count = get_threads_from_assistant(assistant_id, **filters)
+        threads_list, total_count = await get_threads_from_assistant(
+            assistant_id, **filters
+        )
 
         threads_objs = []
         for thread in threads_list:
-            messages, _ = get_messages_from_filters(thread_id=thread.thread_id)
+            messages, _ = await get_messages_from_filters(thread_id=thread.thread_id)
             messages = [Message.from_db_data(message) for message in messages]
             thread_obj = cls(
                 thread_id=thread.thread_id,

@@ -5,6 +5,7 @@ import logging
 from langchain_core.callbacks import BaseCallbackHandler
 
 import config
+from apps.general.metrics import PRICE_MISSING
 
 log = logging.getLogger(__name__)
 
@@ -20,11 +21,18 @@ def calculate_cost(
 ) -> dict:
     """Cost of one model call from the price table (USD per 1M tokens, see config.MODEL_PRICES).
 
-    Unknown model -> all zeros: the budget then works by tokens only.
+    Unknown model -> all zeros (`known: False`): the call is not charged in USD, so it is reported
+    loudly - log.error + `budget_price_missing_total{model}` - instead of silently bypassing the budget.
     """
     table = config.MODEL_PRICES if prices is None else prices
     price = table.get(model or "")
     if not price:
+        PRICE_MISSING.labels(model or "unknown").inc()
+        log.error(
+            "No price for model %r in MODEL_PRICES: this call is not charged in USD, "
+            "so assistant.daily_budget_usd will not account for it",
+            model,
+        )
         return {
             "input_cost": 0.0,
             "output_cost": 0.0,
@@ -45,6 +53,26 @@ def calculate_cost(
         "total_cost": input_cost + output_cost + cache_cost,
         "known": True,
     }
+
+
+def pricing_model(reported: str | None, primary: str | None) -> str | None:
+    """The model to price a call by: the one that really answered (it differs after a fallback).
+
+    Providers report versioned names ("gpt-4o-mini-2024-07-18"); those map back onto the configured name.
+    """
+    if not reported or reported == primary:
+        return primary
+    prices = config.MODEL_PRICES
+    if reported in prices:
+        return reported
+    matches = [name for name in prices if reported.startswith(name)]
+    if (
+        matches
+    ):  # the longest prefix wins: "gpt-4o-mini-..." must not be priced as "gpt-4o"
+        return max(matches, key=len)
+    if primary and reported.startswith(primary):
+        return primary
+    return reported
 
 
 def usage_of(message) -> dict:

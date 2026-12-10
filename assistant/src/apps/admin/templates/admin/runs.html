@@ -1,0 +1,41 @@
+{% extends "admin/base.html" %}
+{% block title %}Запуски{% endblock %}
+{% block content %}
+<h1>Запуски ({{ runs|length }})</h1>
+<p class="muted">Запуски створює цикл агента, а не адмінка — тут можна лише вручну виставити
+  статус (наприклад, скасувати застиглий запуск) або видалити.</p>
+<div class="table-wrap">
+<table>
+  <tr><th>ID</th><th>Тред</th><th>Асистент</th><th>Статус</th><th>Модель</th><th>Інструменти</th><th>Помилка</th><th>Створено</th><th>Дії</th></tr>
+  {% for r in runs %}
+  <tr>
+    <td class="id-link">{{ r.run_id }}</td>
+    <td><a class="id-link" href="{{ url_for('admin_thread_detail', thread_id=r.thread_id) }}">{{ r.thread_id }}</a></td>
+    <td>{{ r.assistant.alias or r.assistant_id if r.assistant else r.assistant_id }}</td>
+    <td>
+      <span class="pill {{ 'pill-ok' if r.status == 'completed' else 'pill-bad' if r.status in ('failed', 'cancelled', 'expired') else 'pill-wait' }}">{{ r.status }}</span>
+    </td>
+    <td>{{ r.model or "-" }}</td>
+    <td>{{ r.tools|tool_names }}</td>
+    <td><pre>{{ r.last_error or "" }}</pre></td>
+    <td>{{ r.created_at|ts }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_edit_run', run_id=r.run_id) }}">
+        <select name="status">
+          {% for s in run_statuses %}
+          <option value="{{ s }}" {{ "selected" if s == r.status else "" }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">встановити</button>
+      </form>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_run', run_id=r.run_id) }}" onsubmit="return confirm('Видалити ран {{ r.run_id }}?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="9" class="muted">Запусків ще немає.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

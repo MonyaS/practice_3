@@ -1,4 +1,5 @@
 import os
+
 import pytest
 import requests
 from dotenv import load_dotenv
@@ -37,7 +38,9 @@ def assistant_payload():
 @pytest.fixture(scope="session")
 def created_assistant(base_url, headers, assistant_payload):
     """Create an assistant once per session and delete after all tests."""
-    resp = requests.post(f"{base_url}/assistants", json=assistant_payload, headers=headers)
+    resp = requests.post(
+        f"{base_url}/assistants", json=assistant_payload, headers=headers
+    )
     resp.raise_for_status()
     data = resp.json()
     yield data

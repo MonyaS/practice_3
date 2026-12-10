@@ -8,7 +8,7 @@ def test_health_is_open(client):
 def test_no_header_is_401(client):
     response = client.get("/assistants")
     assert response.status_code == 401
-    assert response.get_json()["error"] == "Unauthorized"
+    assert response.json()["error"] == "Unauthorized"
 
 
 def test_wrong_token_is_401(client):

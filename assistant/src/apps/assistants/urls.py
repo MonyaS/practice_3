@@ -1,14 +1,18 @@
 from __future__ import annotations
 
-import json
+from typing import Annotated
 
-from flask import Blueprint
+from fastapi import APIRouter, Depends, Query
+from fastapi.responses import JSONResponse
 
 from apps.assistants.assistant_class import Assistant
 from apps.assistants.docs import (
     AssistantsListRequest,
+    AssistantsListSchema,
     AssistantStatsRequest,
+    AssistantStatsResponse,
     CreateAssistantRequest,
+    CreateAssistantResponse,
     ModifyAssistantRequest,
 )
 from apps.assistants.sql_service import (
@@ -17,168 +21,93 @@ from apps.assistants.sql_service import (
     update_assistant,
 )
 from apps.general import auth
-from apps.general.validation import arguments, body
+from apps.general.errors import error_response
+from apps.general.general_docs import ObjectDeletedSchema
 from apps.runs.sql_service import get_assistant_run_stats
 
-assistant_blueprint = Blueprint("Assistants", __name__)
+assistant_router = APIRouter(
+    tags=["Assistants"], dependencies=[Depends(auth.token_required)]
+)
 
 
-@assistant_blueprint.post("/assistants")
-@auth.token_required
-@body(CreateAssistantRequest)
-def create_assistant(data):
-    """
-    Create a new assistant.
-
-    Args:
-        data (CreateAssistantRequest): The assistant creation request containing assistant details.
-
-    Returns:
-        tuple: A tuple containing the created assistant data (CreateAssistantResponse) and HTTP status code 200.
-               On error, returns a JSON error message and HTTP status code 500.
-
-    Raises:
-        Exception: Any exception encountered during assistant creation is caught and returned as an error response.
-    """
+@assistant_router.post("/assistants", response_model=CreateAssistantResponse)
+async def create_assistant(data: CreateAssistantRequest) -> JSONResponse:
+    """Create a new assistant."""
     try:
-        return Assistant.create_assistant(data), 200
+        return JSONResponse(await Assistant.create_assistant(data.to_data()))
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@assistant_blueprint.get("/assistants")
-@auth.token_required
-@arguments(AssistantsListRequest)
-def list_assistants(data):
-    """
-    Retrieve a list of all assistants with optional filtering.
-
-    Args:
-        data (ListModelRequest): The request containing filtering and pagination parameters.
-
-    Returns:
-        tuple: A tuple containing the list of assistants (AssistantsListSchema) and HTTP status code 200.
-               On error, returns a JSON error message and HTTP status code 500.
-
-    Raises:
-        Exception: Any exception encountered during retrieval is caught and returned as an error response.
-    """
+@assistant_router.get("/assistants", response_model=AssistantsListSchema)
+async def list_assistants(
+    data: Annotated[AssistantsListRequest, Query()],
+) -> JSONResponse:
+    """Retrieve a list of all assistants with optional filtering."""
     try:
-        return Assistant.list_assistants(data), 200
+        return JSONResponse(await Assistant.list_assistants(data.to_data()))
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@assistant_blueprint.get("/assistants/<assistant_id>")
-@auth.token_required
-def retrieve_assistant(assistant_id):
-    """
-    Retrieve a specific assistant by ID.
-
-    Args:
-        assistant_id (str): The unique identifier of the assistant to retrieve.
-
-    Returns:
-        tuple: A tuple containing the assistant data (CreateAssistantResponse) and HTTP status code 200.
-               Returns a 404 error if the assistant is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-
-    Raises:
-        Exception: Any exception encountered during retrieval is caught and returned as an error response.
-    """
+@assistant_router.get(
+    "/assistants/{assistant_id}", response_model=CreateAssistantResponse
+)
+async def retrieve_assistant(assistant_id: str) -> JSONResponse:
+    """Retrieve a specific assistant by ID (or alias)."""
     try:
-        assistant = Assistant.get_assistant_from_id(assistant_id)
+        assistant = await Assistant.get_assistant_from_id(assistant_id)
         if assistant:
-            return assistant.to_dict(), 200
-        else:
-            return {"error": "Assistant not found."}, 404
+            return JSONResponse(assistant.to_dict())
+        return error_response("Assistant not found.", 404)
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@assistant_blueprint.post("/assistants/<assistant_id>")
-@auth.token_required
-@body(ModifyAssistantRequest)
-def modify_assistants(data, assistant_id):
-    """
-    Modify an existing assistant.
-
-    Args:
-        data (ModifyAssistantRequest): The request containing the fields to update.
-        assistant_id (str): The unique identifier of the assistant to modify.
-
-    Returns:
-        tuple: A tuple containing the updated assistant data (CreateAssistantResponse) and HTTP status code 200.
-               Returns a 404 error if the assistant is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-
-    Raises:
-        Exception: Any exception encountered during modification is caught and returned as an error response.
-    """
+@assistant_router.post(
+    "/assistants/{assistant_id}", response_model=CreateAssistantResponse
+)
+async def modify_assistants(
+    assistant_id: str, data: ModifyAssistantRequest
+) -> JSONResponse:
+    """Modify an existing assistant: only the fields the client sent are updated."""
     try:
-        assistant = get_assistants_from_filter(assistant_id=assistant_id)
-        if not assistant:
-            return {"error": "Assistant not found."}, 404
-        update_assistant(assistant_id, data)
-        assistant = Assistant.get_assistant_from_id(assistant_id)
-        return assistant.to_dict(), 200
+        if not await get_assistants_from_filter(assistant_id=assistant_id):
+            return error_response("Assistant not found.", 404)
+        await update_assistant(assistant_id, data.to_data())
+        assistant = await Assistant.get_assistant_from_id(assistant_id)
+        return JSONResponse(assistant.to_dict())
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@assistant_blueprint.delete("/assistants/<assistant_id>")
-@auth.token_required
-def delete_assistants(assistant_id):
-    """
-    Delete an assistant by ID.
-
-    Args:
-        assistant_id (str): The unique identifier of the assistant to delete.
-
-    Returns:
-        tuple: A tuple containing the deletion confirmation (ObjectDeletedSchema) with HTTP status code 200.
-               The response includes the assistant ID, object type "assistant.deleted", and deleted=True.
-               Returns a 404 error if the assistant is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-
-    Raises:
-        Exception: Any exception encountered during deletion is caught and returned as an error response.
-    """
+@assistant_router.delete(
+    "/assistants/{assistant_id}", response_model=ObjectDeletedSchema
+)
+async def delete_assistants(assistant_id: str) -> JSONResponse:
+    """Delete an assistant by ID."""
     try:
-        if not get_assistants_from_filter(assistant_id=assistant_id):
-            return {"error": "Assistant not found"}, 404
-        status = delete_assistant(assistant_id)
-        if status:
-            return {
-                "id": assistant_id,
-                "object": "assistant.deleted",
-                "deleted": True,
-            }, 200
-        else:
-            return {"error": "Assistant not found"}, 404
+        if not await get_assistants_from_filter(assistant_id=assistant_id):
+            return error_response("Assistant not found", 404)
+        if await delete_assistant(assistant_id):
+            return JSONResponse(
+                {"id": assistant_id, "object": "assistant.deleted", "deleted": True}
+            )
+        return error_response("Assistant not found", 404)
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)
 
 
-@assistant_blueprint.get("/assistants/<assistant_id>/stats")
-@auth.token_required
-@arguments(AssistantStatsRequest)
-def assistant_stats(data, assistant_id):
-    """
-    Retrieve aggregated run statistics for an assistant.
-
-    Args:
-        data (AssistantStatsRequest): Aggregation window parameters (days).
-        assistant_id (str): The unique identifier of the assistant.
-
-    Returns:
-        tuple: A tuple containing the stats (AssistantStatsResponse) and HTTP status code 200.
-               Returns a 404 error if the assistant is not found.
-               On other errors, returns a JSON error message and HTTP status code 500.
-    """
-    if not get_assistants_from_filter(assistant_id=assistant_id):
-        return json.dumps({"error": "Assistant not found"}), 404
+@assistant_router.get(
+    "/assistants/{assistant_id}/stats", response_model=AssistantStatsResponse
+)
+async def assistant_stats(
+    assistant_id: str, data: Annotated[AssistantStatsRequest, Query()]
+) -> JSONResponse:
+    """Aggregated run statistics for an assistant."""
+    if not await get_assistants_from_filter(assistant_id=assistant_id):
+        return error_response("Assistant not found", 404)
     try:
-        return get_assistant_run_stats(assistant_id, days=data.get("days", 7)), 200
+        return JSONResponse(await get_assistant_run_stats(assistant_id, days=data.days))
     except Exception as e:  # noqa: BLE001
-        return json.dumps({"error": str(e)}), 500
+        return error_response(str(e), 500)

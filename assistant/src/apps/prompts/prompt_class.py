@@ -24,7 +24,7 @@ class Prompt:
         self.metadata = metadata
 
     @classmethod
-    def create_prompt(cls, data: dict, assistant: Assistant):
+    async def create_prompt(cls, data: dict, assistant: Assistant):
         """
         Create prompt object
         :param assistant:
@@ -41,18 +41,18 @@ class Prompt:
             metadata=data.get("metadata"),
         )
         # Add thread to
-        add_prompt(assistant, prompt_obj)
+        await add_prompt(assistant, prompt_obj)
 
         return prompt_obj
 
     @classmethod
-    def get_prompt_from_id(cls, prompt_id):
+    async def get_prompt_from_id(cls, prompt_id):
         """
         Get Message obj from db
         :param prompt_id:
         :return:
         """
-        prompt = get_prompt_by_id(prompt_id=prompt_id)
+        prompt = await get_prompt_by_id(prompt_id=prompt_id)
 
         if not prompt:
             return None
@@ -60,14 +60,14 @@ class Prompt:
         return prompt_obj
 
     @staticmethod
-    def prompt_list(data: dict) -> dict:
+    async def prompt_list(data: dict) -> dict:
         """
         Get list of messages.
         :param data:
         :return:
         """
         # Create thread obj
-        prompts, total_count = get_prompts_from_filters(
+        prompts, total_count = await get_prompts_from_filters(
             assistant_id=data["assistant_id"],
             language=data.get("language"),
             limit=data.get("limit"),

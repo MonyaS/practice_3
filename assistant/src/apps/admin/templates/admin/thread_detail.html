@@ -1,0 +1,93 @@
+{% extends "admin/base.html" %}
+{% block title %}Тред {{ thread.thread_id }}{% endblock %}
+{% block content %}
+<h1>Тред <span class="id-link">{{ thread.thread_id }}</span></h1>
+<p class="muted">Створено {{ thread.created_at|ts }}</p>
+
+<form class="inline" method="post" action="{{ url_for('admin_delete_thread', thread_id=thread.thread_id) }}" onsubmit="return confirm('Видалити цей тред і все, що в ньому?')">
+  <button type="submit" class="danger">видалити тред</button>
+</form>
+
+<details class="box">
+  <summary>редагувати метадані</summary>
+  <form method="post" action="{{ url_for('admin_edit_thread', thread_id=thread.thread_id) }}">
+    <label>Метадані (один <code>key=value</code> на рядок)
+      <textarea name="metadata" rows="4">{% for k, v in (thread.meta or {}).items() %}{{ k }}={{ v }}
+{% endfor %}</textarea>
+    </label>
+    <button type="submit">Зберегти</button>
+  </form>
+</details>
+
+<h2>Запуски ({{ runs|length }})</h2>
+<div class="table-wrap">
+<table>
+  <tr><th>ID</th><th>Статус</th><th>Модель</th><th>Помилка</th><th>Створено</th><th>Дії</th></tr>
+  {% for r in runs %}
+  <tr>
+    <td class="id-link">{{ r.run_id }}</td>
+    <td><span class="pill {{ 'pill-ok' if r.status == 'completed' else 'pill-bad' if r.status in ('failed', 'cancelled', 'expired') else 'pill-wait' }}">{{ r.status }}</span></td>
+    <td>{{ r.model or "-" }}</td>
+    <td><pre>{{ r.last_error or "" }}</pre></td>
+    <td>{{ r.created_at|ts }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_edit_run', run_id=r.run_id) }}">
+        <select name="status">
+          {% for s in run_statuses %}
+          <option value="{{ s }}" {{ "selected" if s == r.status else "" }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">встановити</button>
+      </form>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_run', run_id=r.run_id) }}" onsubmit="return confirm('Видалити ран {{ r.run_id }}?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Запусків немає.</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+<h2>Повідомлення ({{ messages|length }})</h2>
+
+<details class="box">
+  <summary>+ Додати повідомлення</summary>
+  <form method="post" action="{{ url_for('admin_create_message', thread_id=thread.thread_id) }}">
+    <label>Роль <select name="role">
+      <option value="user">user</option>
+      <option value="assistant">assistant</option>
+    </select></label>
+    <label>Текст <textarea name="content" rows="3" required></textarea></label>
+    <button type="submit">Додати</button>
+  </form>
+</details>
+
+<div class="table-wrap">
+<table>
+  <tr><th>Роль</th><th>Текст</th><th>Створено</th><th>Дії</th></tr>
+  {% for m in messages %}
+  <tr>
+    <td>{{ m.role }}</td>
+    <td><pre>{{ display_body(m.role, m.content, m.meta) }}</pre></td>
+    <td>{{ m.created_at|ts }}</td>
+    <td>
+      <details>
+        <summary>редагувати</summary>
+        <form method="post" action="{{ url_for('admin_edit_message', thread_id=thread.thread_id, message_id=m.message_id) }}" class="box">
+          <label>Текст <textarea name="content" rows="3">{{ m.content if m.role in ("user", "assistant") and not (m.meta and m.meta.get("type") == "tool_call") else "" }}</textarea></label>
+          <button type="submit">Зберегти</button>
+        </form>
+      </details>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_message', thread_id=thread.thread_id, message_id=m.message_id) }}" onsubmit="return confirm('Видалити це повідомлення?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">Повідомлень немає.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

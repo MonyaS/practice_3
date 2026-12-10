@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}Треди{% endblock %}
+{% block content %}
+<h1>Треди ({{ threads|length }})</h1>
+
+<details class="box">
+  <summary>+ Новий тред</summary>
+  <form method="post" action="{{ url_for('admin_create_thread') }}">
+    <label>User ID (необов'язково; якщо порожньо — згенерується випадковий) <input name="user_id"></label>
+    <button type="submit">Створити</button>
+  </form>
+</details>
+
+<div class="table-wrap">
+<table>
+  <tr><th>ID</th><th>Створено</th><th>Метадані</th><th>Дії</th></tr>
+  {% for t in threads %}
+  <tr>
+    <td><a class="id-link" href="{{ url_for('admin_thread_detail', thread_id=t.thread_id) }}">{{ t.thread_id }}</a></td>
+    <td>{{ t.created_at|ts }}</td>
+    <td><pre>{{ t.meta or "" }}</pre></td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_thread', thread_id=t.thread_id) }}" onsubmit="return confirm('Видалити тред {{ t.thread_id }} і все, що в ньому?')">
+        <button type="submit" class="danger">видалити</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">Тредів ще немає.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
